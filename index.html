@@ -1,0 +1,2597 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Lắp Miếng Nam Châm · Magnetic Tiles Builder — Mẫu lắp từng bước cho bé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --ink:#16324f; --muted:#5b7288; --blue:#2470e0; --blue-d:#1859b8;
+    --yellow:#ffd23f; --bg:#f4f8fc; --card:#fff; --line:#e3edf6;
+    --pink:#f15bb5; --green:#1faf72; --orange:#f07f13; --purple:#8b5cf6;
+    --shadow:0 10px 28px rgba(22,60,100,.10);
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:var(--bg);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  button,input,select{font:inherit}
+  button{cursor:pointer}
+  h1,h2,h3,.brand{font-family:"Baloo 2","Nunito",sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:18px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:800;color:var(--ink);
+    background:none;border:0;padding:6px 0;white-space:nowrap}
+  .brand .tiles{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:30px;height:30px;transform:rotate(-6deg)}
+  .brand .tiles i{border-radius:4px;border:2px solid rgba(255,255,255,.85)}
+  .brand .tiles i:nth-child(1){background:#ff5964}.brand .tiles i:nth-child(2){background:#ffd23f}
+  .brand .tiles i:nth-child(3){background:#4cc9f0}.brand .tiles i:nth-child(4){background:#3ecf8e}
+  nav.tabs{display:flex;gap:4px;margin-left:8px}
+  nav.tabs button{border:0;background:none;padding:10px 13px;font-weight:800;color:var(--muted);
+    border-bottom:3px solid transparent;min-height:44px;display:flex;align-items:center;gap:6px}
+  nav.tabs button.on{color:var(--blue);border-bottom-color:var(--blue)}
+  nav.tabs .cnt{background:#eaf2fd;color:var(--blue);border-radius:99px;padding:0 8px;font-size:12.5px}
+  .search{margin-left:auto;position:relative}
+  .search input{width:220px;max-width:44vw;border:1.5px solid var(--line);background:#f2f7fc;border-radius:99px;
+    padding:10px 16px 10px 38px;font-weight:700;color:var(--ink);outline:none;min-height:44px}
+  .search input:focus{border-color:var(--blue);background:#fff}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#8aa5ba}
+
+  /* ---------- hero ---------- */
+  .hero{margin-top:22px;border-radius:26px;overflow:hidden;position:relative;
+    background:linear-gradient(180deg,#bfe6fb 0%,#dff3fd 62%,#cdeecf 100%);box-shadow:var(--shadow)}
+  .hero-in{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:330px}
+  .hero-txt{padding:38px 10px 38px 44px;position:relative;z-index:2}
+  .hero h1{margin:0;font-size:clamp(34px,4.6vw,54px);line-height:1.08;font-weight:800}
+  .hero h1 .hl{color:var(--blue);position:relative;white-space:nowrap}
+  .hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:9px;border-radius:99px;
+    background:var(--yellow);z-index:-1;transform:rotate(-1.2deg)}
+  .hero p{margin:14px 0 22px;font-size:17px;font-weight:700;color:#33536e;max-width:420px;line-height:1.5}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;font-weight:900;
+    padding:13px 24px;min-height:48px;font-size:16px;transition:transform .12s,box-shadow .12s}
+  .btn:active{transform:scale(.97)}
+  .btn-y{background:var(--yellow);color:#5c4300;box-shadow:0 4px 0 #e0aa00}
+  .btn-b{background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue-d)}
+  .btn-g{background:#eef4fa;color:var(--ink);box-shadow:none}
+  .btn[disabled]{opacity:.4;cursor:default;box-shadow:none}
+  .hero-note{margin-top:14px;font-size:14px;font-weight:800;color:#33536e}
+  .hero-note b{color:var(--blue-d)}
+  #heroCanvas{width:100%;height:330px;display:block}
+  .cloud{position:absolute;background:#fff;border-radius:99px;opacity:.9}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .cloud.c1{width:120px;height:34px;top:44px;left:38%}
+  .cloud.c1::before{width:52px;height:52px;top:-26px;left:16px}
+  .cloud.c1::after{width:38px;height:38px;top:-18px;right:14px}
+  .cloud.c2{width:92px;height:28px;top:120px;right:26px}
+  .cloud.c2::before{width:42px;height:42px;top:-20px;left:12px}
+  .cloud.c2::after{width:30px;height:30px;top:-14px;right:10px}
+
+  /* ---------- quick cards ---------- */
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 6px}
+  .qcard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:15px 17px;
+    display:flex;gap:13px;align-items:center;text-align:left;width:100%;min-height:76px}
+  .qcard:hover{border-color:#bcd7f5}
+  .qcard .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px}
+  .qcard b{display:block;font-size:16px}
+  .qcard span{color:var(--muted);font-size:13.5px;font-weight:700}
+
+  /* ---------- catalogue ---------- */
+  .cat-head{display:flex;align-items:center;gap:12px;margin:26px 0 4px;flex-wrap:wrap}
+  .cat-head h2{margin:0;font-size:29px;font-weight:800;display:flex;align-items:center;gap:9px}
+  .cat-head .n{color:var(--muted);font-weight:800;font-size:15px}
+  .cat-head select{margin-left:auto;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    padding:9px 12px;font-weight:800;color:var(--ink);min-height:44px}
+  .chips{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 18px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 17px;font-weight:900;
+    color:var(--ink);min-height:44px;display:inline-flex;align-items:center;gap:7px}
+  .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-bottom:10px}
+  .card{background:var(--card);border-radius:20px;overflow:hidden;border:1.5px solid var(--line);
+    box-shadow:0 4px 16px rgba(22,60,100,.06);display:flex;flex-direction:column}
+  .thumb{position:relative;aspect-ratio:4/3;cursor:pointer;border:0;padding:0;width:100%;display:block}
+  .thumb img{width:100%;height:100%;object-fit:contain;display:block;padding:8px}
+  .thumb .tag{position:absolute;top:11px;left:11px;background:rgba(255,255,255,.92);border-radius:8px;
+    padding:3px 9px;font-size:12.5px;font-weight:900;color:var(--blue-d)}
+  .heart{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;
+    background:rgba(255,255,255,.94);display:grid;place-items:center;color:#9db4c6;box-shadow:0 2px 8px rgba(0,0,0,.10)}
+  .heart.on{color:#f43f5e}
+  .heart svg{width:20px;height:20px}
+  .done-badge{position:absolute;bottom:10px;left:11px;background:var(--green);color:#fff;border-radius:99px;
+    padding:3px 11px;font-size:12.5px;font-weight:900}
+  .card-body{padding:14px 17px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .card-body h3{margin:0;font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .lvl{font-size:12px;font-weight:900;border-radius:99px;padding:2.5px 10px;font-family:"Nunito",sans-serif}
+  .lvl-0{background:#e2f6ec;color:#0d7a4c}.lvl-1{background:#fff3d6;color:#96690a}.lvl-2{background:#ffe4ec;color:#c2185b}
+  .card-body p{margin:0;color:var(--muted);font-weight:700;font-size:14px;line-height:1.45;flex:1}
+  .meta{display:flex;gap:16px;color:#7d97ac;font-weight:800;font-size:13.5px;margin-top:7px}
+  .empty{grid-column:1/-1;text-align:center;padding:56px 20px;color:var(--muted);font-weight:800;font-size:17px;
+    background:#fff;border:1.5px dashed var(--line);border-radius:20px;line-height:1.6}
+
+  footer{margin:34px 0 30px;text-align:center;color:var(--muted);font-weight:700;font-size:14.5px;line-height:1.7}
+
+  /* ---------- detail ---------- */
+  #detail{display:none;padding:20px 0 34px}
+  .back{border:0;background:none;font-weight:900;color:var(--blue);padding:10px 4px;min-height:44px;font-size:16px}
+  .d-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin:2px 0 14px}
+  .d-head h2{margin:0;font-size:clamp(27px,4vw,38px);font-weight:800;line-height:1.15}
+  .d-head p{margin:5px 0 0;color:var(--muted);font-weight:700;font-size:16px}
+  .d-head .heart{position:static;flex:none;margin-left:auto;width:48px;height:48px;border:1.5px solid var(--line)}
+  .d-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}
+  .stage{background:linear-gradient(180deg,#eaf6fe,#f7fcff);border:1.5px solid var(--line);border-radius:22px;
+    overflow:hidden;position:relative}
+  #stageCanvas{width:100%;height:460px;display:block;touch-action:none;cursor:grab}
+  #stageCanvas:active{cursor:grabbing}
+  .stage-tools{position:absolute;top:12px;right:12px;display:flex;gap:8px}
+  .tool{border:1.5px solid var(--line);background:rgba(255,255,255,.95);border-radius:99px;padding:8px 14px;
+    font-weight:900;font-size:13.5px;color:var(--ink);min-height:40px}
+  .tool.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .hint{position:absolute;left:14px;bottom:11px;color:#7d97ac;font-weight:800;font-size:13px;
+    background:rgba(255,255,255,.8);padding:3px 10px;border-radius:99px;pointer-events:none}
+  .panel{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:20px}
+  .panel h3{margin:0 0 12px;font-size:19px;font-weight:800}
+  .parts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .part{display:inline-flex;align-items:center;gap:7px;background:#f2f7fc;border-radius:99px;
+    padding:6px 12px 6px 7px;font-weight:900;font-size:14px}
+  .part .sw{width:20px;height:20px;border-radius:5px;border:2px solid rgba(0,0,0,.14);display:grid;place-items:center}
+  .part .sw.tri{border-radius:0;border:0;background:none!important;width:22px;height:20px}
+  .step-box{background:#fff8e1;border:1.5px solid #ffe59a;border-radius:16px;padding:16px}
+  .step-box .k{font-size:13px;font-weight:900;color:#96690a;letter-spacing:.04em;text-transform:uppercase}
+  .step-box .t{font-size:19px;font-weight:900;margin:3px 0 4px;line-height:1.35}
+  .step-box .s{color:#6b5a2a;font-weight:700;line-height:1.5}
+  .prog{height:12px;background:#e8f0f8;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+  .prog i{display:block;height:100%;background:linear-gradient(90deg,#3ecf8e,#2470e0);border-radius:99px;
+    transition:width .35s}
+  .prog-txt{color:var(--muted);font-weight:800;font-size:14px;text-align:center}
+  .step-btns{display:flex;gap:10px;margin-top:16px}
+  .step-btns .btn{flex:1;justify-content:center}
+  .dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}
+  .dots button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;
+    font-weight:900;font-size:13px;color:var(--muted);padding:0}
+  .dots button.done{background:#e2f6ec;color:#0d7a4c;border-color:#bfe9d4}
+  .dots button.cur{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .finish{display:none;text-align:center;background:#e9f9f1;border:1.5px solid #bfe9d4;border-radius:16px;
+    padding:18px 14px;margin-top:16px}
+  .finish .big{font-size:40px;line-height:1}
+  .finish b{font-size:20px;display:block;margin:6px 0 3px}
+  .finish span{color:#2c6b4d;font-weight:700}
+
+  /* ---------- ngôn ngữ + âm thanh ---------- */
+  .controls{display:flex;align-items:center;gap:8px;margin-left:auto}
+  .search{margin-left:0}
+  .lang-seg{display:flex;background:#eef4fa;border:1.5px solid var(--line);border-radius:99px;padding:3px}
+  .lang-seg button{border:0;background:none;border-radius:99px;padding:7px 14px;font-weight:900;
+    color:var(--muted);min-height:38px;font-size:14.5px}
+  .lang-seg button.on{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(36,112,224,.35)}
+  .icon-btn{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--line);
+    background:#fff;font-size:19px;display:grid;place-items:center;transition:transform .12s}
+  .icon-btn:active{transform:scale(.92)}
+  .icon-btn.off{opacity:.38;filter:grayscale(1)}
+  .icon-btn.on{background:#fff3d6;border-color:#ffd23f}
+  .card-sub{color:#93a9bc;font-weight:800;font-size:13px;margin-top:-2px}
+  .step-box{position:relative}
+  .step-box .sub{color:#a07d1e;font-weight:800;font-size:14px;margin-top:2px}
+  .speak-btn{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;
+    border:1.5px solid #ffe59a;background:#fff;font-size:18px;display:grid;place-items:center}
+  .speak-btn:active{transform:scale(.92)}
+  .step-box .t,.step-box .s{padding-right:46px}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+  #confetti i{position:absolute;top:-16px;border-radius:3px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translate(var(--dx),108vh) rotate(var(--rot));opacity:.85}}
+  /* ---------- gói PRO / khóa mẫu ---------- */
+  .pro-btn{border:0;border-radius:99px;padding:9px 16px;min-height:44px;font-weight:900;font-size:14.5px;
+    background:linear-gradient(180deg,#ffe066,#ffd23f);color:#5c4300;box-shadow:0 3px 0 #e0aa00;white-space:nowrap}
+  .pro-btn:active{transform:scale(.96)}
+  .lock-badge{position:absolute;bottom:10px;right:11px;background:linear-gradient(180deg,#ffe066,#ffd23f);
+    color:#5c4300;border-radius:99px;padding:3px 11px;font-size:12.5px;font-weight:900;
+    box-shadow:0 2px 8px rgba(0,0,0,.16)}
+  .lock-badge.reward{background:#2ec4b6;color:#fff}
+  .pw-overlay{position:fixed;inset:0;z-index:80;background:rgba(13,38,63,.55);display:none;
+    align-items:center;justify-content:center;padding:16px}
+  .pw-overlay.open{display:flex}
+  .pw-card{background:#fff;border-radius:24px;max-width:440px;width:100%;max-height:92dvh;overflow:auto;
+    padding:26px 24px 22px;position:relative;box-shadow:0 24px 60px rgba(10,35,60,.35);text-align:center}
+  .pw-close{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:0;
+    background:#eef4fa;font-size:17px;font-weight:900;color:var(--muted)}
+  .pw-crown{font-size:46px;line-height:1}
+  .pw-card h2{margin:6px 0 2px;font-size:27px;font-weight:800}
+  .pw-sub{color:var(--muted);font-weight:800;font-size:14.5px}
+  .pw-price{font-family:"Baloo 2","Nunito",sans-serif;font-size:42px;font-weight:800;color:var(--blue-d);
+    margin:10px 0 2px;line-height:1.1}
+  .pw-benefits{list-style:none;margin:14px 0 6px;padding:0;text-align:left;display:grid;gap:9px}
+  .pw-benefits li{font-weight:800;font-size:15.5px;display:flex;gap:9px;align-items:flex-start}
+  .pw-benefits .ck{color:var(--green);flex:none}
+  .pw-free{color:var(--muted);font-weight:700;font-size:14px;margin:8px 0 0}
+  .pw-model{background:#fff8e1;border:1.5px solid #ffe59a;border-radius:14px;padding:11px 14px;
+    font-weight:800;font-size:15px;margin:14px 0 0}
+  .pw-gate{margin:16px 0 4px;background:#f2f7fc;border-radius:14px;padding:13px 14px}
+  .pw-gate label{font-weight:900;font-size:14.5px;display:block;margin-bottom:8px}
+  .pw-gate input{width:110px;text-align:center;border:1.5px solid var(--line);border-radius:12px;
+    padding:10px;font-weight:900;font-size:17px;outline:none;min-height:46px}
+  .pw-gate input:focus{border-color:var(--blue)}
+  .pw-btn{width:100%;justify-content:center;margin-top:12px}
+  .pw-btn[disabled]{opacity:.45;cursor:default;box-shadow:none}
+  .pw-restore{border:0;background:none;font-weight:900;color:var(--blue);padding:12px;min-height:44px;font-size:15px}
+  .pw-restore[disabled]{opacity:.45}
+  .pw-status{min-height:22px;color:#c2185b;font-weight:800;font-size:14.5px;margin:8px 0 0}
+  @media(max-width:900px){
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .quick{grid-template-columns:repeat(2,1fr)}
+    .d-grid{grid-template-columns:1fr}
+    #stageCanvas{height:400px}
+  }
+  @media(max-width:640px){
+    .wrap{padding:0 13px}
+    .brand{font-size:18px}
+    nav.tabs{margin-left:0}
+    nav.tabs button{padding:10px 8px;font-size:14.5px}
+    nav.tabs button .lbl{display:none}
+    .bar{flex-wrap:wrap;padding-top:4px;gap:8px}
+    .controls{order:3;margin-left:auto}
+    .search{order:4;flex:1 1 100%;margin:0 0 9px}
+    .search input{width:100%;max-width:none}
+    .hero-in{grid-template-columns:1fr;min-height:0}
+    .hero-txt{padding:28px 24px 4px;text-align:center}
+    .hero p{margin-inline:auto}
+    #heroCanvas{height:250px}
+    .cloud.c1{left:auto;right:16px;top:16px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .card-body{padding:11px 13px 13px}
+    .card-body h3{font-size:16.5px}
+    .card-body p{font-size:13px}
+    .meta{gap:10px;font-size:12.5px}
+    #stageCanvas{height:340px}
+    .cat-head h2{font-size:24px}
+  }
+  @media(max-width:400px){ .grid{grid-template-columns:1fr 1fr} .quick{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <button class="brand" id="brandBtn" aria-label="Về trang khám phá">
+      <span class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span id="brandTxt">Lắp Nam Châm</span>
+    </button>
+    <nav class="tabs" aria-label="Mục chính">
+      <button data-tab="all" class="on">🏠 <span class="lbl">Khám phá</span></button>
+      <button data-tab="fav">♡ <span class="lbl">Yêu thích</span> <span class="cnt" id="favCnt">0</span></button>
+      <button data-tab="done">🏆 <span class="lbl">Đã lắp xong</span> <span class="cnt" id="doneCnt">0</span></button>
+    </nav>
+    <div class="controls">
+      <button class="pro-btn" id="proBtn">👑 PRO</button>
+      <div class="lang-seg" role="group" aria-label="Ngôn ngữ / Language">
+        <button id="langVi" class="on" aria-pressed="true">VI</button>
+        <button id="langEn" aria-pressed="false">EN</button>
+      </div>
+      <button class="icon-btn" id="soundBtn" aria-pressed="true" title="Âm thanh / Sound">🔊</button>
+      <button class="icon-btn off" id="musicBtn" aria-pressed="false" title="Nhạc nền / Music">🎵</button>
+      <button class="icon-btn off" id="voiceBtn" aria-pressed="false" title="Giọng đọc / Voice">🗣️</button>
+    </div>
+    <label class="search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInp" type="search" placeholder="Tìm mẫu…" aria-label="Tìm mẫu lắp">
+    </label>
+  </div>
+</header>
+
+<main class="wrap" id="home">
+  <section class="hero">
+    <div class="cloud c1" aria-hidden="true"></div>
+    <div class="cloud c2" aria-hidden="true"></div>
+    <div class="hero-in">
+      <div class="hero-txt">
+        <h1 id="heroTitle">Hôm nay bé<br><span class="hl">lắp gì nào?</span></h1>
+        <p id="heroDesc">Chọn một mẫu rồi lắp theo từng bước — miếng mới sẽ sáng lên, bé chỉ việc tìm đúng miếng và gắn vào.</p>
+        <button class="btn btn-y" id="surpriseBtn">🔀 &nbsp;<span id="surpriseTxt">Chọn ngẫu nhiên</span></button>
+        <div class="hero-note" id="heroNote">Nhà ít miếng? Chọn cấp <b>Khởi đầu</b> — tối đa 17 miếng thôi.</div>
+      </div>
+      <canvas id="heroCanvas" aria-label="Mô hình lâu đài miếng nam châm xoay 3D"></canvas>
+    </div>
+  </section>
+
+  <section class="quick" aria-label="Lối tắt">
+    <button class="qcard" id="qStart">
+      <span class="ic" style="background:#e2f6ec">🌱</span>
+      <span><b id="qStartT">Khởi đầu</b><span id="qStartSub">Mẫu ít miếng cho bé mới chơi</span></span>
+    </button>
+    <button class="qcard" id="qEasy">
+      <span class="ic" style="background:#fff3d6">🧩</span>
+      <span><b id="qEasyT">Ít miếng nhất</b><span id="qEasySub">Lắp nhanh trong vài phút</span></span>
+    </button>
+    <button class="qcard" id="qFav">
+      <span class="ic" style="background:#ffe4ec">♡</span>
+      <span><b id="qFavT">Mẫu yêu thích</b><span id="qFavSub">Chưa có mẫu nào</span></span>
+    </button>
+    <button class="qcard" id="qDone">
+      <span class="ic" style="background:#eaf2fd">🏆</span>
+      <span><b id="qDoneT">Đã lắp xong</b><span id="qDoneSub">Chưa hoàn thành mẫu nào</span></span>
+    </button>
+  </section>
+
+  <div class="cat-head">
+    <h2 id="catTitle">🧱 Mẫu lắp</h2>
+    <span class="n" id="countTxt"></span>
+    <select id="levelSel" aria-label="Lọc theo cấp độ">
+      <option value="-1">Tất cả cấp độ</option>
+      <option value="0">🌱 Khởi đầu (≤ 17 miếng)</option>
+      <option value="1">⭐ Vừa (18–34 miếng)</option>
+      <option value="2">🔥 Thử thách (35+ miếng)</option>
+    </select>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Lọc theo chủ đề"></div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+  <footer id="footTxt">
+    Bé lắp cùng người lớn nhé. Kiểm tra miếng trước khi chơi — miếng nứt, vỡ thì bỏ đi ngay.<br>
+    Lắp đến bước nào thấy chưa khớp, cứ quay lại bước trước và xoay mô hình xem kỹ lại.
+  </footer>
+</main>
+
+<main class="wrap" id="detail">
+  <button class="back" id="backBtn">← Tất cả mẫu</button>
+  <div class="d-head">
+    <div>
+      <h2 id="dTitle"></h2>
+      <p id="dDesc"></p>
+    </div>
+    <button class="heart" id="dHeart" aria-label="Đánh dấu yêu thích"></button>
+  </div>
+  <div class="d-grid">
+    <div class="stage">
+      <canvas id="stageCanvas" aria-label="Mô hình 3D, kéo để xoay"></canvas>
+      <div class="stage-tools">
+        <button class="tool" id="ghostBtn">👁 Xem mờ bước sau</button>
+        <button class="tool" id="spinBtn">⟳ Tự xoay</button>
+        <button class="tool" id="allBtn">Xem toàn bộ</button>
+      </div>
+      <div class="hint" id="hintTxt">Kéo để xoay · Chụm / lăn chuột để phóng to</div>
+    </div>
+    <div class="panel">
+      <h3 id="partsTitle">🧩 Miếng cần chuẩn bị</h3>
+      <div class="parts" id="parts"></div>
+      <div class="step-box">
+        <button class="speak-btn" id="speakBtn" aria-label="Nghe hướng dẫn / Listen">🔊</button>
+        <div class="k" id="stepK"></div>
+        <div class="t" id="stepT"></div>
+        <div class="sub" id="stepSub"></div>
+        <div class="s" id="stepS"></div>
+      </div>
+      <div class="prog"><i id="progBar"></i></div>
+      <div class="prog-txt" id="progTxt"></div>
+      <div class="step-btns">
+        <button class="btn btn-g" id="prevBtn">← Bước trước</button>
+        <button class="btn btn-b" id="nextBtn">Bước tiếp →</button>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div class="finish" id="finishBox">
+        <div class="big">🎉</div>
+        <b id="finishTitle">Hoàn thành rồi!</b>
+        <span id="finishTxt"></span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="pw-overlay" id="pwOverlay" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <div class="pw-card">
+    <button class="pw-close" id="pwClose" aria-label="Đóng / Close">✕</button>
+    <div class="pw-crown" aria-hidden="true">👑</div>
+    <h2 id="pwTitle"></h2>
+    <div class="pw-sub" id="pwSub"></div>
+    <div class="pw-price" id="pwPrice">$9.99</div>
+    <ul class="pw-benefits" id="pwBenefits"></ul>
+    <p class="pw-free" id="pwFree"></p>
+    <p class="pw-model" id="pwModel" style="display:none"></p>
+    <div class="pw-gate" id="pwGate">
+      <label id="pwGateLabel" for="pwGateInput"></label>
+      <input id="pwGateInput" type="number" inputmode="numeric" autocomplete="off">
+    </div>
+    <button class="btn btn-y pw-btn" id="pwBuy"></button>
+    <button class="btn btn-b pw-btn" id="pwReward" style="display:none"></button>
+    <button class="pw-restore" id="pwRestore"></button>
+    <p class="pw-status" id="pwStatus" aria-live="polite"></p>
+  </div>
+</div>
+
+<div id="confetti" aria-hidden="true"></div>
+
+<script>
+/* ================= dữ liệu miếng =================
+   Mỗi miếng: {p:[x,y,z], o:'x'|'y'|'z' (hướng mặt), c:màu, s:'sq'|'tri', rot:[độ], sc:[sx,sy]}
+   Mẫu = các nhóm bước; mỗi nhóm là một bước lắp. */
+var C = {
+  red:'#ff5964', orange:'#ff9f45', yellow:'#ffd23f', green:'#3ecf8e', teal:'#2ec4b6',
+  sky:'#4cc9f0', blue:'#4361ee', purple:'#9b5de5', pink:'#f15bb5', white:'#f4f7fa',
+  gray:'#8d99ae', brown:'#c97b4a', black:'#3a4452'
+};
+var CNAME = {red:'đỏ',orange:'cam',yellow:'vàng',green:'xanh lá',teal:'xanh ngọc',sky:'xanh trời',
+  blue:'xanh dương',purple:'tím',pink:'hồng',white:'trắng',gray:'xám',brown:'nâu',black:'đen'};
+function sq(x,y,z,o,c,rot,sc,wr){return{p:[x,y,z],o:o,c:c,s:'sq',rot:rot||null,sc:sc||null,wr:wr||null};}
+function tri(x,y,z,o,c,rot,sc,wr){return{p:[x,y,z],o:o,c:c,s:'tri',rot:rot||null,sc:sc||null,wr:wr||null};}
+function G(label,panels){return{label:label,panels:panels};}
+
+/* hộp phòng: sàn + tường + (mái phẳng), ô lưới x0..x0+w-1, z0..z0+d-1, cao h */
+function room(x0,z0,w,d,h,opt){
+  opt=opt||{}; var groups=[], i,j,k, p=[];
+  if(opt.floor!==false){ p=[];
+    for(i=0;i<w;i++)for(j=0;j<d;j++)p.push(sq(x0+i,opt.y0||0,z0+j,'y',opt.floorC||'sky'));
+    groups.push(G(opt.floorLabel||'Lắp sàn',p));
+  }
+  var y0=opt.y0||0;
+  function walls(label,list){ if(list.length)groups.push(G(label,list)); }
+  p=[]; for(k=0;k<h;k++)for(i=0;i<w;i++)p.push(sq(x0+i,y0+.5+k,z0-.5,'z',opt.backC||opt.wallC||'blue'));
+  walls('Dựng tường sau',p);
+  p=[]; for(k=0;k<h;k++){ for(j=0;j<d;j++){ p.push(sq(x0-.5,y0+.5+k,z0+j,'x',opt.sideC||opt.wallC||'teal'));
+                                            p.push(sq(x0+w-.5,y0+.5+k,z0+j,'x',opt.sideC||opt.wallC||'teal')); } }
+  walls('Dựng hai tường bên',p);
+  p=[]; for(k=0;k<h;k++)for(i=0;i<w;i++){
+    if(opt.door!==undefined && k===0 && i===opt.door) continue;
+    p.push(sq(x0+i,y0+.5+k,z0+d-.5,'z',opt.frontC||opt.wallC||'sky'));
+  }
+  walls(opt.door!==undefined?'Dựng tường trước, chừa ô cửa':'Dựng tường trước',p);
+  if(opt.roof){ p=[];
+    for(i=0;i<w;i++)for(j=0;j<d;j++)p.push(sq(x0+i,y0+h,z0+j,'y',opt.roofC||'red'));
+    groups.push(G('Đậy mái',p));
+  }
+  return groups;
+}
+/* chóp 4 tam giác trên ô 1x1 tại (cx,cz), đáy ở cao y */
+function pyramidTop(cx,y,cz,c,scale){
+  var s=scale||1, off=.26*s, hh=.34*s;
+  return [
+    tri(cx,y+hh,cz+off,'z',c,null,[s,s],[-38,0,0]),
+    tri(cx,y+hh,cz-off,'z',c,null,[s,s],[38,0,0]),
+    tri(cx+off,y+hh,cz,'x',c,null,[s,s],[0,0,38]),
+    tri(cx-off,y+hh,cz,'x',c,null,[s,s],[0,0,-38])
+  ];
+}
+/* tranh phẳng theo bản đồ ký tự, hàng đầu là trên cùng */
+function mosaic(rows,map){
+  var groups=[], H=rows.length;
+  for(var r=H-1;r>=0;r--){
+    var p=[], row=rows[r];
+    for(var i=0;i<row.length;i++){
+      var ch=row[i]; if(ch==='.'||ch===' ')continue;
+      p.push(sq(i,H-1-r,0,'z',map[ch]));
+    }
+    if(p.length)groups.push(G(r===H-1?'Xếp hàng dưới cùng':(r===0?'Xếp hàng trên cùng':'Xếp hàng tiếp theo'),p));
+  }
+  return groups;
+}
+
+var DESIGNS = [
+ { id:'nha-nho', name:'Ngôi nhà nhỏ', cat:'Nhà cửa', bg:'#e8f4fd', view:[.7,.95],
+   desc:'Nhà một tầng mái đỏ, có cửa ra vào — mẫu đầu tiên cho bé.',
+   build:function(){
+     var g=room(0,0,2,2,1,{floorC:'green',backC:'yellow',sideC:'orange',frontC:'yellow',door:0});
+     g.push(G('Gắn hai đầu hồi tam giác',[
+       tri(-.5,1.32,.5,'x','pink',null,[1.15,.85]),
+       tri(1.5,1.32,.5,'x','pink',null,[1.15,.85])]));
+     g.push(G('Lợp mái dốc hai bên',[
+       sq(0,1.34,1.02,'z','red',[-48,0,0],[1,1.18]), sq(1,1.34,1.02,'z','red',[-48,0,0],[1,1.18]),
+       sq(0,1.34,-.02,'z','red',[48,0,0],[1,1.18]),  sq(1,1.34,-.02,'z','red',[48,0,0],[1,1.18])]));
+     return g;
+   }},
+ { id:'thap', name:'Tháp chuông', cat:'Nhà cửa', bg:'#f1eafd', view:[.7,.9],
+   desc:'Tháp cao ba tầng, chóp tím — lắp thẳng đứng thật khéo tay.',
+   build:function(){
+     var g=[G('Lắp sàn tháp',[sq(0,0,0,'y','sky')])];
+     var cols=['blue','purple','pink'];
+     for(var k=0;k<3;k++){
+       g.push(G('Dựng tầng '+(k+1),[
+         sq(0,.5+k,-.5,'z',cols[k]), sq(0,.5+k,.5,'z',cols[k]),
+         sq(-.5,.5+k,0,'x',cols[k]), sq(.5,.5+k,0,'x',cols[k])]));
+     }
+     g.push(G('Đội chóp tháp',pyramidTop(0,3,0,'yellow')));
+     return g;
+   }},
+ { id:'ten-lua', name:'Tên lửa mini', cat:'Xe cộ', bg:'#e6f7f4', view:[.65,.95],
+   desc:'Thân tên lửa hai tầng, mũi nhọn và bốn cánh lái.',
+   build:function(){
+     var g=[
+       G('Dựng thân tên lửa tầng dưới',[
+         sq(0,.5,-.5,'z','white'),sq(0,.5,.5,'z','white'),sq(-.5,.5,0,'x','sky'),sq(.5,.5,0,'x','sky')]),
+       G('Dựng thân tầng trên',[
+         sq(0,1.5,-.5,'z','sky'),sq(0,1.5,.5,'z','sky'),sq(-.5,1.5,0,'x','white'),sq(.5,1.5,0,'x','white')]),
+       G('Gắn bốn cánh lái ở chân',[
+         tri(0,.42,.78,'z','red',null,[.8,.85]), tri(0,.42,-.78,'z','red',null,[.8,.85]),
+         tri(.78,.42,0,'x','red',null,[.8,.85]), tri(-.78,.42,0,'x','red',null,[.8,.85])]),
+       G('Đội mũi tên lửa',pyramidTop(0,2,0,'red')),
+       G('Gắn cửa sổ tròn', [sq(0,1.5,.56,'z','yellow',null,[.45,.45])])
+     ];
+     return g;
+   }},
+ { id:'o-to', name:'Ô tô nhỏ', cat:'Xe cộ', bg:'#fff3e0', view:[.8,1.0],
+   desc:'Xe bốn bánh có cabin — lắp xong là đẩy đi được ngay.',
+   build:function(){
+     var g=[],p=[],i,j;
+     for(i=0;i<3;i++)for(j=0;j<2;j++)p.push(sq(i,0,j,'y','red'));
+     g.push(G('Lắp sàn xe',p));
+     g.push(G('Dựng cabin giữa xe',[
+       sq(1,.5,-.5,'z','sky'),sq(1,.5,1.5,'z','sky'),
+       sq(.5,.5,.5,'x','sky'),sq(1.5,.5,.5,'x','sky')]));
+     g.push(G('Đậy nóc cabin',[sq(1,1,.5,'y','yellow')]));
+     g.push(G('Gắn bốn bánh xe',[
+       sq(.15,-.18,-.56,'z','gray',null,[.62,.62]),sq(1.85,-.18,-.56,'z','gray',null,[.62,.62]),
+       sq(.15,-.18,1.56,'z','gray',null,[.62,.62]),sq(1.85,-.18,1.56,'z','gray',null,[.62,.62])]));
+     return g;
+   }},
+ { id:'cay-thong', name:'Cây thông', cat:'Thiên nhiên', bg:'#e6f7ec', view:[.6,.92],
+   desc:'Ba tầng lá xanh xếp chồng, trên đỉnh là ngôi sao vàng.',
+   build:function(){
+     var g=[G('Dựng thân cây',[
+       sq(0,.5,-.5,'z','brown'),sq(0,.5,.5,'z','brown'),sq(-.5,.5,0,'x','brown'),sq(.5,.5,0,'x','brown')])];
+     var layers=[[1,'green',1.7],[1.75,'teal',1.35],[2.45,'green',1.0]];
+     layers.forEach(function(L,idx){
+       g.push(G('Xếp tầng lá '+(idx+1),pyramidTop(0,L[0],0,L[1],L[2])));
+     });
+     g.push(G('Gắn sao trên đỉnh',[tri(0,3.45,0,'z','yellow',null,[.7,.8])]));
+     return g;
+   }},
+ { id:'buom', name:'Bướm xinh', cat:'Động vật', bg:'#fdeaf4', view:[.12,1.35],
+   desc:'Tranh phẳng cánh bướm hồng — xếp trên bàn như tranh ghép hình.',
+   build:function(){
+     var g=mosaic(['PPBPP','.PBP.','PPBPP'],{P:'pink',B:'purple'});
+     g.push(G('Gắn hai râu bướm',[
+       tri(1,3.35,0,'z','purple',null,[.7,.8]), tri(3,3.35,0,'z','purple',null,[.7,.8])]));
+     return g;
+   }},
+ { id:'mat-meo', name:'Mặt mèo cam', cat:'Động vật', bg:'#fff3e0', view:[.12,1.35],
+   desc:'Mèo cam tai nhọn, mũi hồng — tranh phẳng xếp từng hàng.',
+   build:function(){
+     return mosaic(['O...O','OOOOO','OKOKO','OOPOO','.OOO.'],
+       {O:'orange',K:'black',P:'pink'});
+   }},
+ { id:'trai-tim', name:'Trái tim đỏ', cat:'Sáng tạo', bg:'#ffe9ee', view:[.12,1.35],
+   desc:'Trái tim đỏ rực xếp từ dưới lên trên, tặng người bé thương.',
+   build:function(){
+     return mosaic(['RR.RR','RRRRR','RRRRR','.RRR.','..R..'],{R:'red'});
+   }},
+ { id:'thuyen', name:'Thuyền buồm', cat:'Xe cộ', bg:'#e3f2fd', view:[.75,1.0],
+   desc:'Thuyền căng buồm trắng, cờ đỏ trên đỉnh cột.',
+   build:function(){
+     var g=[],p=[],i,j;
+     for(i=0;i<3;i++)for(j=0;j<2;j++)p.push(sq(i,0,j,'y','brown'));
+     g.push(G('Lắp đáy thuyền',p));
+     p=[]; for(i=0;i<3;i++){p.push(sq(i,.5,-.5,'z','blue'));p.push(sq(i,.5,1.5,'z','blue'));}
+     g.push(G('Dựng hai mạn thuyền',p));
+     g.push(G('Bịt mũi và đuôi thuyền',[sq(-.5,.5,.5,'x','teal'),sq(2.5,.5,.5,'x','teal')]));
+     g.push(G('Dựng cột buồm',[
+       sq(1,1.5,.5,'z','brown',null,[.32,1]),sq(1,2.5,.5,'z','brown',null,[.32,1])]));
+     g.push(G('Căng cánh buồm lớn',[tri(1.62,1.85,.5,'z','white',null,[1.5,1.9])]));
+     g.push(G('Căng buồm nhỏ và treo cờ',[
+       tri(.45,1.95,.5,'z','sky',null,[1.0,1.5]),
+       tri(1.3,3.15,.5,'z','red',null,[.65,.6])]));
+     return g;
+   }},
+ { id:'may-bay', name:'Máy bay', cat:'Xe cộ', bg:'#e8f4fd', view:[.85,.75],
+   desc:'Cánh dài hai bên, đuôi đứng thẳng — sẵn sàng cất cánh.',
+   build:function(){
+     var g=[],p=[],i;
+     for(i=0;i<5;i++)p.push(sq(i,0,1,'y','white'));
+     g.push(G('Lắp thân máy bay',p));
+     g.push(G('Gắn mũi nhọn',[tri(5.35,0,1,'y','red',[0,0,-90],[1,1])]));
+     g.push(G('Lắp cánh chính hai bên',[
+       sq(2,0,0,'y','blue'),sq(2,0,2,'y','blue'),sq(2,0,-1,'y','sky'),sq(2,0,3,'y','sky')]));
+     g.push(G('Lắp cánh đuôi',[
+       sq(0,0,0,'y','blue'),sq(0,0,2,'y','blue'),
+       tri(0,.5,1,'x','red',null,[1,1])]));
+     g.push(G('Dựng buồng lái',[
+       sq(3,.5,.5,'z','sky'),sq(3,.5,1.5,'z','sky'),sq(3,1,1,'y','yellow')]));
+     return g;
+   }},
+ { id:'robot', name:'Robot vui vẻ', cat:'Sáng tạo', bg:'#eceff4', view:[.12,1.35],
+   desc:'Robot mắt sáng, miệng cười — tranh phẳng nhiều màu.',
+   build:function(){
+     return mosaic([
+       '..Y..',
+       '.GGG.',
+       'GWKWG',
+       '.GGG.',
+       'BRRRB',
+       'B.R.B',
+       '.G.G.'
+     ],{Y:'yellow',G:'gray',W:'white',K:'black',B:'blue',R:'red'});
+   }},
+ { id:'lau-dai', name:'Lâu đài pha lê', cat:'Nhà cửa', bg:'#f1eafd', view:[.75,.85],
+   desc:'Tường thành cao hai tầng, răng cưa tím và cổng vòm.',
+   build:function(){
+     var g=room(0,0,4,3,2,{floorC:'sky',backC:'purple',sideC:'blue',frontC:'purple',door:1});
+     var p=[],i;
+     for(i=0;i<4;i++){ p.push(tri(i,2.32,-.5,'z','pink',null,[.85,.7]));
+                       p.push(tri(i,2.32,2.5,'z','pink',null,[.85,.7])); }
+     g.push(G('Gắn răng cưa trên tường thành',p));
+     g.push(G('Dựng tháp canh giữa sân',[
+       sq(1.5,.5,.5,'z','teal'),sq(1.5,.5,1.5,'z','teal'),
+       sq(1,.5,1,'x','teal'),sq(2,.5,1,'x','teal'),
+       sq(1.5,1.5,.5,'z','sky'),sq(1.5,1.5,1.5,'z','sky'),
+       sq(1,1.5,1,'x','sky'),sq(2,1.5,1,'x','sky')]));
+     g.push(G('Đội chóp tháp canh',pyramidTop(1.5,2,1,'yellow',1.15)));
+     g.push(G('Treo cờ trên cổng',[tri(1,2.75,2.5,'z','red',null,[.8,.85])]));
+     return g;
+   }},
+ { id:'tau-hoa', name:'Tàu hỏa nhỏ', cat:'Xe cộ', bg:'#e6f7ec', view:[.85,.95],
+   desc:'Đầu tàu kéo một toa hàng — mẫu dài nhất cho bé kiên nhẫn.',
+   build:function(){
+     var g=[],p=[],i,j;
+     function wagon(x0,bodyC,cabin){
+       var gg=[];
+       p=[]; for(i=0;i<3;i++)for(j=0;j<2;j++)p.push(sq(x0+i,0,j,'y','gray'));
+       gg.push(G('Lắp sàn '+(cabin?'đầu tàu':'toa hàng'),p));
+       p=[]; for(i=0;i<3;i++){p.push(sq(x0+i,.5,-.5,'z',bodyC));p.push(sq(x0+i,.5,1.5,'z',bodyC));}
+       p.push(sq(x0-.5,.5,.5,'x',bodyC)); p.push(sq(x0+2.5,.5,.5,'x',bodyC));
+       gg.push(G('Dựng thành '+(cabin?'đầu tàu':'toa hàng'),p));
+       gg.push(G('Gắn bánh '+(cabin?'đầu tàu':'toa hàng'),[
+         sq(x0+.15,-.2,-.56,'z','black',null,[.62,.62]),sq(x0+1.85,-.2,-.56,'z','black',null,[.62,.62]),
+         sq(x0+.15,-.2,1.56,'z','black',null,[.62,.62]),sq(x0+1.85,-.2,1.56,'z','black',null,[.62,.62])]));
+       return gg;
+     }
+     g=g.concat(wagon(4,'red',true));
+     g.push(G('Dựng cabin lái tàu',[
+       sq(4,1.5,-.5,'z','sky'),sq(4,1.5,1.5,'z','sky'),sq(3.5,1.5,.5,'x','sky'),sq(4.5,1.5,.5,'x','sky')]));
+     g.push(G('Đậy nóc cabin và gắn ống khói',[
+       sq(4,2,.5,'y','yellow'), sq(6,1.45,.5,'z','black',null,[.45,.9])]));
+     g=g.concat(wagon(0,'teal',false));
+     g.push(G('Chất hàng lên toa',[
+       sq(0,1.5,.5,'z','orange'),sq(1,1.5,.5,'z','yellow'),sq(2,1.5,.5,'z','pink'),
+       sq(.5,1,.5,'y','orange'),sq(1.5,1,.5,'y','yellow')]));
+     return g;
+   }},
+ { id:'kim-tu-thap', name:'Kim tự tháp bậc thang', cat:'Hình học', bg:'#fff6e0', view:[.75,.8],
+   desc:'Bốn bậc xếp chồng thu nhỏ dần, đỉnh là viên đá vàng.',
+   build:function(){
+     var g=[], cols=['orange','yellow','orange','yellow'];
+     for(var L=0;L<4;L++){
+       var n=5-L, off=L*.5, p=[], i;
+       for(i=0;i<n;i++){
+         p.push(sq(off+i,L,off,'y',cols[L]));
+         p.push(sq(off+i,L,off+n-1,'y',cols[L]));
+         if(i>0&&i<n-1){ p.push(sq(off,L,off+i,'y',cols[L])); p.push(sq(off+n-1,L,off+i,'y',cols[L])); }
+       }
+       g.push(G('Xếp bậc '+(L+1)+' ('+n+'×'+n+')',p));
+     }
+     g.push(G('Đặt viên đá đỉnh',[sq(2,4,2,'y','red')]));
+     return g;
+   }},
+ { id:'cong-cau-vong', name:'Cổng cầu vồng', cat:'Hình học', bg:'#fdeaf4', view:[.15,1.25],
+   desc:'Bốn dải màu uốn thành cổng, hai chân cổng có mây trắng.',
+   build:function(){
+     var g=mosaic([
+       '..RRRRR..',
+       '.ROOOOOR.',
+       'ROYYYYYOR',
+       'ROY...YOR',
+       'ROY...YOR',
+       'ROY...YOR'
+     ],{R:'red',O:'orange',Y:'yellow'});
+     g.push(G('Đặt mây trắng hai chân cổng',[
+       sq(0,-1,0,'z','white'),sq(1,-1,0,'z','white'),sq(2,-1,0,'z','white'),
+       sq(6,-1,0,'z','white'),sq(7,-1,0,'z','white'),sq(8,-1,0,'z','white')]));
+     return g;
+   }},
+ { id:'truong-hoc', name:'Trường học', cat:'Nhà cửa', bg:'#fff6e0', view:[.75,.9],
+   desc:'Trường hai tầng mái đỏ, cờ bay trên nóc — bé đến lớp nào!',
+   build:function(){
+     var g=room(0,0,3,2,2,{floorC:'gray',backC:'yellow',sideC:'orange',frontC:'yellow',door:1,roof:true,roofC:'red'});
+     g.push(G('Treo cờ trên mái trường',[
+       sq(1,2.5,.5,'z','gray',null,[.18,1]),
+       tri(1.38,2.85,.5,'z','blue',null,[.75,.6])]));
+     return g;
+   }},
+ { id:'den-hai-dang', name:'Đèn hải đăng', cat:'Nhà cửa', bg:'#e3f2fd', view:[.7,.92],
+   desc:'Tháp sọc đỏ trắng cao bốn tầng, đèn vàng chiếu xa ra biển.',
+   build:function(){
+     var g=[G('Lắp chân đèn hải đăng',[sq(0,0,0,'y','sky')])];
+     var cols=['red','white','red','white'];
+     for(var k=0;k<4;k++){
+       g.push(G('Dựng tầng '+(k+1),[
+         sq(0,.5+k,-.5,'z',cols[k]),sq(0,.5+k,.5,'z',cols[k]),
+         sq(-.5,.5+k,0,'x',cols[k]),sq(.5,.5+k,0,'x',cols[k])]));
+     }
+     g.push(G('Gắn phòng đèn vàng',[
+       sq(0,4.5,-.5,'z','yellow'),sq(0,4.5,.5,'z','yellow'),
+       sq(-.5,4.5,0,'x','yellow'),sq(.5,4.5,0,'x','yellow')]));
+     g.push(G('Đội mái đèn',pyramidTop(0,5,0,'red',.95)));
+     g.push(G('Chiếu hai tia sáng',[
+       tri(1.35,4.5,0,'z','yellow',null,[1.5,.55]),
+       tri(-1.35,4.5,0,'z','yellow',null,[1.5,.55])]));
+     return g;
+   }},
+ { id:'cau-song', name:'Cầu qua sông', cat:'Nhà cửa', bg:'#e6f7f4', view:[.85,.95],
+   desc:'Cầu dài bắc qua sông xanh, lan can đỏ hai bên.',
+   build:function(){
+     var g=[],p=[],i;
+     for(i=0;i<5;i++){p.push(sq(i,0,0,'y','sky'));p.push(sq(i,0,1,'y','sky'));}
+     g.push(G('Trải mặt nước sông',p));
+     g.push(G('Dựng ba trụ cầu',[
+       sq(0,.5,.5,'x','gray'),sq(2,.5,.5,'x','gray'),sq(4,.5,.5,'x','gray')]));
+     p=[]; for(i=0;i<5;i++){p.push(sq(i,1,0,'y','brown'));p.push(sq(i,1,1,'y','brown'));}
+     g.push(G('Lát mặt cầu',p));
+     p=[]; for(i=0;i<5;i++){p.push(sq(i,1.5,-.5,'z','red'));p.push(sq(i,1.5,1.5,'z','red'));}
+     g.push(G('Gắn lan can hai bên',p));
+     return g;
+   }},
+ { id:'nha-cay', name:'Nhà trên cây', cat:'Nhà cửa', bg:'#e6f7ec', view:[.75,.92],
+   desc:'Ngôi nhà nhỏ nép trong tán lá, sàn gỗ trên thân cây.',
+   build:function(){
+     return [
+       G('Dựng thân cây',[
+         sq(0,.5,-.5,'z','brown'),sq(0,.5,.5,'z','brown'),
+         sq(-.5,.5,0,'x','brown'),sq(.5,.5,0,'x','brown')]),
+       G('Lát sàn nhà cây',[
+         sq(0,1,0,'y','green'),sq(1,1,0,'y','green'),sq(0,1,1,'y','green'),sq(1,1,1,'y','green')]),
+       G('Dựng tường nhà cây',[
+         sq(0,1.5,-.5,'z','yellow'),sq(1,1.5,-.5,'z','yellow'),
+         sq(-.5,1.5,0,'x','orange'),sq(-.5,1.5,1,'x','orange'),
+         sq(1.5,1.5,0,'x','orange'),sq(1.5,1.5,1,'x','orange'),
+         sq(0,1.5,1.5,'z','yellow')]),
+       G('Đậy mái nhà cây',[
+         sq(0,2,0,'y','red'),sq(1,2,0,'y','red'),sq(0,2,1,'y','red'),sq(1,2,1,'y','red')]),
+       G('Phủ lá quanh nhà cây',[
+         tri(-.85,1.35,.5,'x','green'),tri(1.85,1.35,.5,'x','green'),
+         tri(.5,1.35,-.85,'z','teal'),tri(.5,1.35,1.85,'z','teal')])
+     ];
+   }},
+ { id:'ban-hoc', name:'Bàn học của bé', cat:'Nhà cửa', bg:'#fff3e0', view:[.8,1.0],
+   desc:'Bàn gỗ có sách và đèn, ghế xanh ngồi học bài.',
+   build:function(){
+     return [
+       G('Lắp mặt bàn',[sq(0,1,0,'y','brown'),sq(1,1,0,'y','brown'),sq(2,1,0,'y','brown')]),
+       G('Dựng bốn chân bàn',[
+         sq(0,.5,-.5,'z','gray'),sq(2,.5,-.5,'z','gray'),
+         sq(0,.5,.5,'z','gray'),sq(2,.5,.5,'z','gray')]),
+       G('Đặt sách và đèn lên bàn',[
+         sq(1,1.07,0,'y','blue',null,[.85,.85]),
+         sq(2,1.45,0,'z','yellow',null,[.55,.85])]),
+       G('Lắp ghế ngồi học',[
+         sq(1,.55,1.6,'y','teal'),sq(1,1.05,2.1,'z','teal'),
+         sq(.68,.26,1.6,'z','gray',null,[.26,.52]),sq(1.32,.26,1.6,'z','gray',null,[.26,.52])])
+     ];
+   }},
+ { id:'xe-tai', name:'Xe tải chở hàng', cat:'Xe cộ', bg:'#e6f7f4', view:[.85,.95],
+   desc:'Thùng hàng xanh ngọc, cabin cam — chở hàng đi khắp nơi.',
+   build:function(){
+     var g=[],p=[],i,j;
+     for(i=0;i<4;i++)for(j=0;j<2;j++)p.push(sq(i,0,j,'y','gray'));
+     g.push(G('Lắp sàn xe tải',p));
+     g.push(G('Dựng thùng hàng',[
+       sq(0,.5,-.5,'z','teal'),sq(1,.5,-.5,'z','teal'),
+       sq(0,.5,1.5,'z','teal'),sq(1,.5,1.5,'z','teal'),
+       sq(-.5,.5,.5,'x','teal'),sq(0,1,.5,'y','green'),sq(1,1,.5,'y','green')]));
+     g.push(G('Dựng cabin lái xe',[
+       sq(3,.5,-.5,'z','sky'),sq(3,.5,1.5,'z','sky'),
+       sq(3.5,.5,.5,'x','orange'),sq(3,1,.5,'y','orange')]));
+     g.push(G('Gắn bốn bánh xe',[
+       sq(.2,-.18,-.56,'z','black',null,[.62,.62]),sq(3.2,-.18,-.56,'z','black',null,[.62,.62]),
+       sq(.2,-.18,1.56,'z','black',null,[.62,.62]),sq(3.2,-.18,1.56,'z','black',null,[.62,.62])]));
+     return g;
+   }},
+ { id:'xe-cuu-hoa', name:'Xe cứu hỏa', cat:'Xe cộ', bg:'#ffe9ee', view:[.85,.95],
+   desc:'Xe đỏ có thang vàng và đèn xanh — sẵn sàng cứu hộ!',
+   build:function(){
+     var g=[],p=[],i,j;
+     for(i=0;i<4;i++)for(j=0;j<2;j++)p.push(sq(i,0,j,'y','gray'));
+     g.push(G('Lắp sàn xe cứu hỏa',p));
+     g.push(G('Dựng thân xe đỏ',[
+       sq(0,.5,-.5,'z','red'),sq(1,.5,-.5,'z','red'),sq(2,.5,-.5,'z','red'),
+       sq(0,.5,1.5,'z','red'),sq(1,.5,1.5,'z','red'),sq(2,.5,1.5,'z','red'),
+       sq(-.5,.5,.5,'x','red')]));
+     g.push(G('Dựng cabin lái xe',[
+       sq(3,.5,-.5,'z','sky'),sq(3,.5,1.5,'z','sky'),
+       sq(3.5,.5,.5,'x','red'),sq(3,1,.5,'y','red')]));
+     g.push(G('Gắn thang và đèn cứu hỏa',[
+       sq(1,1.28,.5,'y','yellow',null,[2.6,.42]),
+       sq(3,1.28,.5,'z','blue',null,[.55,.55])]));
+     g.push(G('Gắn bốn bánh xe',[
+       sq(.2,-.18,-.56,'z','black',null,[.62,.62]),sq(3.2,-.18,-.56,'z','black',null,[.62,.62]),
+       sq(.2,-.18,1.56,'z','black',null,[.62,.62]),sq(3.2,-.18,1.56,'z','black',null,[.62,.62])]));
+     return g;
+   }},
+ { id:'truc-thang', name:'Trực thăng', cat:'Xe cộ', bg:'#e8f4fd', view:[.85,.8],
+   desc:'Cánh quạt quay tít trên nóc, đuôi dài có cánh lái đỏ.',
+   build:function(){
+     return [
+       G('Lắp thân trực thăng',[
+         sq(0,0,0,'y','orange'),sq(1,0,0,'y','orange'),sq(2,0,0,'y','orange')]),
+       G('Dựng buồng lái',[
+         sq(1,.5,-.5,'z','sky'),sq(1,.5,.5,'z','sky'),
+         sq(2.5,.5,0,'x','orange'),sq(1,1,0,'y','orange')]),
+       G('Gắn đuôi trực thăng',[
+         sq(-1,.35,0,'y','gray'),sq(-2,.35,0,'y','gray'),
+         tri(-2,.85,0,'x','red')]),
+       G('Gắn cánh quạt trên nóc',[
+         sq(1,1.35,0,'z','black',null,[.26,.7]),
+         sq(1,1.74,0,'y','gray',null,[3.3,.3]),
+         sq(1,1.74,0,'y','gray',null,[.3,3.3])]),
+       G('Gắn hai càng đáp',[
+         sq(1,-.45,-.62,'y','black',null,[2.3,.24]),
+         sq(1,-.45,.62,'y','black',null,[2.3,.24])])
+     ];
+   }},
+ { id:'tau-ngam', name:'Tàu ngầm vàng', cat:'Xe cộ', bg:'#e3f2fd', view:[.85,.95],
+   desc:'Tàu ngầm lặn sâu dưới biển, kính tiềm vọng ngó lên mặt nước.',
+   build:function(){
+     return [
+       G('Dựng thân tàu ngầm',[
+         sq(0,.5,-.5,'z','yellow'),sq(1,.5,-.5,'z','yellow'),sq(2,.5,-.5,'z','yellow'),
+         sq(0,.5,.5,'z','yellow'),sq(1,.5,.5,'z','yellow'),sq(2,.5,.5,'z','yellow')]),
+       G('Gắn mũi và đuôi tàu',[
+         tri(3.3,.5,0,'y','orange',[0,0,-90]),
+         tri(-1.3,.5,0,'y','orange',[0,0,90])]),
+       G('Đậy nóc và đáy tàu',[
+         sq(0,1,0,'y','yellow'),sq(1,1,0,'y','yellow'),sq(2,1,0,'y','yellow'),
+         sq(0,0,0,'y','teal'),sq(1,0,0,'y','teal'),sq(2,0,0,'y','teal')]),
+       G('Dựng tháp chỉ huy',[
+         sq(1,1.5,-.5,'z','orange'),sq(1,1.5,.5,'z','orange'),
+         sq(.5,1.5,0,'x','orange'),sq(1.5,1.5,0,'x','orange')]),
+       G('Gắn kính tiềm vọng và cửa sổ',[
+         sq(1,2.25,0,'z','gray',null,[.26,.5]),
+         sq(0,.5,-.57,'z','sky',null,[.45,.45]),sq(2,.5,-.57,'z','sky',null,[.45,.45]),
+         sq(0,.5,.57,'z','sky',null,[.45,.45]),sq(2,.5,.57,'z','sky',null,[.45,.45])])
+     ];
+   }},
+ { id:'khinh-khi-cau', name:'Khinh khí cầu', cat:'Xe cộ', bg:'#fdeaf4', view:[.7,.95],
+   desc:'Bóng bay bảy màu bay lên trời, giỏ mây treo bên dưới.',
+   build:function(){
+     return [
+       G('Lắp giỏ khinh khí cầu',[
+         sq(0,0,0,'y','brown'),
+         sq(0,.5,-.5,'z','brown'),sq(0,.5,.5,'z','brown'),
+         sq(-.5,.5,0,'x','brown'),sq(.5,.5,0,'x','brown')]),
+       G('Buộc dây treo giỏ',[
+         sq(-.35,1.4,0,'z','gray',[0,0,24],[.16,1.15]),
+         sq(.35,1.4,0,'z','gray',[0,0,-24],[.16,1.15])]),
+       G('Thổi bóng bay tầng dưới',[
+         sq(0,2.2,-.5,'z','red'),sq(0,2.2,.5,'z','pink'),
+         sq(-.5,2.2,0,'x','yellow'),sq(.5,2.2,0,'x','sky')]),
+       G('Thổi bóng bay tầng trên',[
+         sq(0,3.2,-.5,'z','pink'),sq(0,3.2,.5,'z','red'),
+         sq(-.5,3.2,0,'x','sky'),sq(.5,3.2,0,'x','yellow')]),
+       G('Đội chóp bóng bay',pyramidTop(0,3.7,0,'purple',.9))
+     ];
+   }},
+ { id:'xe-bus', name:'Xe buýt vàng', cat:'Xe cộ', bg:'#fff6e0', view:[.85,.95],
+   desc:'Xe buýt dài chở cả lớp đi chơi, cửa sổ xanh trời.',
+   build:function(){
+     var g=[],p=[],i,j;
+     for(i=0;i<4;i++)for(j=0;j<2;j++)p.push(sq(i,0,j,'y','gray'));
+     g.push(G('Lắp sàn xe buýt',p));
+     p=[]; for(i=0;i<4;i++){p.push(sq(i,.5,-.5,'z','yellow'));p.push(sq(i,.5,1.5,'z','sky'));}
+     g.push(G('Dựng thành xe và cửa sổ',p));
+     g.push(G('Bịt đầu và đuôi xe',[
+       sq(-.5,.5,.5,'x','orange'),sq(3.5,.5,.5,'x','orange')]));
+     p=[]; for(i=0;i<4;i++)p.push(sq(i,1,.5,'y','orange'));
+     g.push(G('Đậy nóc xe',p));
+     g.push(G('Gắn bốn bánh xe',[
+       sq(.2,-.18,-.56,'z','black',null,[.62,.62]),sq(3.2,-.18,-.56,'z','black',null,[.62,.62]),
+       sq(.2,-.18,1.56,'z','black',null,[.62,.62]),sq(3.2,-.18,1.56,'z','black',null,[.62,.62])]));
+     return g;
+   }},
+ { id:'ca-vang', name:'Cá vàng', cat:'Động vật', bg:'#e3f2fd', view:[.12,1.35],
+   desc:'Cá vàng đuôi hồng bơi lội — tranh phẳng xếp từng hàng.',
+   build:function(){
+     var g=mosaic(['..OOO.','.OOOOO','TOOOKO','.OOOOO','..OOO.'],
+       {O:'orange',K:'black',T:'pink'});
+     g.push(G('Gắn vây trên lưng cá',[tri(2,5.35,0,'z','pink',null,[.85,.8])]));
+     return g;
+   }},
+ { id:'chim-canh-cut', name:'Chim cánh cụt', cat:'Động vật', bg:'#eceff4', view:[.12,1.35],
+   desc:'Cánh cụt bụng trắng, mỏ cam, chân cam lạch bạch.',
+   build:function(){
+     return mosaic(['.KKK.','KKKKK','KWWWK','KWOWK','KWWWK','.O.O.'],
+       {K:'black',W:'white',O:'orange'});
+   }},
+ { id:'cho-con', name:'Chó con', cat:'Động vật', bg:'#fff3e0', view:[.12,1.35],
+   desc:'Chó nâu tai dựng, mũi hồng, lưỡi thè ra cười.',
+   build:function(){
+     var g=mosaic(['B...B','BBBBB','BKBKB','BBPBB','.BBB.'],
+       {B:'brown',K:'black',P:'pink'});
+     g.push(G('Gắn lưỡi hồng',[sq(2,-1,0,'z','pink',null,[.7,.9])]));
+     return g;
+   }},
+ { id:'rua-bien', name:'Rùa biển', cat:'Động vật', bg:'#e6f7f4', view:[.12,1.35],
+   desc:'Rùa xanh mai tròn bơi chậm rãi dưới biển.',
+   build:function(){
+     var g=mosaic(['..GGGG..','.GGGGGG.','GGGGGGGH','.GGGGGG.','..G..G..'],
+       {G:'green',H:'teal'});
+     g.push(G('Gắn mắt rùa',[sq(7,2,.07,'z','black',null,[.36,.36])]));
+     return g;
+   }},
+ { id:'voi-con', name:'Voi con', cat:'Động vật', bg:'#eceff4', view:[.12,1.35],
+   desc:'Voi xám tai hồng, vòi dài phun nước mát.',
+   build:function(){
+     var g=mosaic(['..GGGG.','.GGGGGG','.GKGGGG','.GGGG.G','.G..G.G','.G..G..'],
+       {G:'gray',K:'black'});
+     g.push(G('Gắn tai hồng cho voi',[sq(2.6,3,.07,'z','pink',null,[.85,.95])]));
+     return g;
+   }},
+ { id:'cu-meo', name:'Cú mèo', cat:'Động vật', bg:'#f1eafd', view:[.12,1.35],
+   desc:'Cú nâu mắt to tròn, thức đêm canh gác khu rừng.',
+   build:function(){
+     return mosaic(['B.....B','BBBBBBB','BWKBKWB','BBBOBBB','.BBBBB.','.B...B.'],
+       {B:'brown',W:'white',K:'black',O:'orange'});
+   }},
+ { id:'hoa-huong-duong', name:'Hoa hướng dương', cat:'Thiên nhiên', bg:'#fff6e0', view:[.12,1.3],
+   desc:'Hoa vàng rực rỡ luôn hướng về mặt trời.',
+   build:function(){
+     var g=mosaic(['Y.Y.Y','YYYYY','YBBBY','YYYYY','.Y.Y.'],
+       {Y:'yellow',B:'brown'});
+     g.push(G('Dựng thân và lá hoa',[
+       sq(2,-1,0,'z','green'),sq(2,-2,0,'z','green'),
+       tri(1.35,-1.5,0,'z','teal',null,[.85,.8])]));
+     return g;
+   }},
+ { id:'mat-troi', name:'Mặt trời cười', cat:'Thiên nhiên', bg:'#fff3e0', view:[.12,1.3],
+   desc:'Mặt trời má hồng, tia nắng cam tỏa bốn phía.',
+   build:function(){
+     var g=mosaic(['.YYY.','YYYYY','YKYKY','YYPYY','.YYY.'],
+       {Y:'yellow',K:'black',P:'pink'});
+     g.push(G('Gắn tia nắng bốn phía',[
+       tri(2,5.4,0,'z','orange'),tri(2,-1.4,0,'z','orange',[0,0,180]),
+       tri(-1.4,2,0,'z','orange',[0,0,90]),tri(5.4,2,0,'z','orange',[0,0,-90])]));
+     return g;
+   }},
+ { id:'cay-tao', name:'Cây táo', cat:'Thiên nhiên', bg:'#e6f7ec', view:[.65,.92],
+   desc:'Tán lá xanh hai tầng, táo đỏ chín mọng treo đầy cành.',
+   build:function(){
+     return [
+       G('Dựng thân cây',[
+         sq(0,.5,-.5,'z','brown'),sq(0,.5,.5,'z','brown'),
+         sq(-.5,.5,0,'x','brown'),sq(.5,.5,0,'x','brown')]),
+       G('Xếp tầng lá 1',pyramidTop(0,1,0,'green',1.9)),
+       G('Xếp tầng lá 2',pyramidTop(0,1.85,0,'teal',1.45)),
+       G('Treo táo đỏ lên cây',[
+         sq(-.62,1.55,.88,'z','red',null,[.4,.4]),
+         sq(.58,2.1,.72,'z','red',null,[.4,.4]),
+         sq(.05,1.22,1.0,'z','red',null,[.4,.4])])
+     ];
+   }},
+ { id:'nui-tuyet', name:'Núi tuyết', cat:'Thiên nhiên', bg:'#e8f4fd', view:[.7,.9],
+   desc:'Đỉnh núi phủ tuyết trắng, mặt trời vàng bên sườn núi.',
+   build:function(){
+     return [
+       G('Dựng chân núi',pyramidTop(0,0,0,'blue',2.6)),
+       G('Xếp sườn núi',pyramidTop(0,1.05,0,'sky',1.8)),
+       G('Phủ tuyết trắng trên đỉnh',pyramidTop(0,1.95,0,'white',1.0)),
+       G('Gắn mặt trời bên núi',[sq(2.3,3.1,0,'z','yellow',null,[.75,.75])])
+     ];
+   }},
+ { id:'dam-may-mua', name:'Đám mây mưa', cat:'Thiên nhiên', bg:'#e3f2fd', view:[.12,1.3],
+   desc:'Mây trắng thả hạt mưa xanh và tia chớp vàng.',
+   build:function(){
+     var g=mosaic(['.WWWW.','WWWWWW','WWWWWW'],{W:'white'});
+     g.push(G('Thả hạt mưa xuống',[
+       tri(1,-1,0,'z','sky',[0,0,180],[.7,.85]),
+       tri(4,-1,0,'z','sky',[0,0,180],[.7,.85]),
+       tri(1.8,-1.7,0,'z','blue',[0,0,180],[.7,.85]),
+       tri(3.4,-1.7,0,'z','blue',[0,0,180],[.7,.85])]));
+     g.push(G('Gắn tia chớp vàng',[tri(2.5,-1.05,.07,'z','yellow',[0,0,180],[.75,.95])]));
+     return g;
+   }},
+ { id:'ngoi-sao', name:'Ngôi sao vàng', cat:'Hình học', bg:'#fff6e0', view:[.12,1.35],
+   desc:'Ngôi sao năm cánh lấp lánh trên bầu trời đêm.',
+   build:function(){
+     var g=mosaic(['..Y..','.YYY.','YYYYY','.YYY.','Y...Y'],{Y:'yellow'});
+     g.push(G('Gắn tâm sao cam',[sq(2,2,.07,'z','orange',null,[.52,.52])]));
+     return g;
+   }},
+ { id:'khoi-lap-phuong', name:'Khối lập phương', cat:'Hình học', bg:'#e8f4fd', view:[.75,.9],
+   desc:'Khối hộp vuông vức sáu mặt, mỗi mặt một màu.',
+   build:function(){
+     return room(0,0,2,2,2,{floorC:'sky',backC:'blue',sideC:'teal',frontC:'green',roof:true,roofC:'yellow'});
+   }},
+ { id:'thap-xoan', name:'Tháp xoắn màu', cat:'Hình học', bg:'#fdeaf4', view:[.65,.92],
+   desc:'Sáu miếng xoay ngang dọc chồng lên nhau thành tháp xoắn.',
+   build:function(){
+     var g=[G('Lắp sàn tháp',[sq(0,0,0,'y','sky')])];
+     var cols=['red','orange','yellow','green','blue','purple'];
+     for(var k=0;k<6;k++){
+       g.push(G('Xoay miếng tầng '+(k+1),
+         [sq(0,.5+k,0,k%2?'x':'z',cols[k])]));
+     }
+     g.push(G('Gắn sao trên đỉnh',[tri(0,6.45,0,'z','yellow',null,[.75,.85])]));
+     return g;
+   }},
+ { id:'hoa-hinh-hoc', name:'Hoa hình học', cat:'Hình học', bg:'#f1eafd', view:[.12,1.35],
+   desc:'Bông hoa đối xứng bốn phía — xếp thật cân đối nhé.',
+   build:function(){
+     return mosaic([
+       'P..B..P','.B.Y.B.','..YYY..','BYWPWYB','..YYY..','.B.Y.B.','P..B..P'
+     ],{P:'pink',B:'blue',Y:'yellow',W:'white'});
+   }},
+ { id:'dan-guitar', name:'Đàn guitar', cat:'Sáng tạo', bg:'#fff3e0', view:[.12,1.3],
+   desc:'Đàn cam thân tròn, cần đàn nâu — gảy lên nào!',
+   build:function(){
+     return mosaic(['...BB.','..B...','.OOO..','OOOOO.','OOKOO.','.OOO..'],
+       {B:'brown',O:'orange',K:'black'});
+   }},
+ { id:'kem-oc-que', name:'Kem ốc quế', cat:'Sáng tạo', bg:'#fdeaf4', view:[.12,1.3],
+   desc:'Kem dâu hồng rắc cốm xanh, cherry đỏ trên đỉnh.',
+   build:function(){
+     var g=mosaic(['.PPP.','PPPPP','PBPBP','.OOO.','..O..'],
+       {P:'pink',B:'blue',O:'orange'});
+     g.push(G('Đặt quả cherry trên đỉnh',[sq(2,5.35,0,'z','red',null,[.58,.58])]));
+     return g;
+   }},
+ { id:'banh-sinh-nhat', name:'Bánh sinh nhật', cat:'Sáng tạo', bg:'#fdeaf4', view:[.8,.95],
+   desc:'Bánh hồng phủ kem trắng, ba cây nến cháy sáng.',
+   build:function(){
+     var g=room(0,0,3,2,1,{floorC:'white',backC:'pink',sideC:'purple',frontC:'pink'});
+     var p=[],i,j;
+     for(i=0;i<3;i++)for(j=0;j<2;j++)p.push(sq(i,1,j,'y','white'));
+     g.push(G('Phủ kem trắng trên bánh',p));
+     g.push(G('Cắm ba cây nến',[
+       sq(0,1.5,.5,'z','yellow',null,[.32,1]),
+       sq(1,1.5,.5,'z','sky',null,[.32,1]),
+       sq(2,1.5,.5,'z','teal',null,[.32,1])]));
+     g.push(G('Thắp lửa nến',[
+       tri(0,2.22,.5,'z','orange',null,[.42,.55]),
+       tri(1,2.22,.5,'z','orange',null,[.42,.55]),
+       tri(2,2.22,.5,'z','orange',null,[.42,.55])]));
+     return g;
+   }},
+ { id:'dong-ho', name:'Đồng hồ', cat:'Sáng tạo', bg:'#eceff4', view:[.12,1.35],
+   desc:'Đồng hồ mặt trắng, kim giờ kim phút chỉ giờ học.',
+   build:function(){
+     var g=mosaic(['.GGG.','GWWWG','GWKWG','GWWWG','.GGG.'],
+       {G:'gray',W:'white',K:'black'});
+     g.push(G('Gắn kim giờ và kim phút',[
+       sq(2,2.38,.07,'z','black',[0,0,-32],[.17,.82]),
+       sq(2.34,1.82,.07,'z','red',[0,0,68],[.15,.68])]));
+     return g;
+   }},
+ { id:'den-long', name:'Đèn lồng đỏ', cat:'Sáng tạo', bg:'#ffe9ee', view:[.65,.92],
+   desc:'Đèn lồng đỏ cam treo cao, tua hồng đung đưa.',
+   build:function(){
+     return [
+       G('Gắn đáy đèn lồng',[sq(0,0,0,'y','yellow',null,[.72,.72])]),
+       G('Dựng thân đèn tầng dưới',[
+         sq(0,.5,-.5,'z','orange'),sq(0,.5,.5,'z','orange'),
+         sq(-.5,.5,0,'x','orange'),sq(.5,.5,0,'x','orange')]),
+       G('Dựng thân đèn tầng trên',[
+         sq(0,1.5,-.5,'z','red'),sq(0,1.5,.5,'z','red'),
+         sq(-.5,1.5,0,'x','red'),sq(.5,1.5,0,'x','red')]),
+       G('Gắn nắp và dây treo đèn',[
+         sq(0,2,0,'y','yellow',null,[.72,.72]),
+         sq(0,2.55,0,'z','gray',null,[.16,.95])]),
+       G('Treo tua hồng dưới đèn',[tri(0,-.58,0,'z','pink',null,[.62,.85])])
+     ];
+   }}
+];
+
+
+/* ===== bo dung dung chung cho kho mau mo rong (176 mau) ===== */
+function flatB(rows,map,extra){var g=mosaic(rows,map);return extra?g.concat(extra):g;}
+function towerB(n,cols,top,topC,extra){
+  var g=[G('Lắp nền mẫu',[sq(0,0,0,'y','sky')])];
+  for(var k=0;k<n;k++){var c=cols[k%cols.length];
+    g.push(G('Dựng tầng '+(k+1),[sq(0,.5+k,-.5,'z',c),sq(0,.5+k,.5,'z',c),
+      sq(-.5,.5+k,0,'x',c),sq(.5,.5+k,0,'x',c)]));}
+  if(top==='pyr')g.push(G('Gắn đỉnh',pyramidTop(0,n,0,topC||cols[cols.length-1])));
+  else if(top==='flag')g.push(G('Gắn cờ',[sq(0,n+.5,0,'z','gray',null,[.16,1]),
+      tri(.36,n+.82,0,'z',topC||'red',null,[.7,.55])]));
+  else if(top==='flat')g.push(G('Gắn đỉnh',[sq(0,n,0,'y',topC||cols[cols.length-1])]));
+  return extra?g.concat(extra):g;
+}
+function houseB(w,d,h,o,extra){
+  var g=room(0,0,w,d,h,{floorC:o.floor||'green',backC:o.back,sideC:o.side||o.back,
+    frontC:o.front||o.back,door:o.door,roof:o.roof==='flat',roofC:o.roofC||'red'});
+  if(o.roof==='gable'){
+    var cz=(d-1)/2;
+    g.push(G('Gắn hai đầu hồi tam giác',[
+      tri(-.5,h+.32,cz,'x',o.gable||'white',null,[d*.58,.85]),
+      tri(w-.5,h+.32,cz,'x',o.gable||'white',null,[d*.58,.85])]));
+    var p=[];
+    for(var i=0;i<w;i++){
+      p.push(sq(i,h+.34,d-.48,'z',o.roofC||'red',[-48,0,0],[1,1.18]));
+      p.push(sq(i,h+.34,-.02,'z',o.roofC||'red',[48,0,0],[1,1.18]));
+    }
+    g.push(G('Lợp mái dốc hai bên',p));
+  }
+  return extra?g.concat(extra):g;
+}
+function vehB(len,bodyC,roofC,extra){
+  var g=[],p=[],i,j;
+  for(i=0;i<len;i++)for(j=0;j<2;j++)p.push(sq(i,0,j,'y','gray'));
+  g.push(G('Lắp sàn xe',p));
+  p=[];
+  for(i=0;i<len-1;i++){p.push(sq(i,.5,-.5,'z',bodyC));p.push(sq(i,.5,1.5,'z',bodyC));}
+  p.push(sq(-.5,.5,.5,'x',bodyC));
+  g.push(G('Dựng thành xe',p));
+  g.push(G('Dựng cabin lái xe',[
+    sq(len-1,.5,-.5,'z','sky'),sq(len-1,.5,1.5,'z','sky'),
+    sq(len-.5,.5,.5,'x',bodyC),sq(len-1,1,.5,'y',roofC)]));
+  if(extra)g=g.concat(extra);
+  g.push(G('Gắn bốn bánh xe',[
+    sq(.2,-.18,-.56,'z','black',null,[.62,.62]),sq(len-.8,-.18,-.56,'z','black',null,[.62,.62]),
+    sq(.2,-.18,1.56,'z','black',null,[.62,.62]),sq(len-.8,-.18,1.56,'z','black',null,[.62,.62])]));
+  return g;
+}
+function creatureB(bodyC,headC,o,extra){
+  o=o||{};
+  var legC=o.legC||bodyC, hy=.5+(o.neck||0);
+  var g=[G('Gắn chân',[
+    sq(.15,-.35,-.35,'z',legC,null,[.34,.7]),sq(.15,-.35,1.35,'z',legC,null,[.34,.7]),
+    sq(1.85,-.35,-.35,'z',legC,null,[.34,.7]),sq(1.85,-.35,1.35,'z',legC,null,[.34,.7])])];
+  var p=[],i;
+  for(i=0;i<3;i++){p.push(sq(i,.5,-.5,'z',bodyC));p.push(sq(i,.5,1.5,'z',bodyC));}
+  p.push(sq(-.5,.5,.5,'x',bodyC));
+  for(i=0;i<3;i++)p.push(sq(i,1,.5,'y',bodyC));
+  g.push(G('Dựng phần thân',p));
+  if(o.neck){
+    p=[];
+    for(i=0;i<o.neck;i++){p.push(sq(3,.5+i,-.5,'z',headC));p.push(sq(3,.5+i,1.5,'z',headC));}
+    g.push(G('Dựng cổ dài',p));
+  }
+  g.push(G('Dựng đầu',[
+    sq(3,hy,-.5,'z',headC),sq(3,hy,1.5,'z',headC),
+    sq(3.5,hy,.5,'x',headC),sq(3,hy+.5,.5,'y',headC)]));
+  if(o.ears){
+    var ec=o.earC||headC;
+    if(o.ears==='long')g.push(G('Gắn tai',[
+      sq(3,hy+1.05,-.15,'z',ec,null,[.3,1.15]),sq(3,hy+1.05,1.15,'z',ec,null,[.3,1.15])]));
+    else if(o.ears==='round')g.push(G('Gắn tai',[
+      sq(3,hy+.62,-.3,'z',ec,null,[.5,.5]),sq(3,hy+.62,1.3,'z',ec,null,[.5,.5])]));
+    else g.push(G('Gắn tai',[
+      tri(3,hy+.78,-.25,'z',ec,null,[.55,.6]),tri(3,hy+.78,1.25,'z',ec,null,[.55,.6])]));
+  }
+  if(o.tail)g.push(G('Gắn đuôi',[sq(-.8,.72,.5,'z',o.tail,[0,0,42],[.3,1.05])]));
+  g.push(G('Gắn mắt',[
+    sq(3.57,hy+.14,.16,'x','black',null,[.3,.3]),
+    sq(3.57,hy+.14,.84,'x','black',null,[.3,.3]),
+    sq(3.57,hy-.26,.5,'x',o.nose||'pink',null,[.36,.3])]));
+  return extra?g.concat(extra):g;
+}
+function treeB(layers,extra){
+  var g=[G('Dựng thân cây',[
+    sq(0,.5,-.5,'z','brown'),sq(0,.5,.5,'z','brown'),
+    sq(-.5,.5,0,'x','brown'),sq(.5,.5,0,'x','brown')])];
+  layers.forEach(function(L,i){g.push(G('Xếp tầng lá '+(i+1),pyramidTop(0,L[0],0,L[1],L[2])));});
+  return extra?g.concat(extra):g;
+}
+function pyrB(n,cols){
+  var g=[];
+  for(var L=0;L<n-1;L++){
+    var m=n-L,off=L*.5,p=[],i;
+    for(i=0;i<m;i++){
+      p.push(sq(off+i,L,off,'y',cols[L%cols.length]));
+      p.push(sq(off+i,L,off+m-1,'y',cols[L%cols.length]));
+      if(i>0&&i<m-1){p.push(sq(off,L,off+i,'y',cols[L%cols.length]));
+                     p.push(sq(off+m-1,L,off+i,'y',cols[L%cols.length]));}
+    }
+    g.push(G('Xếp bậc '+(L+1)+' ('+m+'×'+m+')',p));
+  }
+  g.push(G('Đặt viên đá đỉnh',[sq((n-1)/2,n-1,(n-1)/2,'y',cols[cols.length-1])]));
+  return g;
+}
+function twinB(){
+  var g=[G('Lắp nền mẫu',[sq(0,0,0,'y','sky'),sq(3,0,0,'y','sky')])];
+  var cols=['blue','purple','pink'];
+  for(var k=0;k<3;k++){
+    var p=[];
+    [0,3].forEach(function(x){
+      p.push(sq(x,.5+k,-.5,'z',cols[k]),sq(x,.5+k,.5,'z',cols[k]),
+             sq(x-.5,.5+k,0,'x',cols[k]),sq(x+.5,.5+k,0,'x',cols[k]));
+    });
+    g.push(G('Dựng hai tháp',p));
+  }
+  g.push(G('Nối cầu giữa hai tháp',[sq(1,2.2,0,'z','yellow'),sq(2,2.2,0,'z','yellow')]));
+  g.push(G('Gắn đỉnh tháp',pyramidTop(0,3,0,'yellow').concat(pyramidTop(3,3,0,'yellow'))));
+  return g;
+}
+
+DESIGNS.push(
+ {id:"tiem-banh",name:"Tiệm bánh",nameEn:"Bakery",cat:"Nhà cửa",bg:'#e8f4fd',view:[0.75, 0.92],desc:"Tiệm bánh hồng mái nâu, mái che kẻ sọc và biển hiệu vàng.",descEn:"A pink bakery with a brown roof, a striped awning and a golden sign.",
+  build:function(){return houseB(3,2,1,{floor:"white",back:"pink",side:"white",front:"pink",door:1,roof:"gable",roofC:"brown",gable:"white"},[G("Gắn mái che",[sq(0,1.16,1.78,'z','red',[-35,0,0],[1,0.72]),sq(1,1.16,1.78,'z','white',[-35,0,0],[1,0.72]),sq(2,1.16,1.78,'z','red',[-35,0,0],[1,0.72])]),G("Gắn biển hiệu",[sq(1,1.78,1.56,'z','yellow',null,[0.85,0.5])])]);}},
+ {id:"nha-kho",name:"Nhà kho trang trại",nameEn:"Barn",cat:"Nhà cửa",bg:'#fdeaf4',view:[0.75, 0.92],desc:"Nhà kho đỏ mái xám, chong chóng gió trên nóc.",descEn:"A red barn with a gray roof and a weathervane on top.",
+  build:function(){return houseB(3,2,2,{floor:"brown",back:"red",side:"red",front:"red",door:1,roof:"gable",roofC:"gray",gable:"red"},[G("Trang trí thêm",[tri(1,3.05,0.5,'z','yellow',null,[0.7,0.7])])]);}},
+ {id:"nha-tuyet",name:"Nhà tuyết igloo",nameEn:"Igloo",cat:"Nhà cửa",bg:'#e6f7ec',view:[0.75, 0.92],desc:"Nhà tuyết trắng xanh, đường hầm chui vào thật ấm.",descEn:"A white-and-blue snow house with a cosy entrance tunnel.",
+  build:function(){return houseB(2,2,1,{floor:"sky",back:"white",side:"sky",front:"white",door:0,roof:"flat",roofC:"white"},[G("Dựng tường",[sq(-0.5,0.5,2,'x','white'),sq(0.5,0.5,2,'x','white'),sq(0,1,2,'y','white')])]);}},
+ {id:"nha-mai-ngoi",name:"Nhà mái ngói",nameEn:"Cottage",cat:"Nhà cửa",bg:'#fff3e0',view:[0.75, 0.92],desc:"Nhà vàng mái đỏ, ống khói xám và cửa sổ xanh trời.",descEn:"A yellow cottage with a red roof, gray chimney and sky-blue window.",
+  build:function(){return houseB(2,2,1,{floor:"green",back:"yellow",side:"orange",front:"yellow",door:0,roof:"gable",roofC:"red",gable:"orange"},[G("Gắn ống khói",[sq(0.25,1.95,0.15,'z','gray',null,[0.42,0.95])]),G("Gắn cửa sổ",[sq(1,0.55,1.56,'z','sky',null,[0.55,0.55])])]);}},
+ {id:"chung-cu",name:"Chung cư",nameEn:"Apartment Block",cat:"Nhà cửa",bg:'#f1eafd',view:[0.75, 0.92],desc:"Chung cư ba tầng, cửa sổ xanh sáng đèn khắp nơi.",descEn:"A three-storey apartment block with glowing blue windows.",
+  build:function(){return houseB(3,2,3,{floor:"gray",back:"orange",side:"yellow",front:"orange",door:1,roof:"flat",roofC:"brown"},[G("Gắn cửa sổ",[sq(0,1.6,1.56,'z','sky',null,[0.5,0.5]),sq(1,1.6,1.56,'z','sky',null,[0.5,0.5]),sq(2,1.6,1.56,'z','sky',null,[0.5,0.5]),sq(0,2.6,1.56,'z','sky',null,[0.5,0.5]),sq(1,2.6,1.56,'z','sky',null,[0.5,0.5]),sq(2,2.6,1.56,'z','sky',null,[0.5,0.5])])]);}},
+ {id:"thap-dong-ho",name:"Tháp đồng hồ",nameEn:"Clock Tower",cat:"Nhà cửa",bg:'#e6f7f4',view:[0.65, 0.92],desc:"Tháp cam vàng bốn tầng, mặt đồng hồ trắng nhìn ra phố.",descEn:"A four-storey orange-and-yellow tower with a white clock face.",
+  build:function(){return towerB(4,["orange", "yellow", "orange", "yellow"],'pyr','red',[G("Gắn chi tiết",[sq(0,3.5,0.56,'z','white',null,[0.72,0.72]),sq(0,3.62,0.63,'z','black',[0,0,-30],[0.14,0.5])])]);}},
+ {id:"thap-co",name:"Tháp cờ",nameEn:"Flag Tower",cat:"Nhà cửa",bg:'#fff6e0',view:[0.65, 0.92],desc:"Tháp xanh trắng ba tầng, cờ đỏ bay trên đỉnh.",descEn:"A blue-and-white tower, three storeys tall, red flag flying on top.",
+  build:function(){return towerB(3,["blue", "white", "blue"],'flag','red');}},
+ {id:"nha-ga",name:"Nhà ga",nameEn:"Train Station",cat:"Nhà cửa",bg:'#ffe9ee',view:[0.85, 0.95],desc:"Nhà ga xanh ngọc mái xanh, sân ga xám chờ tàu đến.",descEn:"A teal station with a blue roof and a gray platform.",
+  build:function(){return houseB(4,2,1,{floor:"gray",back:"teal",side:"sky",front:"white",door:1,roof:"flat",roofC:"blue"},[G("Lát đường",[sq(0,0,2.2,'y','gray'),sq(1,0,2.2,'y','gray'),sq(2,0,2.2,'y','gray'),sq(3,0,2.2,'y','gray')]),G("Gắn biển hiệu",[sq(1.5,1.45,1.56,'z','yellow',null,[1.1,0.5])])]);}},
+ {id:"benh-vien",name:"Bệnh viện",nameEn:"Hospital",cat:"Nhà cửa",bg:'#eceff4',view:[0.75, 0.92],desc:"Bệnh viện trắng hai tầng, dấu thập đỏ trên mái.",descEn:"A white two-storey hospital with a red cross on the roof.",
+  build:function(){return houseB(3,2,2,{floor:"sky",back:"white",side:"sky",front:"white",door:1,roof:"flat",roofC:"gray"},[G("Gắn dấu thập đỏ",[sq(1,2.07,0.5,'y','red',null,[0.95,0.32]),sq(1,2.1,0.5,'y','red',null,[0.32,0.95])])]);}},
+ {id:"tram-cuu-hoa",name:"Trạm cứu hỏa",nameEn:"Fire Station",cat:"Nhà cửa",bg:'#e3f2fd',view:[0.75, 0.92],desc:"Trạm cứu hỏa đỏ, thang vàng dựng sẵn bên cửa.",descEn:"A red fire station with a yellow ladder ready by the door.",
+  build:function(){return houseB(3,2,2,{floor:"gray",back:"red",side:"orange",front:"red",door:1,roof:"flat",roofC:"gray"},[G("Trang trí thêm",[sq(2.35,1.05,1.72,'z','yellow',[0,0,-24],[0.3,2.1]),tri(0,2.42,0.5,'z','yellow',null,[0.6,0.65])])]);}},
+ {id:"thu-vien",name:"Thư viện",nameEn:"Library",cat:"Nhà cửa",bg:'#e8f4fd',view:[0.75, 0.92],desc:"Thư viện tím hai tầng, biển sách trắng trước cửa.",descEn:"A purple two-storey library with a white book sign.",
+  build:function(){return houseB(3,2,2,{floor:"brown",back:"purple",side:"pink",front:"purple",door:1,roof:"gable",roofC:"blue",gable:"white"},[G("Gắn biển hiệu",[sq(1,2.25,1.56,'z','white',null,[0.8,0.55])])]);}},
+ {id:"cho-nho",name:"Chợ nhỏ",nameEn:"Market Stall",cat:"Nhà cửa",bg:'#fdeaf4',view:[0.75, 0.92],desc:"Sạp chợ mái đỏ, quầy xanh ngọc chất đầy trái cây.",descEn:"A market stall with a red canopy and fruit piled on the counter.",
+  build:function(){return [G("Lắp sàn",[sq(0,0,0,'y','brown'),sq(0,0,1,'y','brown'),sq(1,0,0,'y','brown'),sq(1,0,1,'y','brown'),sq(2,0,0,'y','brown'),sq(2,0,1,'y','brown')]),G("Dựng tường",[sq(0,0.5,-0.5,'z','yellow'),sq(1,0.5,-0.5,'z','yellow'),sq(2,0.5,-0.5,'z','yellow'),sq(0,0.5,1.5,'z','teal'),sq(1,0.5,1.5,'z','teal'),sq(2,0.5,1.5,'z','teal')]),G("Lợp mái che",[sq(0,1.32,0.5,'y','red'),sq(1,1.32,0.5,'y','red'),sq(2,1.32,0.5,'y','red')]),G("Xếp hàng hóa",[sq(0,1.18,1.15,'z','orange',null,[0.6,0.6]),sq(1,1.18,1.15,'z','green',null,[0.6,0.6]),sq(2,1.18,1.15,'z','pink',null,[0.6,0.6])])];}},
+ {id:"nha-vuon",name:"Nhà vườn",nameEn:"Garden Shed",cat:"Nhà cửa",bg:'#e6f7ec',view:[0.75, 0.92],desc:"Nhà vườn xanh nhỏ xinh, hoa hồng nở trước cửa.",descEn:"A little green garden shed with a pink flower by the door.",
+  build:function(){return houseB(2,2,1,{floor:"green",back:"teal",side:"green",front:"teal",door:0,roof:"flat",roofC:"brown"},[G("Trồng hoa",[tri(1.35,0.35,2.15,'z','pink',null,[0.7,0.75]),sq(1.35,-0.12,2.15,'z','green',null,[0.2,0.5])])]);}},
+ {id:"lau-dai-bang",name:"Lâu đài băng",nameEn:"Ice Castle",cat:"Nhà cửa",bg:'#fff3e0',view:[0.75, 0.92],desc:"Lâu đài băng trắng xanh, răng cưa lấp lánh và cờ xanh.",descEn:"A white-and-blue ice castle with sparkling battlements.",
+  build:function(){return houseB(3,3,2,{floor:"sky",back:"blue",side:"sky",front:"white",door:1},[G("Gắn chi tiết",[tri(0,2.32,-0.5,'z','white',null,[0.85,0.7]),tri(1,2.32,-0.5,'z','white',null,[0.85,0.7]),tri(2,2.32,-0.5,'z','white',null,[0.85,0.7]),tri(0,2.32,2.5,'z','white',null,[0.85,0.7]),tri(1,2.32,2.5,'z','white',null,[0.85,0.7]),tri(2,2.32,2.5,'z','white',null,[0.85,0.7])]),G("Gắn cờ",[sq(1,2.5,1,'z','gray',null,[0.16,1]),tri(1.36,2.82,1,'z','sky',null,[0.7,0.55])])]);}},
+ {id:"nha-tren-nui",name:"Nhà trên núi",nameEn:"Mountain Cabin",cat:"Nhà cửa",bg:'#f1eafd',view:[0.75, 0.92],desc:"Nhà gỗ nâu mái xanh, cây thông đứng cạnh hiên.",descEn:"A brown wooden cabin with a green roof and a pine beside it.",
+  build:function(){return houseB(2,2,1,{floor:"green",back:"brown",side:"orange",front:"brown",door:0,roof:"gable",roofC:"green",gable:"brown"},[G("Trồng cây",[sq(2.75,-0.15,0.5,'z','brown',null,[0.3,0.5]),tri(2.75,0.35,0.5,'z','green',null,[1.25,1.1]),tri(2.75,0.35,0.5,'x','teal',null,[1.25,1.1]),tri(2.75,1.05,0.5,'z','green',null,[0.9,0.9]),tri(2.75,1.05,0.5,'x','teal',null,[0.9,0.9])])]);}},
+ {id:"phong-ngu",name:"Phòng ngủ",nameEn:"Bedroom",cat:"Nhà cửa",bg:'#e6f7f4',view:[0.75, 0.92],desc:"Phòng ngủ hồng tím, giường êm, đèn vàng và thảm xanh.",descEn:"A pink-and-purple bedroom with a cosy bed, lamp and rug.",
+  build:function(){return [G("Lắp sàn",[sq(0,0,0,'y','white'),sq(0,0,1,'y','white'),sq(1,0,0,'y','white'),sq(1,0,1,'y','white'),sq(2,0,0,'y','white'),sq(2,0,1,'y','white')]),G("Dựng tường",[sq(0,0.5,-0.5,'z','sky'),sq(1,0.5,-0.5,'z','sky'),sq(2,0.5,-0.5,'z','sky'),sq(-0.5,0.5,0,'x','sky'),sq(-0.5,0.5,1,'x','sky')]),G("Đặt đồ đạc",[sq(0.1,0.2,0.5,'y','pink',null,[1.9,1.7]),sq(-0.25,0.34,0.5,'y','white',null,[0.7,0.95]),sq(0.55,0.32,0.5,'y','purple',null,[0.95,1.6]),sq(2.35,0.78,-0.15,'z','yellow',null,[0.52,0.95]),sq(1.7,0.07,1.25,'y','teal',null,[1.5,0.95])])];}},
+ {id:"nha-bep",name:"Nhà bếp",nameEn:"Kitchen",cat:"Nhà cửa",bg:'#fff6e0',view:[0.75, 0.92],desc:"Nhà bếp vàng, tủ lạnh trắng, bếp đen và nồi xám.",descEn:"A yellow kitchen with a white fridge, black stove and a pot.",
+  build:function(){return [G("Lắp sàn",[sq(0,0,0,'y','gray'),sq(0,0,1,'y','gray'),sq(1,0,0,'y','gray'),sq(1,0,1,'y','gray'),sq(2,0,0,'y','gray'),sq(2,0,1,'y','gray')]),G("Dựng tường",[sq(0,0.5,-0.5,'z','yellow'),sq(1,0.5,-0.5,'z','yellow'),sq(2,0.5,-0.5,'z','yellow'),sq(-0.5,0.5,0,'x','orange'),sq(-0.5,0.5,1,'x','orange')]),G("Đặt đồ đạc",[sq(1,0.5,0.12,'z','teal'),sq(2,0.5,0.12,'z','teal'),sq(2,0.62,0.2,'z','black',null,[0.72,0.72]),sq(0,0.95,0.12,'z','white',null,[0.85,1.9]),sq(2,1.18,0.12,'z','gray',null,[0.52,0.42])])];}},
+ {id:"phong-tam",name:"Phòng tắm",nameEn:"Bathroom",cat:"Nhà cửa",bg:'#ffe9ee',view:[0.75, 0.92],desc:"Phòng tắm xanh trắng, bồn tắm đầy nước và vòi sen.",descEn:"A blue-and-white bathroom with a full tub and a shower.",
+  build:function(){return [G("Lắp sàn",[sq(0,0,0,'y','sky'),sq(0,0,1,'y','sky'),sq(1,0,0,'y','sky'),sq(1,0,1,'y','sky'),sq(2,0,0,'y','sky'),sq(2,0,1,'y','sky')]),G("Dựng tường",[sq(0,0.5,-0.5,'z','white'),sq(1,0.5,-0.5,'z','white'),sq(2,0.5,-0.5,'z','white'),sq(-0.5,0.5,0,'x','teal'),sq(-0.5,0.5,1,'x','teal')]),G("Đặt đồ đạc",[sq(0.1,0.35,0.5,'y','white',null,[1.9,1.6]),sq(0.1,0.46,0.5,'y','sky',null,[1.6,1.3]),sq(2.35,1.55,-0.15,'z','gray',null,[0.62,0.4]),tri(2.15,0.95,-0.1,'z','sky',[0,0,180],[0.45,0.6]),tri(2.55,0.8,-0.1,'z','blue',[0,0,180],[0.45,0.6]),sq(1,1.25,-0.42,'z','sky',null,[0.8,0.9])])];}},
+ {id:"nha-ban-cong",name:"Nhà ban công hoa",nameEn:"Balcony House",cat:"Nhà cửa",bg:'#eceff4',view:[0.75, 0.92],desc:"Nhà hai tầng có ban công gỗ, hoa hồng nở trên lan can.",descEn:"A two-storey house with a wooden balcony full of pink flowers.",
+  build:function(){return houseB(2,2,2,{floor:"green",back:"yellow",side:"orange",front:"yellow",door:0,roof:"flat",roofC:"red"},[G("Trang trí thêm",[sq(0.5,1.07,1.98,'y','brown',null,[2,0.95]),sq(0,1.45,2.42,'z','gray'),sq(1,1.45,2.42,'z','gray'),tri(0,1.32,2.1,'z','pink',null,[0.55,0.6]),tri(1,1.32,2.1,'z','pink',null,[0.55,0.6])])]);}},
+ {id:"nha-may",name:"Nhà máy",nameEn:"Factory",cat:"Nhà cửa",bg:'#e3f2fd',view:[0.85, 0.95],desc:"Nhà máy xám dài, hai ống khói nhả khói trắng.",descEn:"A long gray factory with two chimneys puffing white smoke.",
+  build:function(){return houseB(4,2,2,{floor:"gray",back:"gray",side:"blue",front:"gray",door:1,roof:"flat",roofC:"blue"},[G("Gắn ống khói",[sq(0.3,2.62,0.5,'z','gray',null,[0.45,1.25]),sq(2.7,2.62,0.5,'z','gray',null,[0.45,1.25]),tri(0.3,3.55,0.5,'z','white',null,[0.75,0.8]),tri(2.7,3.55,0.5,'z','white',null,[0.75,0.8])])]);}},
+ {id:"nha-kinh",name:"Nhà kính trồng cây",nameEn:"Greenhouse",cat:"Nhà cửa",bg:'#e8f4fd',view:[0.75, 0.92],desc:"Nhà kính xanh trong, hàng cây xanh mướt trước sân.",descEn:"A glassy teal greenhouse with green plants out front.",
+  build:function(){return houseB(3,2,1,{floor:"green",back:"sky",side:"teal",front:"sky",door:1,roof:"flat",roofC:"sky"},[G("Trồng cây",[tri(0,0.35,2.25,'z','green',null,[0.8,0.85]),tri(1,0.35,2.25,'z','green',null,[0.8,0.85]),tri(2,0.35,2.25,'z','green',null,[0.8,0.85])])]);}},
+ {id:"cong-lang",name:"Cổng làng",nameEn:"Village Gate",cat:"Nhà cửa",bg:'#fdeaf4',view:[0.12, 1.35],desc:"Cổng làng cột đỏ, mái cam và hai đèn lồng hồng.",descEn:"A village gate with red pillars, an orange roof and pink lanterns.",
+  build:function(){return [G("Lát đường",[sq(0,-0.05,0,'y','gray'),sq(1,-0.05,0,'y','gray'),sq(2,-0.05,0,'y','gray'),sq(3,-0.05,0,'y','gray')]),G("Dựng trụ",[sq(0,0.5,0,'z','red'),sq(0,1.5,0,'z','red'),sq(3,0.5,0,'z','red'),sq(3,1.5,0,'z','red')]),G("Gác dầm ngang",[sq(0,2.2,0,'z','brown'),sq(1,2.2,0,'z','brown'),sq(2,2.2,0,'z','brown'),sq(3,2.2,0,'z','brown')]),G("Trang trí thêm",[tri(1.5,2.98,0,'z','orange',null,[2.3,1.05]),tri(0.75,1.62,0.12,'z','pink',[0,0,180],[0.55,0.7]),tri(2.25,1.62,0.12,'z','pink',[0,0,180],[0.55,0.7])])];}},
+ {id:"xe-canh-sat",name:"Xe cảnh sát",nameEn:"Police Car",cat:"Xe cộ",bg:'#e6f7ec',view:[0.85, 0.95],desc:"Xe cảnh sát xanh, đèn hiệu đỏ xanh trên nóc.",descEn:"A blue police car with red-and-blue lights on top.",
+  build:function(){return vehB(3,'blue','white',[G("Gắn đèn hiệu",[sq(2,1.3,0.25,'z','red',null,[0.5,0.5]),sq(2,1.3,0.75,'z','sky',null,[0.5,0.5]),sq(0.5,0.5,1.56,'z','white',null,[1.9,0.34])])]);}},
+ {id:"xe-cuu-thuong",name:"Xe cứu thương",nameEn:"Ambulance",cat:"Xe cộ",bg:'#fff3e0',view:[0.85, 0.95],desc:"Xe cứu thương trắng, dấu thập đỏ bên hông xe.",descEn:"A white ambulance with a red cross on its side.",
+  build:function(){return vehB(4,'white','red',[G("Gắn dấu thập đỏ",[sq(1,0.5,1.56,'z','red',null,[0.85,0.3]),sq(1,0.5,1.58,'z','red',null,[0.3,0.85])])]);}},
+ {id:"taxi",name:"Xe taxi",nameEn:"Taxi",cat:"Xe cộ",bg:'#f1eafd',view:[0.85, 0.95],desc:"Taxi vàng rực, biển trắng trên nóc, sọc đen bên hông.",descEn:"A bright yellow taxi with a roof sign and a black stripe.",
+  build:function(){return vehB(3,'yellow','orange',[G("Gắn biển hiệu",[sq(2,1.32,0.5,'z','white',null,[0.72,0.46]),sq(0.5,0.28,1.56,'z','black',null,[1.9,0.3])])]);}},
+ {id:"xe-ben",name:"Xe ben",nameEn:"Dump Truck",cat:"Xe cộ",bg:'#e6f7f4',view:[0.85, 0.95],desc:"Xe ben cam chở đầy đá xám, sẵn sàng đổ hàng.",descEn:"An orange dump truck loaded with gray rocks.",
+  build:function(){return vehB(4,'orange','gray',[G("Chất hàng lên xe",[tri(0,1.32,0.5,'z','gray',null,[0.95,0.8]),tri(1,1.32,0.5,'z','gray',null,[0.95,0.8]),tri(2,1.32,0.5,'z','gray',null,[0.95,0.8])])]);}},
+ {id:"xe-bon",name:"Xe bồn",nameEn:"Tanker Truck",cat:"Xe cộ",bg:'#fff6e0',view:[0.85, 0.95],desc:"Xe bồn xanh trời, bồn trắng dài chở nước mát.",descEn:"A sky-blue tanker truck with a long white tank.",
+  build:function(){return vehB(4,'sky','blue',[G("Gắn bồn chứa",[sq(1,1.18,0.5,'z','white',null,[2.9,0.88]),sq(1,1.78,0.5,'z','blue',null,[0.52,0.4])])]);}},
+ {id:"xe-may",name:"Xe máy",nameEn:"Motorbike",cat:"Xe cộ",bg:'#ffe9ee',view:[0.12, 1.35],desc:"Xe máy đỏ hai bánh đen — tranh phẳng nhìn ngang.",descEn:"A red motorbike with black wheels, seen from the side.",
+  build:function(){return flatB([".....K.", "....RR.", "..RRRR.", ".RRRR..", "KK...KK", "KK...KK"],{K:'black',R:'red'});}},
+ {id:"xe-dap",name:"Xe đạp",nameEn:"Bicycle",cat:"Xe cộ",bg:'#eceff4',view:[0.12, 1.35],desc:"Xe đạp xanh, hai bánh đen tròn — đạp đi chơi nào!",descEn:"A blue bicycle with round black wheels — off we ride!",
+  build:function(){return flatB(["..B...B..", ".BBBBBBB.", "B...B...B", "KK.....KK"],{B:'blue',K:'black'});}},
+ {id:"tau-thuy",name:"Tàu thủy",nameEn:"Ship",cat:"Xe cộ",bg:'#e3f2fd',view:[0.85, 0.95],desc:"Tàu thủy lớn thân nâu, cabin trắng và ống khói đen.",descEn:"A big ship with a brown hull, white cabin and black funnel.",
+  build:function(){return [G("Lắp đáy thuyền",[sq(0,0,0,'y','brown'),sq(0,0,1,'y','brown'),sq(1,0,0,'y','brown'),sq(1,0,1,'y','brown'),sq(2,0,0,'y','brown'),sq(2,0,1,'y','brown'),sq(3,0,0,'y','brown'),sq(3,0,1,'y','brown')]),G("Dựng hai mạn thuyền",[sq(0,0.5,-0.5,'z','blue'),sq(1,0.5,-0.5,'z','blue'),sq(2,0.5,-0.5,'z','blue'),sq(3,0.5,-0.5,'z','blue'),sq(0,0.5,1.5,'z','blue'),sq(1,0.5,1.5,'z','blue'),sq(2,0.5,1.5,'z','blue'),sq(3,0.5,1.5,'z','blue'),sq(-0.5,0.5,0.5,'x','teal'),sq(3.5,0.5,0.5,'x','teal')]),G("Dựng cabin",[sq(0,1.5,-0.5,'z','white'),sq(0,1.5,1.5,'z','white'),sq(-0.5,1.5,0.5,'x','white'),sq(0,2,0.5,'y','red')]),G("Gắn ống khói tàu",[sq(1,1.62,0.5,'z','black',null,[0.55,1.25])]),G("Dựng cột buồm",[sq(3,1.62,0.5,'z','gray',null,[0.18,2.25]),tri(3.42,2.55,0.5,'z','red',null,[0.72,0.55])])];}},
+ {id:"ca-no",name:"Ca nô",nameEn:"Speedboat",cat:"Xe cộ",bg:'#e8f4fd',view:[0.85, 0.95],desc:"Ca nô trắng đỏ lướt sóng, kính chắn gió xanh trời.",descEn:"A white-and-red speedboat skimming the waves.",
+  build:function(){return [G("Lắp đáy thuyền",[sq(0,0,0,'y','white'),sq(0,0,1,'y','white'),sq(1,0,0,'y','white'),sq(1,0,1,'y','white'),sq(2,0,0,'y','white'),sq(2,0,1,'y','white')]),G("Dựng hai mạn thuyền",[sq(0,0.5,-0.5,'z','red'),sq(1,0.5,-0.5,'z','red'),sq(2,0.5,-0.5,'z','red'),sq(0,0.5,1.5,'z','red'),sq(1,0.5,1.5,'z','red'),sq(2,0.5,1.5,'z','red')]),G("Gắn mũi nhọn",[tri(3.35,0,0.5,'y','red',[0,0,-90])]),G("Gắn kính chắn gió",[sq(2,1.18,0.5,'z','sky',[-20,0,0],[0.95,0.72])]),G("Gắn động cơ",[sq(-0.68,0.5,0.5,'x','black',null,[0.85,0.95])])];}},
+ {id:"may-bay-giay",name:"Máy bay giấy",nameEn:"Paper Plane",cat:"Xe cộ",bg:'#fdeaf4',view:[0.75, 0.92],desc:"Máy bay giấy trắng xanh, gấp từ bốn miếng tam giác.",descEn:"A white-and-blue paper plane folded from four triangles.",
+  build:function(){return [G("Gắn cánh",[tri(0,0,0,'y','white',[0,0,-90],[1.7,1.7]),tri(-0.25,0.28,0.42,'z','sky',null,[1.5,1],[-38,0,0]),tri(-0.25,0.28,-0.42,'z','sky',null,[1.5,1],[38,0,0])]),G("Trang trí thêm",[tri(-0.95,0.3,0,'x','red',null,[0.8,0.75])])];}},
+ {id:"ten-lua-lon",name:"Tên lửa lớn",nameEn:"Big Rocket",cat:"Xe cộ",bg:'#e6f7ec',view:[0.65, 0.92],desc:"Tên lửa ba tầng đỏ trắng, mũi nhọn và cửa sổ vàng.",descEn:"A three-stage red-and-white rocket with a golden window.",
+  build:function(){return towerB(3,["red", "white", "red"],'pyr','orange',[G("Gắn cánh lái",[tri(0,0.42,0.8,'z','blue',null,[0.8,0.85]),tri(0,0.42,-0.8,'z','blue',null,[0.8,0.85]),tri(0.8,0.42,0,'x','blue',null,[0.8,0.85]),tri(-0.8,0.42,0,'x','blue',null,[0.8,0.85])]),G("Gắn cửa sổ tròn",[sq(0,2.5,0.56,'z','yellow',null,[0.46,0.46])])]);}},
+ {id:"dia-bay",name:"Đĩa bay",nameEn:"UFO",cat:"Xe cộ",bg:'#fff3e0',view:[0.75, 0.92],desc:"Đĩa bay vòm kính xanh, đèn vàng nhấp nháy quanh đĩa.",descEn:"A flying saucer with a glass dome and blinking yellow lights.",
+  build:function(){return [G("Lắp nền mẫu",[sq(0,0,1,'y','gray'),sq(1,0,0,'y','gray'),sq(1,0,1,'y','purple'),sq(1,0,2,'y','gray'),sq(2,0,1,'y','gray')]),G("Dựng vòm kính",pyramidTop(1,0,1,'sky',1.1)),G("Gắn đèn nhấp nháy",[sq(0,-0.28,1,'z','yellow',null,[0.42,0.42]),sq(2,-0.28,1,'z','yellow',null,[0.42,0.42]),sq(1,-0.28,-0.28,'z','pink',null,[0.42,0.42]),sq(1,-0.28,2.28,'z','pink',null,[0.42,0.42])])];}},
+ {id:"xe-xuc",name:"Xe xúc",nameEn:"Excavator",cat:"Xe cộ",bg:'#f1eafd',view:[0.85, 0.95],desc:"Xe xúc vàng tay cam dài, gầu xám múc đất.",descEn:"A yellow excavator with a long orange arm and gray bucket.",
+  build:function(){return [G("Gắn xích xe",[sq(0,-0.32,-0.42,'z','black',null,[2.3,0.55]),sq(0,-0.32,1.42,'z','black',null,[2.3,0.55])]),G("Dựng phần thân",[sq(0,0.35,-0.5,'z','yellow'),sq(0,0.35,1.5,'z','yellow'),sq(-0.5,0.35,0.5,'x','yellow'),sq(0,0.85,0.5,'y','yellow'),sq(-0.78,0.6,0.5,'x','gray',null,[0.9,0.8])]),G("Dựng cabin",[sq(-0.25,0.98,0.5,'z','sky',null,[0.92,1.05])]),G("Dựng tay xúc",[sq(1.18,1.18,0.5,'z','orange',[0,0,-42],[0.34,2.25])]),G("Gắn gầu xúc",[tri(2.1,0.32,0.5,'z','gray',[0,0,180],[0.88,0.82])])];}},
+ {id:"xe-can-cau",name:"Xe cần cẩu",nameEn:"Crane Truck",cat:"Xe cộ",bg:'#e6f7f4',view:[0.85, 0.95],desc:"Xe cần cẩu vàng nâng thùng gỗ lên cao.",descEn:"A yellow crane truck lifting a wooden crate.",
+  build:function(){return vehB(4,'yellow','orange',[G("Gắn cần cẩu",[sq(1,1.95,0.5,'z','orange',[0,0,38],[0.32,2.65]),sq(2.08,2.25,0.5,'z','gray',null,[0.16,1.15]),sq(2.08,1.52,0.5,'z','brown',null,[0.72,0.72])])]);}},
+ {id:"xe-cho-rac",name:"Xe chở rác",nameEn:"Garbage Truck",cat:"Xe cộ",bg:'#fff6e0',view:[0.85, 0.95],desc:"Xe chở rác xanh lá, thùng xanh ngọc đậy nắp kín.",descEn:"A green garbage truck with a teal closed bin.",
+  build:function(){return vehB(4,'green','teal',[G("Gắn thùng rác",[sq(1,1.28,0.5,'z','teal',null,[2.7,0.62]),tri(1,0.5,1.56,'z','white',null,[0.62,0.62])])]);}},
+ {id:"xe-dua",name:"Xe đua",nameEn:"Race Car",cat:"Xe cộ",bg:'#ffe9ee',view:[0.85, 0.95],desc:"Xe đua đỏ thấp dài, cánh gió đen và sọc trắng.",descEn:"A low, long red race car with a black spoiler.",
+  build:function(){return [G("Lắp sàn xe",[sq(0,0,0,'y','red'),sq(0,0,1,'y','red'),sq(1,0,0,'y','red'),sq(1,0,1,'y','red'),sq(2,0,0,'y','red'),sq(2,0,1,'y','red'),sq(3,0,0,'y','red'),sq(3,0,1,'y','red')]),G("Dựng phần thân",[sq(1,0.5,-0.5,'z','red'),sq(2,0.5,-0.5,'z','red'),sq(1,0.5,1.5,'z','red'),sq(2,0.5,1.5,'z','red'),sq(1.5,0.88,0.5,'y','sky',null,[1.5,1.25]),sq(3,0.3,0.5,'y','white',null,[1.85,0.55])]),G("Gắn cánh gió",[sq(-0.42,1.12,0.5,'y','black',null,[0.62,2.25]),sq(-0.42,0.72,-0.15,'z','gray',null,[0.24,0.62]),sq(-0.42,0.72,1.15,'z','gray',null,[0.24,0.62])]),G("Gắn bốn bánh xe",[sq(0.2,-0.2,-0.56,'z','black',null,[0.7,0.7]),sq(3.2,-0.2,-0.56,'z','black',null,[0.7,0.7]),sq(0.2,-0.2,1.56,'z','black',null,[0.7,0.7]),sq(3.2,-0.2,1.56,'z','black',null,[0.7,0.7])])];}},
+ {id:"tau-dien",name:"Tàu điện",nameEn:"Tram",cat:"Xe cộ",bg:'#eceff4',view:[0.85, 0.95],desc:"Tàu điện xanh ngọc dài, cần điện trên nóc chạm dây.",descEn:"A long teal tram with a pantograph touching the wire.",
+  build:function(){return vehB(5,'teal','white',[G("Gắn cần điện",[sq(2,1.48,0.5,'z','gray',[0,0,30],[0.16,1.05]),sq(2,1.48,0.5,'z','gray',[0,0,-30],[0.16,1.05]),sq(1.5,0.64,1.56,'z','sky',null,[3.7,0.46])])]);}},
+ {id:"tau-ca",name:"Tàu cá",nameEn:"Fishing Boat",cat:"Xe cộ",bg:'#e3f2fd',view:[0.85, 0.95],desc:"Tàu cá xanh ngọc, lưới trắng căng trên cột buồm.",descEn:"A teal fishing boat with a white net on the mast.",
+  build:function(){return [G("Lắp đáy thuyền",[sq(0,0,0,'y','brown'),sq(0,0,1,'y','brown'),sq(1,0,0,'y','brown'),sq(1,0,1,'y','brown'),sq(2,0,0,'y','brown'),sq(2,0,1,'y','brown')]),G("Dựng hai mạn thuyền",[sq(0,0.5,-0.5,'z','teal'),sq(1,0.5,-0.5,'z','teal'),sq(2,0.5,-0.5,'z','teal'),sq(0,0.5,1.5,'z','teal'),sq(1,0.5,1.5,'z','teal'),sq(2,0.5,1.5,'z','teal'),sq(-0.5,0.5,0.5,'x','blue'),sq(2.5,0.5,0.5,'x','blue')]),G("Dựng cột buồm",[sq(1,1.62,0.5,'z','brown',null,[0.18,2.25])]),G("Gắn lưới cá",[tri(1.72,1.52,0.5,'z','white',null,[1.35,1.65]),tri(2.15,0.62,1.62,'z','sky',null,[0.62,0.6])])];}},
+ {id:"toa-tau-khach",name:"Toa tàu khách",nameEn:"Passenger Wagon",cat:"Xe cộ",bg:'#e8f4fd',view:[0.85, 0.95],desc:"Toa tàu đỏ cửa sổ xanh, chở khách đi xa.",descEn:"A red passenger wagon with blue windows, travelling far.",
+  build:function(){return vehB(4,'red','gray',[G("Gắn cửa sổ",[sq(1,0.64,1.56,'z','sky',null,[2.7,0.46]),sq(1,0.64,-0.56,'z','sky',null,[2.7,0.46])])]);}},
+ {id:"su-tu",name:"Sư tử",nameEn:"Lion",cat:"Động vật",bg:'#fdeaf4',view:[0.12, 1.35],desc:"Sư tử bờm nâu, mặt vàng, mũi hồng — chúa tể rừng xanh.",descEn:"A lion with a brown mane, yellow face and pink nose.",
+  build:function(){return flatB([".BBBBB.", "BYYYYYB", "BYKYKYB", "BYYYYYB", ".BYPYB.", "..BBB.."],{B:'brown',Y:'yellow',K:'black',P:'pink'});}},
+ {id:"ho",name:"Hổ",nameEn:"Tiger",cat:"Động vật",bg:'#e6f7ec',view:[0.12, 1.35],desc:"Hổ cam vằn đen, mõm trắng, mũi hồng.",descEn:"An orange tiger with black stripes and a white muzzle.",
+  build:function(){return flatB([".OOOOO.", "OKOOOKO", "OOKOKOO", "OOOOOOO", ".OWPWO.", "..OOO.."],{O:'orange',K:'black',W:'white',P:'pink'});}},
+ {id:"gau-truc",name:"Gấu trúc",nameEn:"Panda",cat:"Động vật",bg:'#fff3e0',view:[0.12, 1.35],desc:"Gấu trúc tai đen, mặt trắng tròn xoe.",descEn:"A panda with black ears and a round white face.",
+  build:function(){return flatB(["KK...KK", ".WWWWW.", "WWKWKWW", "WWWKWWW", ".WWWWW."],{K:'black',W:'white'});}},
+ {id:"khi",name:"Khỉ con",nameEn:"Monkey",cat:"Động vật",bg:'#f1eafd',view:[0.12, 1.35],desc:"Khỉ nâu mặt cam, mũi hồng, cười toe toét.",descEn:"A brown monkey with an orange face and a big grin.",
+  build:function(){return flatB([".BBBBB.", "BOOOOOB", "BOKOKOB", "BOOOOOB", ".BOPOB.", "..BBB.."],{B:'brown',O:'orange',K:'black',P:'pink'});}},
+ {id:"heo-con",name:"Heo con",nameEn:"Piglet",cat:"Động vật",bg:'#e6f7f4',view:[0.12, 1.35],desc:"Heo hồng tai dựng, mõm đỏ xinh xắn.",descEn:"A pink piglet with pointy ears and a cute red snout.",
+  build:function(){return flatB(["P.....P", "PPPPPPP", "PKPPPKP", "PPRRRPP", "PPRPRPP"],{P:'pink',K:'black',R:'red'});}},
+ {id:"ga-con",name:"Gà con",nameEn:"Chick",cat:"Động vật",bg:'#fff6e0',view:[0.12, 1.35],desc:"Gà con vàng óng, mỏ cam, chỏm lông trên đầu.",descEn:"A fluffy yellow chick with an orange beak.",
+  build:function(){return flatB(["..Y..", ".YYY.", "YKYKY", "YYOYY", ".YYY."],{Y:'yellow',K:'black',O:'orange'});}},
+ {id:"vit-con",name:"Vịt con",nameEn:"Duckling",cat:"Động vật",bg:'#ffe9ee',view:[0.12, 1.35],desc:"Vịt trắng mỏ cam bơi bì bõm dưới ao.",descEn:"A white duckling with an orange beak, paddling in the pond.",
+  build:function(){return flatB([".WW...", "WWKW..", "WWWWOO", "WWWWWW", ".WWWW."],{W:'white',K:'black',O:'orange'});}},
+ {id:"ech-xanh",name:"Ếch xanh",nameEn:"Frog",cat:"Động vật",bg:'#eceff4',view:[0.12, 1.35],desc:"Ếch xanh mắt lồi, miệng hồng cười rộng.",descEn:"A green frog with bulging eyes and a wide pink smile.",
+  build:function(){return flatB(["WK..KW", "GGGGGG", "GGGGGG", "GPPPPG", ".GGGG."],{W:'white',K:'black',G:'green',P:'pink'});}},
+ {id:"ong-vang",name:"Ong vàng",nameEn:"Bee",cat:"Động vật",bg:'#e3f2fd',view:[0.12, 1.35],desc:"Ong vàng sọc đen, cánh xanh trời bay vo ve.",descEn:"A yellow bee with black stripes and sky-blue wings.",
+  build:function(){return flatB([".S...S.", "..YYY..", ".YKYKY.", ".KKKKK.", ".YKYKY.", "..YYY.."],{S:'sky',Y:'yellow',K:'black'});}},
+ {id:"ca-heo",name:"Cá heo",nameEn:"Dolphin",cat:"Động vật",bg:'#e8f4fd',view:[0.12, 1.35],desc:"Cá heo xanh nhảy khỏi mặt nước, bụng trắng.",descEn:"A blue dolphin leaping out of the water, white belly shining.",
+  build:function(){return flatB(["B...BB.", "BB.BBBB", ".BBSKBB", "..WWWW.", "...BB.."],{B:'blue',S:'sky',K:'black',W:'white'});}},
+ {id:"ca-map",name:"Cá mập",nameEn:"Shark",cat:"Động vật",bg:'#fdeaf4',view:[0.12, 1.35],desc:"Cá mập xám vây nhọn, răng trắng sáng loáng.",descEn:"A gray shark with a pointy fin and gleaming white teeth.",
+  build:function(){return flatB(["...G...", "..GGG..", ".GGGGGG", "GGKGGGG", "GWWWWWG", ".W.W.W."],{G:'gray',K:'black',W:'white'});}},
+ {id:"bach-tuoc",name:"Bạch tuộc",nameEn:"Octopus",cat:"Động vật",bg:'#e6f7ec',view:[0.12, 1.35],desc:"Bạch tuộc tím tám xúc tu uốn éo dưới biển.",descEn:"A purple octopus waving its eight tentacles.",
+  build:function(){return flatB([".PPPPP.", "PPPPPPP", "PKPPPKP", "PPPPPPP", "P.P.P.P"],{P:'purple',K:'black'});}},
+ {id:"cua-do",name:"Cua đỏ",nameEn:"Crab",cat:"Động vật",bg:'#fff3e0',view:[0.12, 1.35],desc:"Cua đỏ càng to, mắt đen trên cuống dài.",descEn:"A red crab with big claws and eyes on stalks.",
+  build:function(){return flatB(["R.....R", "RR...RR", ".RRRRR.", "RKRRRKR", ".RRRRR.", "R.R.R.R"],{R:'red',K:'black'});}},
+ {id:"sao-bien",name:"Sao biển",nameEn:"Starfish",cat:"Động vật",bg:'#f1eafd',view:[0.12, 1.35],desc:"Sao biển cam năm cánh, mắt đen tròn xoe.",descEn:"An orange five-armed starfish with round black eyes.",
+  build:function(){return flatB(["...O...", "...O...", "OOOOOOO", ".OOKOO.", "..O.O..", ".O...O."],{O:'orange',K:'black'});}},
+ {id:"huou-cao-co",name:"Hươu cao cổ",nameEn:"Giraffe",cat:"Động vật",bg:'#e6f7f4',view:[0.85, 0.95],desc:"Hươu cao cổ vàng đốm nâu, cổ dài vươn tới lá cây.",descEn:"A yellow giraffe with brown spots and a very long neck.",
+  build:function(){return creatureB('yellow','yellow',{"ears": "tri", "earC": "orange", "tail": "brown", "nose": "pink", "neck": 2},[G("Đốm trên mình",[sq(0,0.62,1.56,'z','brown',null,[0.5,0.5]),sq(2,0.38,1.56,'z','brown',null,[0.5,0.5]),sq(1,0.62,-0.56,'z','brown',null,[0.5,0.5])]),G("Gắn sừng",[sq(3,3.28,-0.1,'z','brown',null,[0.24,0.55]),sq(3,3.28,1.1,'z','brown',null,[0.24,0.55])])]);}},
+ {id:"ngua",name:"Ngựa",nameEn:"Horse",cat:"Động vật",bg:'#fff6e0',view:[0.85, 0.95],desc:"Ngựa nâu bờm đen, đuôi dài phi nước đại.",descEn:"A brown horse with a black mane, galloping fast.",
+  build:function(){return creatureB('brown','brown',{"ears": "tri", "earC": "brown", "tail": "black", "nose": "pink"},[G("Gắn bờm",[tri(2.55,1.32,0.5,'z','black',null,[0.7,0.75]),tri(1.85,1.32,0.5,'z','black',null,[0.7,0.75]),tri(3.05,1.32,0.5,'z','black',null,[0.7,0.75])])]);}},
+ {id:"tho-trang",name:"Thỏ trắng",nameEn:"White Rabbit",cat:"Động vật",bg:'#ffe9ee',view:[0.85, 0.95],desc:"Thỏ trắng tai dài, mũi hồng, đuôi bông xù.",descEn:"A white rabbit with long ears and a pink nose.",
+  build:function(){return creatureB('white','white',{"ears": "long", "earC": "pink", "tail": "white", "nose": "pink"});}},
+ {id:"gau-bac-cuc",name:"Gấu bắc cực",nameEn:"Polar Bear",cat:"Động vật",bg:'#eceff4',view:[0.85, 0.95],desc:"Gấu bắc cực trắng muốt, mũi đen, tai tròn.",descEn:"A snowy white polar bear with a black nose and round ears.",
+  build:function(){return creatureB('white','white',{"ears": "round", "earC": "white", "tail": "white", "nose": "black", "legC": "sky"});}},
+ {id:"khung-long",name:"Khủng long",nameEn:"Dinosaur",cat:"Động vật",bg:'#e3f2fd',view:[0.85, 0.95],desc:"Khủng long xanh gai vàng dọc lưng, đuôi dài khỏe.",descEn:"A green dinosaur with yellow spikes down its back.",
+  build:function(){return creatureB('green','green',{"tail": "green", "nose": "teal"},[G("Gắn gai lưng",[tri(0,1.34,0.5,'z','yellow',null,[0.82,0.72]),tri(1,1.34,0.5,'z','yellow',null,[0.82,0.72]),tri(2,1.34,0.5,'z','yellow',null,[0.82,0.72])])]);}},
+ {id:"rong-nho",name:"Rồng nhỏ",nameEn:"Little Dragon",cat:"Động vật",bg:'#e8f4fd',view:[0.85, 0.95],desc:"Rồng xanh ngọc cánh tím, sừng vàng, bay lượn trên trời.",descEn:"A teal dragon with purple wings and golden horns.",
+  build:function(){return creatureB('teal','teal',{"tail": "purple", "nose": "pink"},[G("Gắn cánh",[tri(1.2,1.55,-0.55,'x','purple',null,[1.5,1.25],[0,0,0]),tri(1.2,1.55,1.55,'x','purple',null,[1.5,1.25])]),G("Gắn sừng",[tri(3,1.42,-0.2,'z','yellow',null,[0.5,0.62]),tri(3,1.42,1.2,'z','yellow',null,[0.5,0.62])])]);}},
+ {id:"oc-sen",name:"Ốc sên",nameEn:"Snail",cat:"Động vật",bg:'#fdeaf4',view:[0.12, 1.35],desc:"Ốc sên vỏ hồng xoắn tím, bò chậm rãi trên lá.",descEn:"A snail with a pink shell and purple spiral, crawling slowly.",
+  build:function(){return flatB(["..PPP..", ".PPPPP.", "PPUPPPG", ".PPPP.G", "GGGGGGG"],{P:'pink',U:'purple',G:'green'},[G("Gắn mắt",[sq(6,2,0.07,'z','black',null,[0.36,0.36])])]);}},
+ {id:"nhim",name:"Nhím",nameEn:"Hedgehog",cat:"Động vật",bg:'#e6f7ec',view:[0.12, 1.35],desc:"Nhím nâu gai nhọn, mặt cam, mũi đen xinh.",descEn:"A brown hedgehog with sharp spines and an orange face.",
+  build:function(){return flatB(["B.B.B...", "BBBBBB..", "BBBBBOOO", "BBBBBOOK", ".BBBB..."],{B:'brown',O:'orange',K:'black'},[G("Gắn mắt",[sq(6,1,0.07,'z','black',null,[0.36,0.36])])]);}},
+ {id:"hoa-hong",name:"Hoa hồng",nameEn:"Rose",cat:"Thiên nhiên",bg:'#fff3e0',view:[0.12, 1.35],desc:"Hoa hồng đỏ hồng, thân xanh, lá ngọc bích.",descEn:"A red-and-pink rose on a green stem.",
+  build:function(){return flatB([".RRR.", "RPRPR", "RRRRR", ".RRR.", "..G..", ".TG..", "..G.."],{R:'red',P:'pink',G:'green',T:'teal'});}},
+ {id:"hoa-cuc",name:"Hoa cúc",nameEn:"Daisy",cat:"Thiên nhiên",bg:'#f1eafd',view:[0.12, 1.35],desc:"Hoa cúc trắng nhụy vàng, nở rực dưới nắng.",descEn:"A white daisy with a golden centre in the sunshine.",
+  build:function(){return flatB(["W.W.W", "WWWWW", "WYYYW", "WWWWW", "W.W.W", "..G..", ".TG.."],{W:'white',Y:'yellow',G:'green',T:'teal'});}},
+ {id:"hoa-tulip",name:"Hoa tulip",nameEn:"Tulip",cat:"Thiên nhiên",bg:'#e6f7f4',view:[0.12, 1.35],desc:"Hoa tulip hồng đỏ, lá xanh xòe dưới gốc.",descEn:"A pink-and-red tulip with green leaves at its base.",
+  build:function(){return flatB(["P.P.P", "PPPPP", "PRPRP", ".PPP.", "..G..", "G.G.G", "GGGGG"],{P:'pink',R:'red',G:'green'});}},
+ {id:"cay-dua",name:"Cây dừa",nameEn:"Palm Tree",cat:"Thiên nhiên",bg:'#fff6e0',view:[0.65, 0.92],desc:"Cây dừa thân cao, tàu lá xanh xòe như chiếc ô.",descEn:"A tall palm tree with green fronds like an umbrella.",
+  build:function(){return [G("Dựng thân",[sq(0,0.5,-0.5,'z','brown'),sq(0,1.5,-0.5,'z','brown'),sq(0,2.5,-0.5,'z','brown'),sq(0,0.5,0.5,'z','brown'),sq(0,1.5,0.5,'z','brown'),sq(0,2.5,0.5,'z','brown')]),G("Gắn tán lá",[tri(-0.85,3.35,0,'z','green',[0,0,52],[1.5,0.85]),tri(0.85,3.35,0,'z','green',[0,0,-52],[1.5,0.85]),tri(0,3.35,-0.85,'x','teal',[0,0,52],[1.5,0.85]),tri(0,3.35,0.85,'x','teal',[0,0,-52],[1.5,0.85]),tri(0,3.85,0,'z','green',null,[0.95,1])]),G("Trang trí thêm",[sq(-0.3,2.82,0.56,'z','brown',null,[0.45,0.45]),sq(0.32,2.82,0.56,'z','brown',null,[0.45,0.45])])];}},
+ {id:"cay-xuong-rong",name:"Cây xương rồng",nameEn:"Cactus",cat:"Thiên nhiên",bg:'#ffe9ee',view:[0.65, 0.92],desc:"Xương rồng xanh hai tay giơ cao, hoa hồng trên đỉnh.",descEn:"A green cactus with both arms up and a pink flower on top.",
+  build:function(){return [G("Dựng thân",[sq(0,0.5,-0.5,'z','green'),sq(0,0.5,0.5,'z','green'),sq(0,1.5,-0.5,'z','green'),sq(0,1.5,0.5,'z','green'),sq(-0.5,0.5,0,'x','teal'),sq(0.5,0.5,0,'x','teal'),sq(-0.5,1.5,0,'x','teal'),sq(0.5,1.5,0,'x','teal')]),G("Trang trí thêm",[sq(-0.95,1.35,0,'z','green',[0,0,38],[0.42,1.15]),sq(0.95,1.35,0,'z','green',[0,0,-38],[0.42,1.15]),tri(0,2.42,0,'z','pink',null,[0.72,0.78])])];}},
+ {id:"nam-do",name:"Nấm đỏ",nameEn:"Red Mushroom",cat:"Thiên nhiên",bg:'#eceff4',view:[0.75, 0.92],desc:"Nấm đỏ chấm trắng, thân trắng mập mạp trong rừng.",descEn:"A red mushroom with white spots and a chubby white stem.",
+  build:function(){return [G("Dựng thân",[sq(0,0.5,-0.5,'z','white'),sq(0,0.5,0.5,'z','white'),sq(-0.5,0.5,0,'x','white'),sq(0.5,0.5,0,'x','white')]),G("Gắn tán lá",pyramidTop(0,1,0,'red',1.95)),G("Trang trí thêm",[sq(-0.55,1.62,0.92,'z','white',null,[0.38,0.38]),sq(0.5,1.85,0.78,'z','white',null,[0.38,0.38]),sq(0.02,1.32,1.05,'z','white',null,[0.38,0.38])])];}},
+ {id:"nui-lua",name:"Núi lửa",nameEn:"Volcano",cat:"Thiên nhiên",bg:'#e3f2fd',view:[0.75, 0.92],desc:"Núi lửa xám nâu phun dung nham đỏ cam và khói trắng.",descEn:"A gray-brown volcano erupting red lava and white smoke.",
+  build:function(){return [G("Lắp nền mẫu",[sq(0,0,0,'y','sky'),sq(0,0,1,'y','sky'),sq(0,0,2,'y','sky'),sq(1,0,0,'y','sky'),sq(1,0,1,'y','sky'),sq(1,0,2,'y','sky'),sq(2,0,0,'y','sky'),sq(2,0,1,'y','sky'),sq(2,0,2,'y','sky')]),G("Dựng vách đá",pyramidTop(1,0,1,'gray',2.7)),G("Xếp tầng lá 2",pyramidTop(1,.98,1,'brown',1.95)),G("Phun dung nham",[tri(1,2.35,1,'z','red',null,[0.85,0.95]),tri(1.35,1.72,1.85,'z','orange',[0,0,180],[0.62,0.85]),tri(0.68,1.45,1.98,'z','red',[0,0,180],[0.55,0.75]),tri(1,3.25,1,'z','white',null,[0.8,0.85])])];}},
+ {id:"dao-nho",name:"Đảo nhỏ",nameEn:"Little Island",cat:"Thiên nhiên",bg:'#e8f4fd',view:[0.75, 0.92],desc:"Đảo cát vàng giữa biển xanh, dừa nghiêng và dù che nắng.",descEn:"A sandy island in blue sea with a palm and a beach umbrella.",
+  build:function(){return [G("Lắp mặt nước",[sq(0,0,0,'y','sky'),sq(0,0,1,'y','sky'),sq(0,0,2,'y','sky'),sq(1,0,0,'y','sky'),sq(1,0,1,'y','sky'),sq(1,0,2,'y','sky'),sq(2,0,0,'y','sky'),sq(2,0,1,'y','sky'),sq(2,0,2,'y','sky')]),G("Trang trí thêm",[sq(1,0.08,1,'y','yellow',null,[1.7,1.7]),sq(0.55,0.62,0.55,'z','brown',null,[0.3,1.1]),tri(0.55,1.5,0.55,'z','green',null,[1.35,0.95]),tri(0.55,1.5,0.55,'x','teal',null,[1.35,0.95])]),G("Gắn dù che nắng",[sq(1.65,0.55,1.65,'z','gray',null,[0.16,1]),tri(1.65,1.42,1.65,'z','pink',null,[1.25,0.95])])];}},
+ {id:"song-bien",name:"Sóng biển",nameEn:"Ocean Wave",cat:"Thiên nhiên",bg:'#fdeaf4',view:[0.12, 1.35],desc:"Sóng biển xanh cuộn trào, bọt trắng trên đỉnh sóng.",descEn:"A curling blue ocean wave with white foam on top.",
+  build:function(){return flatB(["....WW.", "...WSS.", "..WSSBB", ".WSBBBB", "WSBBBBB", "BBBBBBB"],{W:'white',S:'sky',B:'blue'});}},
+ {id:"mat-trang",name:"Mặt trăng",nameEn:"Moon",cat:"Thiên nhiên",bg:'#e6f7ec',view:[0.12, 1.35],desc:"Trăng lưỡi liềm vàng, ngôi sao cam lấp lánh bên cạnh.",descEn:"A golden crescent moon with a twinkling orange star.",
+  build:function(){return flatB(["...YYO", "..YYY.", ".YY...", "YY....", "YY....", ".YY...", "..YYY.", "...YY."],{Y:'yellow',O:'orange'});}},
+ {id:"dam-may-trang",name:"Đám mây trắng",nameEn:"White Cloud",cat:"Thiên nhiên",bg:'#fff3e0',view:[0.12, 1.35],desc:"Đám mây trắng bồng bềnh, bóng xanh trời bên dưới.",descEn:"A fluffy white cloud with a soft blue shadow.",
+  build:function(){return flatB(["..WW..", ".WWWW.", "WWWWWW", ".SSSS."],{W:'white',S:'sky'});}},
+ {id:"bong-tuyet",name:"Bông tuyết",nameEn:"Snowflake",cat:"Thiên nhiên",bg:'#f1eafd',view:[0.12, 1.35],desc:"Bông tuyết xanh trắng đối xứng sáu cánh.",descEn:"A blue-and-white snowflake with six symmetric arms.",
+  build:function(){return flatB(["S..S..S", ".S.S.S.", "..SSS..", "SSSWSSS", "..SSS..", ".S.S.S.", "S..S..S"],{S:'sky',W:'white'});}},
+ {id:"la-phong",name:"Lá phong",nameEn:"Maple Leaf",cat:"Thiên nhiên",bg:'#e6f7f4',view:[0.12, 1.35],desc:"Lá phong đỏ cam rơi trong gió thu.",descEn:"A red-and-orange maple leaf falling in the autumn wind.",
+  build:function(){return flatB(["...R...", "R..R..R", ".RRRRR.", "RROORRR", ".RRRRR.", "..RBR..", "...B..."],{R:'red',O:'orange',B:'brown'});}},
+ {id:"qua-tao",name:"Quả táo",nameEn:"Apple",cat:"Thiên nhiên",bg:'#fff6e0',view:[0.12, 1.35],desc:"Quả táo đỏ bóng, lá xanh, cuống nâu.",descEn:"A shiny red apple with a green leaf and brown stem.",
+  build:function(){return flatB(["...BG..", "..RRR..", ".RWRRR.", "RRRRRRR", "RRRRRRR", ".RRRRR.", "..RRR.."],{B:'brown',G:'green',R:'red',W:'white'});}},
+ {id:"qua-chuoi",name:"Quả chuối",nameEn:"Banana",cat:"Thiên nhiên",bg:'#ffe9ee',view:[0.12, 1.35],desc:"Quả chuối vàng cong cong, đầu nâu xinh xắn.",descEn:"A curvy yellow banana with a little brown tip.",
+  build:function(){return flatB(["Y......", "YY.....", ".YY....", "..YYY..", "...YYYY", "....YYB"],{Y:'yellow',B:'brown'});}},
+ {id:"dau-tay",name:"Dâu tây",nameEn:"Strawberry",cat:"Thiên nhiên",bg:'#eceff4',view:[0.12, 1.35],desc:"Dâu tây đỏ hạt hồng, đài lá xanh trên đầu.",descEn:"A red strawberry with pink seeds and green leaves.",
+  build:function(){return flatB([".G.G.G.", "GGGGGGG", ".RRRRR.", "RPRPRPR", "RRRRRRR", ".RPRPR.", "..RRR.."],{G:'green',R:'red',P:'pink'});}},
+ {id:"ca-rot",name:"Cà rốt",nameEn:"Carrot",cat:"Thiên nhiên",bg:'#e3f2fd',view:[0.12, 1.35],desc:"Cà rốt cam dài, lá xanh tua tủa trên đầu.",descEn:"A long orange carrot with leafy green tops.",
+  build:function(){return flatB(["G.G.G", "GGGGG", ".OOO.", ".OOO.", ".OOO.", "..O..", "..O.."],{G:'green',O:'orange'});}},
+ {id:"bi-ngo",name:"Bí ngô",nameEn:"Pumpkin",cat:"Thiên nhiên",bg:'#e8f4fd',view:[0.12, 1.35],desc:"Bí ngô cam tròn, cuống nâu, khía đỏ dọc thân.",descEn:"A round orange pumpkin with a brown stem.",
+  build:function(){return flatB(["...B...", ".OOOOO.", "OROOORO", "OOOOOOO", "OROOORO", ".OOOOO."],{B:'brown',O:'orange',R:'red'});}},
+ {id:"dua-hau",name:"Dưa hấu",nameEn:"Watermelon",cat:"Thiên nhiên",bg:'#fdeaf4',view:[0.12, 1.35],desc:"Miếng dưa hấu đỏ hạt đen, vỏ xanh mát lạnh.",descEn:"A slice of red watermelon with black seeds and green rind.",
+  build:function(){return flatB([".RRRRR.", "RRKRRKR", "RRRRRRR", "WWWWWWW", "GGGGGGG"],{R:'red',K:'black',W:'white',G:'green'});}},
+ {id:"rung-thong",name:"Rừng thông",nameEn:"Pine Forest",cat:"Thiên nhiên",bg:'#e6f7ec',view:[0.85, 0.95],desc:"Ba cây thông xanh ngọc đứng trên thảm cỏ.",descEn:"Three green pines standing on a grassy carpet.",
+  build:function(){return [G("Lắp nền mẫu",[sq(0,0,0,'y','green'),sq(0,0,1,'y','green'),sq(1,0,0,'y','green'),sq(1,0,1,'y','green'),sq(2,0,0,'y','green'),sq(2,0,1,'y','green'),sq(3,0,0,'y','green'),sq(3,0,1,'y','green')]),G("Trồng cây",[sq(0,0.28,0,'z','brown',null,[0.3,0.55]),sq(1.6,0.28,1,'z','brown',null,[0.3,0.55]),sq(3.1,0.28,0,'z','brown',null,[0.3,0.55])]),G("Gắn tán lá",[tri(0,0.95,0,'z','green',null,[1.3,1.15]),tri(0,0.95,0,'x','teal',null,[1.3,1.15]),tri(1.6,1.1,1,'z','teal',null,[1.45,1.3]),tri(1.6,1.1,1,'x','green',null,[1.45,1.3]),tri(3.1,0.95,0,'z','green',null,[1.3,1.15]),tri(3.1,0.95,0,'x','teal',null,[1.3,1.15])])];}},
+ {id:"vuon-hoa",name:"Vườn hoa",nameEn:"Flower Garden",cat:"Thiên nhiên",bg:'#fff3e0',view:[0.75, 0.92],desc:"Vườn hoa ba bông hồng vàng tím trên thảm cỏ xanh.",descEn:"Three flowers — pink, yellow and purple — on green grass.",
+  build:function(){return [G("Lắp nền mẫu",[sq(0,0,0,'y','green'),sq(0,0,1,'y','green'),sq(1,0,0,'y','green'),sq(1,0,1,'y','green'),sq(2,0,0,'y','green'),sq(2,0,1,'y','green')]),G("Trồng hoa",[sq(0,0.5,0.5,'z','green',null,[0.22,1]),sq(1,0.62,0.5,'z','green',null,[0.22,1.25]),sq(2,0.5,0.5,'z','green',null,[0.22,1])]),G("Gắn hoa",[tri(0,1.32,0.5,'z','pink',null,[0.85,0.85]),tri(1,1.58,0.5,'z','yellow',null,[0.9,0.9]),tri(2,1.32,0.5,'z','purple',null,[0.85,0.85]),tri(-0.35,0.55,0.5,'z','teal',null,[0.6,0.6]),tri(1.35,0.68,0.5,'z','teal',null,[0.6,0.6]),tri(2.35,0.55,0.5,'z','teal',null,[0.6,0.6])])];}},
+ {id:"hoang-hon",name:"Hoàng hôn",nameEn:"Sunset",cat:"Thiên nhiên",bg:'#f1eafd',view:[0.12, 1.35],desc:"Mặt trời vàng lặn xuống biển xanh, trời hồng rực.",descEn:"A golden sun setting into blue sea under a pink sky.",
+  build:function(){return flatB(["PPPPP", "PYYYP", "YYYYY", "OOOOO", "BBBBB", "BSBSB"],{P:'pink',Y:'yellow',O:'orange',B:'blue',S:'sky'});}},
+ {id:"cay-dao",name:"Cây đào",nameEn:"Peach Blossom Tree",cat:"Thiên nhiên",bg:'#e6f7f4',view:[0.75, 0.92],desc:"Cây đào tán hồng hai tầng, hoa trắng điểm xuyết.",descEn:"A peach tree with two pink layers and white blossoms.",
+  build:function(){return treeB([[1, "pink", 1.95], [1.85, "pink", 1.45]],[G("Trồng hoa",[sq(-0.62,1.62,0.9,'z','white',null,[0.38,0.38]),sq(0.58,2.18,0.74,'z','white',null,[0.38,0.38]),sq(0.05,1.3,1.02,'z','white',null,[0.38,0.38])])]);}},
+ {id:"thac-nuoc",name:"Thác nước",nameEn:"Waterfall",cat:"Thiên nhiên",bg:'#fff6e0',view:[0.75, 0.92],desc:"Thác nước xanh đổ từ vách đá xám xuống hồ.",descEn:"Blue water pouring from a gray cliff into a pool.",
+  build:function(){return [G("Lắp mặt nước",[sq(0,0,0,'y','sky'),sq(0,0,1,'y','sky'),sq(1,0,0,'y','sky'),sq(1,0,1,'y','sky'),sq(2,0,0,'y','sky'),sq(2,0,1,'y','sky'),sq(3,0,0,'y','sky'),sq(3,0,1,'y','sky')]),G("Dựng vách đá",[sq(0,0.5,-0.5,'z','gray'),sq(1,0.5,-0.5,'z','gray'),sq(0,1.5,-0.5,'z','gray'),sq(1,1.5,-0.5,'z','gray'),sq(0,2.5,-0.5,'z','brown'),sq(1,2.5,-0.5,'z','brown'),sq(-0.5,1.5,0,'x','gray'),sq(1.5,1.5,0,'x','gray')]),G("Cho nước chảy xuống",[sq(0.5,1.55,0.05,'z','sky',null,[0.85,2.7]),sq(0.5,3.05,-0.1,'y','sky',null,[1.7,0.85]),tri(0.2,0.42,0.55,'z','white',null,[0.62,0.62]),tri(0.85,0.42,0.55,'z','white',null,[0.62,0.62])])];}},
+ {id:"tam-giac-lon",name:"Tam giác lớn",nameEn:"Big Triangle",cat:"Hình học",bg:'#ffe9ee',view:[0.12, 1.35],desc:"Bốn tam giác ghép thành một tam giác lớn, tâm vàng ngược.",descEn:"Four triangles making one big triangle with a yellow centre.",
+  build:function(){return [G("Xếp hàng dưới cùng",[tri(0,0,0,'z','blue'),tri(1,0,0,'z','sky')]),G("Xếp hàng trên cùng",[tri(0.5,0.88,0,'z','teal')]),G("Trang trí thêm",[tri(0.5,0.3,0.05,'z','yellow',[0,0,180],[0.95,0.9])])];}},
+ {id:"khung-vuong",name:"Khung vuông",nameEn:"Square Frame",cat:"Hình học",bg:'#eceff4',view:[0.12, 1.35],desc:"Khung vuông tím rỗng giữa — xếp thật thẳng hàng.",descEn:"A hollow purple square frame — keep every row straight.",
+  build:function(){return flatB(["PPPPP", "P...P", "P...P", "P...P", "PPPPP"],{P:'purple'});}},
+ {id:"vong-tron",name:"Vòng tròn",nameEn:"Circle Ring",cat:"Hình học",bg:'#e3f2fd',view:[0.12, 1.35],desc:"Vòng tròn xanh ngọc, chấm vàng ở tâm.",descEn:"A teal circle ring with a golden dot in the middle.",
+  build:function(){return flatB([".TTT.", "T...T", "T.Y.T", "T...T", ".TTT."],{T:'teal',Y:'yellow'});}},
+ {id:"hinh-thoi",name:"Hình thoi",nameEn:"Diamond",cat:"Hình học",bg:'#e8f4fd',view:[0.12, 1.35],desc:"Hình thoi hồng, tâm vàng lấp lánh.",descEn:"A pink diamond with a sparkling yellow centre.",
+  build:function(){return flatB(["..P..", ".PPP.", "PPYPP", ".PPP.", "..P.."],{P:'pink',Y:'yellow'});}},
+ {id:"ngu-giac",name:"Ngũ giác",nameEn:"Pentagon",cat:"Hình học",bg:'#fdeaf4',view:[0.12, 1.35],desc:"Ngũ giác cam năm cạnh, xếp từng hàng thu nhỏ dần.",descEn:"An orange pentagon, row by shrinking row.",
+  build:function(){return flatB(["..OOO..", ".OOOOO.", "OOOOOOO", "OOOOOOO", ".OOOOO."],{O:'orange'});}},
+ {id:"luc-giac",name:"Lục giác",nameEn:"Hexagon",cat:"Hình học",bg:'#e6f7ec',view:[0.12, 1.35],desc:"Lục giác xanh lá sáu cạnh đều nhau.",descEn:"A green hexagon with six equal sides.",
+  build:function(){return flatB([".GGGG.", "GGGGGG", "GGGGGG", ".GGGG."],{G:'green'});}},
+ {id:"mui-ten",name:"Mũi tên",nameEn:"Arrow",cat:"Hình học",bg:'#fff3e0',view:[0.12, 1.35],desc:"Mũi tên đỏ chỉ thẳng lên trời.",descEn:"A red arrow pointing straight up to the sky.",
+  build:function(){return flatB(["...R...", "..RRR..", ".RRRRR.", "...R...", "...R...", "...R..."],{R:'red'});}},
+ {id:"dau-cong",name:"Dấu cộng",nameEn:"Plus Sign",cat:"Hình học",bg:'#f1eafd',view:[0.12, 1.35],desc:"Dấu cộng xanh dương — mẫu ít miếng cho bé mới chơi.",descEn:"A blue plus sign — a few-tile build to start with.",
+  build:function(){return flatB(["..B..", "..B..", "BBBBB", "..B..", "..B.."],{B:'blue'});}},
+ {id:"chu-x",name:"Chữ X",nameEn:"Letter X",cat:"Hình học",bg:'#e6f7f4',view:[0.12, 1.35],desc:"Chữ X tím chéo hai đường gặp nhau ở tâm.",descEn:"A purple letter X, two diagonals meeting in the middle.",
+  build:function(){return flatB(["P...P", ".P.P.", "..P..", ".P.P.", "P...P"],{P:'purple'});}},
+ {id:"so-8",name:"Số 8",nameEn:"Number 8",cat:"Hình học",bg:'#fff6e0',view:[0.12, 1.35],desc:"Số 8 hồng hai vòng tròn chồng lên nhau.",descEn:"A pink number 8, two circles stacked together.",
+  build:function(){return flatB([".PPP.", "P...P", ".PPP.", "P...P", ".PPP."],{P:'pink'});}},
+ {id:"xoan-oc",name:"Xoắn ốc",nameEn:"Spiral",cat:"Hình học",bg:'#ffe9ee',view:[0.12, 1.35],desc:"Đường xoắn ốc xanh cuộn vào tâm xanh trời.",descEn:"A blue spiral curling into a sky-blue centre.",
+  build:function(){return flatB(["BBBBB", "....B", "BSS.B", "B...B", "BBBBB"],{B:'blue',S:'sky'});}},
+ {id:"ban-co",name:"Bàn cờ",nameEn:"Checkerboard",cat:"Hình học",bg:'#eceff4',view:[0.12, 1.35],desc:"Bàn cờ đen trắng xen kẽ — xếp đừng nhầm màu nhé.",descEn:"A black-and-white checkerboard — do not mix up the colours.",
+  build:function(){return flatB(["KWKW", "WKWK", "KWKW", "WKWK"],{K:'black',W:'white'});}},
+ {id:"doi-xung",name:"Hoa văn đối xứng",nameEn:"Symmetry Pattern",cat:"Hình học",bg:'#e3f2fd',view:[0.12, 1.35],desc:"Hoa văn đối xứng hồng xanh vàng, soi gương hai phía.",descEn:"A pink, blue and yellow pattern, mirrored on both sides.",
+  build:function(){return flatB(["B.P.P.B", ".PYPYP.", "..YYY..", "PYWYWYP", "..YYY..", ".PYPYP.", "B.P.P.B"],{B:'blue',P:'pink',Y:'yellow',W:'white'});}},
+ {id:"vong-mau",name:"Vòng màu",nameEn:"Colour Wheel",cat:"Hình học",bg:'#e8f4fd',view:[0.12, 1.35],desc:"Vòng màu sáu cung đỏ cam vàng xanh tím hồng.",descEn:"A colour wheel of red, orange, yellow, green, blue and pink.",
+  build:function(){return flatB([".RROO.", "RR..OO", "PP..YY", "PP..YY", ".BBGG."],{R:'red',O:'orange',P:'pink',Y:'yellow',B:'blue',G:'green'});}},
+ {id:"thap-bac-thang",name:"Tháp bậc thang",nameEn:"Stepped Tower",cat:"Hình học",bg:'#fdeaf4',view:[0.75, 0.92],desc:"Tháp bốn bậc xanh ngọc thu nhỏ dần, đỉnh xanh lá.",descEn:"A four-step teal tower shrinking to a green top.",
+  build:function(){return pyrB(4,['blue','sky','teal','green']);}},
+ {id:"cau-thang-mau",name:"Cầu thang màu",nameEn:"Rainbow Stairs",cat:"Hình học",bg:'#e6f7ec',view:[0.85, 0.95],desc:"Cầu thang năm bậc cầu vồng, tay vịn xám.",descEn:"Five rainbow steps with a gray handrail.",
+  build:function(){return [G("Xếp bậc thang",[sq(0,0,0,'y','red'),sq(1,0.5,0,'y','orange'),sq(2,1,0,'y','yellow'),sq(3,1.5,0,'y','green'),sq(4,2,0,'y','blue'),sq(0,-0.25,-0.5,'z','red'),sq(1,0.25,-0.5,'z','orange'),sq(2,0.75,-0.5,'z','yellow'),sq(3,1.25,-0.5,'z','green'),sq(4,1.75,-0.5,'z','blue')]),G("Gắn tay vịn",[sq(2,1.95,-0.62,'z','gray',[0,0,26],[4.7,0.18])])];}},
+ {id:"cong-vom",name:"Cổng vòm",nameEn:"Archway",cat:"Hình học",bg:'#fff3e0',view:[0.75, 0.92],desc:"Cổng vòm hai trụ xanh, dầm tím và đá đỉnh vàng.",descEn:"An archway with blue pillars, a purple beam and golden keystone.",
+  build:function(){return [G("Dựng trụ",[sq(0,0.5,-0.5,'z','blue'),sq(0,1.5,-0.5,'z','blue'),sq(3,0.5,-0.5,'z','blue'),sq(3,1.5,-0.5,'z','blue'),sq(0,0.5,0.5,'z','blue'),sq(0,1.5,0.5,'z','blue'),sq(3,0.5,0.5,'z','blue'),sq(3,1.5,0.5,'z','blue'),sq(-0.5,0.5,0,'x','sky'),sq(-0.5,1.5,0,'x','sky'),sq(2.5,0.5,0,'x','sky'),sq(2.5,1.5,0,'x','sky'),sq(0.5,0.5,0,'x','sky'),sq(0.5,1.5,0,'x','sky'),sq(3.5,0.5,0,'x','sky'),sq(3.5,1.5,0,'x','sky')]),G("Gác dầm ngang",[sq(0,2.2,0,'z','purple'),sq(1,2.2,0,'z','purple'),sq(2,2.2,0,'z','purple'),sq(3,2.2,0,'z','purple')]),G("Trang trí thêm",[tri(1.5,2.98,0,'z','yellow',null,[0.9,0.85])])];}},
+ {id:"duong-ham",name:"Đường hầm",nameEn:"Tunnel",cat:"Hình học",bg:'#f1eafd',view:[0.85, 0.95],desc:"Đường hầm mái đỏ, tường cam, đường xám chạy xuyên qua.",descEn:"A tunnel with a red roof, orange walls and a gray road.",
+  build:function(){return [G("Lát đường",[sq(0,0,0,'y','gray'),sq(0,0,1,'y','gray'),sq(1,0,0,'y','gray'),sq(1,0,1,'y','gray'),sq(2,0,0,'y','gray'),sq(2,0,1,'y','gray'),sq(3,0,0,'y','gray'),sq(3,0,1,'y','gray')]),G("Dựng vòm hầm",[sq(0,0.5,-0.5,'z','orange'),sq(1,0.5,-0.5,'z','orange'),sq(2,0.5,-0.5,'z','orange'),sq(3,0.5,-0.5,'z','orange'),sq(0,0.5,1.5,'z','orange'),sq(1,0.5,1.5,'z','orange'),sq(2,0.5,1.5,'z','orange'),sq(3,0.5,1.5,'z','orange')]),G("Đậy mái",[sq(0,1,0.5,'y','red'),sq(1,1,0.5,'y','red'),sq(2,1,0.5,'y','red'),sq(3,1,0.5,'y','red')])];}},
+ {id:"thap-doi",name:"Tháp đôi",nameEn:"Twin Towers",cat:"Hình học",bg:'#e6f7f4',view:[0.85, 0.95],desc:"Hai tháp hồng tím nối cầu vàng, chóp vàng trên đỉnh.",descEn:"Twin pink-and-purple towers joined by a golden bridge.",
+  build:function(){return twinB();}},
+ {id:"khoi-chu-nhat",name:"Khối chữ nhật",nameEn:"Rectangular Block",cat:"Hình học",bg:'#fff6e0',view:[0.85, 0.95],desc:"Khối hộp dài bốn mặt xanh, mái vàng.",descEn:"A long block with blue sides and a yellow top.",
+  build:function(){return room(0,0,4,2,2,{floorC:'sky',backC:'blue',sideC:'teal',frontC:'green',roof:true,roofC:'yellow'});}},
+ {id:"hop-mo",name:"Hộp mở",nameEn:"Open Box",cat:"Hình học",bg:'#ffe9ee',view:[0.75, 0.92],desc:"Hộp mở cam vàng, đựng đồ chơi của bé vào nào.",descEn:"An open orange-and-yellow box for your toys.",
+  build:function(){return room(0,0,3,3,1,{floorC:'orange',backC:'yellow',sideC:'orange',frontC:'yellow'});}},
+ {id:"chop-tam-giac",name:"Chóp tam giác",nameEn:"Triangle Pyramid",cat:"Hình học",bg:'#eceff4',view:[0.65, 0.92],desc:"Ba tầng chóp tím hồng cam, sao vàng trên đỉnh.",descEn:"Three pyramid layers — purple, pink, orange — with a golden star.",
+  build:function(){return [G("Xếp tầng lá 1",pyramidTop(0,0,0,'purple',2.45)),G("Xếp tầng lá 2",pyramidTop(0,.92,0,'pink',1.72)),G("Xếp tầng lá 3",pyramidTop(0,1.68,0,'orange',1.05)),G("Gắn sao trên đỉnh",[tri(0,2.72,0,'z','yellow',null,[0.72,0.82])])];}},
+ {id:"banh-pizza",name:"Bánh pizza",nameEn:"Pizza",cat:"Sáng tạo",bg:'#e3f2fd',view:[0.12, 1.35],desc:"Pizza phô mai vàng, xúc xích đỏ, rau xanh.",descEn:"A cheesy yellow pizza with red pepperoni and green basil.",
+  build:function(){return flatB([".OOO.", "OYYYO", "OYRYO", "OYYGO", ".OOO."],{O:'orange',Y:'yellow',R:'red',G:'green'});}},
+ {id:"banh-burger",name:"Bánh burger",nameEn:"Burger",cat:"Sáng tạo",bg:'#e8f4fd',view:[0.12, 1.35],desc:"Burger nhiều lớp: bánh cam, rau xanh, phô mai, thịt nâu.",descEn:"A stacked burger: orange bun, lettuce, cheese and a brown patty.",
+  build:function(){return flatB([".OOO.", "OOOOO", "GGGGG", "YYYYY", "BBBBB", ".OOO."],{O:'orange',G:'green',Y:'yellow',B:'brown'});}},
+ {id:"banh-cupcake",name:"Bánh cupcake",nameEn:"Cupcake",cat:"Sáng tạo",bg:'#fdeaf4',view:[0.12, 1.35],desc:"Cupcake kem hồng, cherry đỏ, vỏ bánh xanh.",descEn:"A pink-frosted cupcake with a red cherry and blue wrapper.",
+  build:function(){return flatB(["..R..", ".PPP.", "PPPPP", ".BBB.", ".BBB."],{R:'red',P:'pink',B:'blue'});}},
+ {id:"keo-mut",name:"Kẹo mút",nameEn:"Lollipop",cat:"Sáng tạo",bg:'#e6f7ec',view:[0.12, 1.35],desc:"Kẹo mút hồng trắng xoáy tròn, que nâu.",descEn:"A pink-and-white swirly lollipop on a brown stick.",
+  build:function(){return flatB([".PPP.", "PWPWP", "PPWPP", ".PPP.", "..B..", "..B.."],{P:'pink',W:'white',B:'brown'});}},
+ {id:"qua-bong",name:"Quả bóng",nameEn:"Ball",cat:"Sáng tạo",bg:'#fff3e0',view:[0.12, 1.35],desc:"Quả bóng sọc đỏ trắng xanh, nảy tưng tưng.",descEn:"A bouncy ball with red, white and blue stripes.",
+  build:function(){return flatB([".RRR.", "RWWWR", "BBBBB", "RWWWR", ".RRR."],{R:'red',W:'white',B:'blue'});}},
+ {id:"dieu-giay",name:"Diều giấy",nameEn:"Kite",cat:"Sáng tạo",bg:'#f1eafd',view:[0.12, 1.35],desc:"Diều giấy bốn màu, đuôi hồng bay phấp phới.",descEn:"A four-colour kite with a fluttering pink tail.",
+  build:function(){return flatB(["..R..", ".RYR.", "RBYBR", ".GRG.", "..P..", ".P...", "..P.."],{R:'red',Y:'yellow',B:'blue',G:'green',P:'pink'});}},
+ {id:"bong-bay",name:"Bong bóng",nameEn:"Balloon",cat:"Sáng tạo",bg:'#e6f7f4',view:[0.12, 1.35],desc:"Bong bóng đỏ bóng loáng, dây xám buộc chặt.",descEn:"A shiny red balloon tied with a gray string.",
+  build:function(){return flatB([".RRR.", "RWRRR", "RRRRR", ".RRR.", "..R..", "..G..", ".G..."],{R:'red',W:'white',G:'gray'});}},
+ {id:"but-chi",name:"Bút chì",nameEn:"Pencil",cat:"Sáng tạo",bg:'#fff6e0',view:[0.12, 1.35],desc:"Bút chì vàng đầu nhọn, tẩy hồng ở đuôi.",descEn:"A yellow pencil with a sharp tip and pink eraser.",
+  build:function(){return flatB(["..K..", ".BBB.", ".YYY.", ".YYY.", ".YYY.", ".PPP."],{K:'black',B:'brown',Y:'yellow',P:'pink'});}},
+ {id:"sach-mo",name:"Sách mở",nameEn:"Open Book",cat:"Sáng tạo",bg:'#ffe9ee',view:[0.12, 1.35],desc:"Cuốn sách bìa xanh mở ra, trang trắng chữ xám.",descEn:"An open book with a blue cover and white pages.",
+  build:function(){return flatB(["BB...BB", "BWWGWWB", "BWWWWWB", "BWWGWWB", ".BBBBB."],{B:'blue',W:'white',G:'gray'});}},
+ {id:"ba-lo",name:"Ba lô",nameEn:"Backpack",cat:"Sáng tạo",bg:'#eceff4',view:[0.12, 1.35],desc:"Ba lô tím túi hồng, quai xám chắc chắn.",descEn:"A purple backpack with a pink pocket and gray straps.",
+  build:function(){return flatB([".GGG.", "PPPPP", "PQQQP", "PQQQP", "PPPPP"],{G:'gray',P:'purple',Q:'pink'});}},
+ {id:"vuong-mien",name:"Vương miện",nameEn:"Crown",cat:"Sáng tạo",bg:'#e3f2fd',view:[0.12, 1.35],desc:"Vương miện vàng gắn ngọc đỏ xanh hồng.",descEn:"A golden crown set with red, blue and pink gems.",
+  build:function(){return flatB(["Y.Y.Y", "YYYYY", "YRBPY", "YYYYY"],{Y:'yellow',R:'red',B:'blue',P:'pink'});}},
+ {id:"kinh-mat",name:"Kính mát",nameEn:"Sunglasses",cat:"Sáng tạo",bg:'#e8f4fd',view:[0.12, 1.35],desc:"Kính mát gọng đen, tròng xanh trời mát mẻ.",descEn:"Sunglasses with a black frame and sky-blue lenses.",
+  build:function(){return flatB(["KKKKKKK", "KSSKSSK", "KSSKSSK", ".KK.KK."],{K:'black',S:'sky'});}},
+ {id:"o-du",name:"Ô dù",nameEn:"Umbrella",cat:"Sáng tạo",bg:'#fdeaf4',view:[0.12, 1.35],desc:"Ô đỏ hồng che mưa, cán nâu cong cong.",descEn:"A red-and-pink umbrella with a curvy brown handle.",
+  build:function(){return flatB(["..RRR..", ".RPRPR.", "RRRRRRR", "...B...", "...B...", "..BB..."],{R:'red',P:'pink',B:'brown'});}},
+ {id:"may-anh",name:"Máy ảnh",nameEn:"Camera",cat:"Sáng tạo",bg:'#e6f7ec',view:[0.12, 1.35],desc:"Máy ảnh xám ống kính đen, đèn flash vàng.",descEn:"A gray camera with a black lens and yellow flash.",
+  build:function(){return flatB(["..GG...", "GGGGGGG", "GYKKKGG", "GGKKKGG", "GGGGGGG"],{G:'gray',Y:'yellow',K:'black'});}},
+ {id:"tivi",name:"Tivi",nameEn:"TV",cat:"Sáng tạo",bg:'#fff3e0',view:[0.12, 1.35],desc:"Tivi màn hình xanh, ăng-ten đen trên nóc.",descEn:"A TV with a blue screen and black antennae.",
+  build:function(){return flatB(["K.....K", ".K...K.", ".GGGGG.", "GSSSSSG", "GSSSSSG", ".GGGGG.", "..G.G.."],{K:'black',G:'gray',S:'sky'});}},
+ {id:"banh-donut",name:"Bánh donut",nameEn:"Donut",cat:"Sáng tạo",bg:'#f1eafd',view:[0.12, 1.35],desc:"Donut phủ kem hồng, rắc cốm xanh vàng.",descEn:"A pink-frosted donut with blue and yellow sprinkles.",
+  build:function(){return flatB([".OOO.", "OBPYO", "OP.OP", "OYPBO", ".OOO."],{O:'orange',B:'blue',P:'pink',Y:'yellow'});}},
+ {id:"trong",name:"Trống",nameEn:"Drum",cat:"Sáng tạo",bg:'#e6f7f4',view:[0.75, 0.92],desc:"Trống đỏ mặt trắng, hai dùi nâu gõ vang.",descEn:"A red drum with a white top and two brown sticks.",
+  build:function(){return [G("Dựng phần thân",[sq(0,0,0,'y','red',null,[1.55,1.55]),sq(0,0.5,-0.72,'z','red',null,[1.45,1]),sq(0,0.5,0.72,'z','red',null,[1.45,1]),sq(-0.72,0.5,0,'x','red',null,[1.45,1]),sq(0.72,0.5,0,'x','red',null,[1.45,1]),sq(0,1,0,'y','white',null,[1.55,1.55])]),G("Gắn dùi trống",[sq(-0.42,1.32,0.1,'z','brown',[0,0,38],[0.18,1.05]),sq(0.42,1.32,0.1,'z','brown',[0,0,-38],[0.18,1.05])])];}},
+ {id:"dan-piano",name:"Đàn piano",nameEn:"Piano",cat:"Sáng tạo",bg:'#fff6e0',view:[0.85, 0.95],desc:"Piano đen phím trắng, nắp đàn mở nghiêng.",descEn:"A black piano with white keys and its lid open.",
+  build:function(){return [G("Dựng phần thân",[sq(0,0.78,0,'y','black',null,[2.65,1.65]),sq(0,0.4,-0.78,'z','black',null,[2.65,0.8]),sq(-1.28,0.4,0,'x','black',null,[1.6,0.8]),sq(1.28,0.4,0,'x','black',null,[1.6,0.8])]),G("Gắn phím đàn",[sq(0,0.86,0.88,'y','white',null,[2.45,0.48])]),G("Gắn chân",[sq(-1.05,-0.28,-0.55,'z','gray',null,[0.26,0.56]),sq(1.05,-0.28,-0.55,'z','gray',null,[0.26,0.56]),sq(-1.05,-0.28,0.55,'z','gray',null,[0.26,0.56]),sq(1.05,-0.28,0.55,'z','gray',null,[0.26,0.56])]),G("Trang trí thêm",[sq(0,1.55,-0.95,'z','black',[-32,0,0],[2.5,1.15])])];}},
+ {id:"den-ban",name:"Đèn bàn",nameEn:"Desk Lamp",cat:"Sáng tạo",bg:'#ffe9ee',view:[0.65, 0.92],desc:"Đèn bàn chụp vàng, bóng cam sáng ấm.",descEn:"A desk lamp with a yellow shade and warm orange bulb.",
+  build:function(){return [G("Lắp nền mẫu",[sq(0,0,0,'y','gray')]),G("Dựng thân",[sq(0,0.75,0,'z','gray',null,[0.22,1.5]),sq(0.38,1.42,0,'z','gray',[0,0,-38],[0.18,1.05])]),G("Trang trí thêm",[tri(0.72,1.98,0,'z','yellow',null,[1.35,1.05])]),G("Gắn bóng đèn",[sq(0.72,1.55,0.07,'z','orange',null,[0.46,0.46])])];}},
+ {id:"ghe-sofa",name:"Ghế sofa",nameEn:"Sofa",cat:"Sáng tạo",bg:'#eceff4',view:[0.85, 0.95],desc:"Sofa tím gối hồng êm ái, tay vịn hai bên.",descEn:"A comfy purple sofa with pink cushions and armrests.",
+  build:function(){return [G("Dựng phần thân",[sq(0,0.38,0.5,'y','purple',null,[2.85,1.75]),sq(0,0.98,-0.32,'z','purple',null,[2.85,1.15])]),G("Trang trí thêm",[sq(-1.38,0.72,0.5,'x','pink',null,[1.75,0.95]),sq(1.38,0.72,0.5,'x','pink',null,[1.75,0.95])]),G("Xếp gối tựa",[sq(-0.66,0.52,0.58,'y','pink',null,[1.28,1.45]),sq(0.66,0.52,0.58,'y','pink',null,[1.28,1.45])]),G("Gắn chân",[sq(-1.15,-0.05,-0.1,'z','brown',null,[0.26,0.42]),sq(1.15,-0.05,-0.1,'z','brown',null,[0.26,0.42]),sq(-1.15,-0.05,1.1,'z','brown',null,[0.26,0.42]),sq(1.15,-0.05,1.1,'z','brown',null,[0.26,0.42])])];}},
+ {id:"hop-qua",name:"Hộp quà",nameEn:"Gift Box",cat:"Sáng tạo",bg:'#e3f2fd',view:[0.75, 0.92],desc:"Hộp quà tím hồng buộc ruy băng đỏ, nơ xinh trên nắp.",descEn:"A purple-and-pink gift box tied with red ribbon and a bow.",
+  build:function(){return houseB(2,2,1,{floor:"purple",back:"purple",side:"pink",front:"purple",roof:"flat",roofC:"pink"},[G("Buộc dây ruy băng",[sq(0.5,1.07,0.5,'y','red',null,[2.05,0.34]),sq(0.5,1.1,0.5,'y','red',null,[0.34,2.05])]),G("Gắn nơ",[tri(0.22,1.42,0.5,'z','red',[0,0,32],[0.68,0.62]),tri(0.78,1.42,0.5,'z','red',[0,0,-32],[0.68,0.62])])]);}}
+);
+
+/* chia nhóm lớn thành bước nhỏ (tối đa 8 miếng) */
+DESIGNS.forEach(function(d){
+  var raw=d.build(), steps=[];
+  raw.forEach(function(gr){
+    if(gr.panels.length<=8){ steps.push(gr); return; }
+    var n=Math.ceil(gr.panels.length/6);
+    for(var i=0;i<n;i++)
+      steps.push(G(gr.label+' (phần '+(i+1)+'/'+n+')', gr.panels.slice(i*6,(i+1)*6)));
+  });
+  d.steps=steps;
+  d.tiles=steps.reduce(function(a,s){return a+s.panels.length;},0);
+  d.level=d.tiles<=17?0:(d.tiles<=34?1:2);
+});
+/* 30 mẫu miễn phí: 5 mẫu quen thuộc, ít miếng của mỗi chủ đề; còn lại thuộc gói PRO */
+var FREE_IDS=['nha-nho','thap','ban-hoc','cong-lang','nha-vuon',
+  'o-to','ten-lua','truc-thang','may-bay','xe-dap',
+  'buom','mat-meo','ga-con','cho-con','sao-bien',
+  'cay-thong','cay-tao','nui-tuyet','cay-dua','nam-do',
+  'thap-xoan','ngoi-sao','mui-ten','vong-tron','cau-thang-mau',
+  'trai-tim','kem-oc-que','den-long','dan-piano','banh-cupcake'];
+DESIGNS.forEach(function(d){ if(FREE_IDS.indexOf(d.id)>=0)d.free=true; });
+var LEVEL_TXT=['🌱 Khởi đầu','⭐ Vừa','🔥 Thử thách'];
+var CATS=['Tất cả','Nhà cửa','Xe cộ','Động vật','Thiên nhiên','Hình học','Sáng tạo'];
+var CAT_ICON={'Tất cả':'▦','Nhà cửa':'🏠','Xe cộ':'🚗','Động vật':'🦋','Thiên nhiên':'🌲','Hình học':'◆','Sáng tạo':'💡'};
+
+/* ================= trạng thái ================= */
+var state={tab:'all',cat:'Tất cả',level:-1,q:'',fav:{},done:{},
+           cur:null,step:0,ghost:false,spin:false,all:false,
+           lang:'vi',sound:true,music:false,voice:false,stepAt:0,
+           pro:false,rewarded:{},proPrice:'$9.99',paywallFor:null,gateAns:0};
+
+/* ================= song ngữ Việt – Anh ================= */
+var CNAME_EN={red:'red',orange:'orange',yellow:'yellow',green:'green',teal:'teal',sky:'sky blue',
+  blue:'blue',purple:'purple',pink:'pink',white:'white',gray:'gray',brown:'brown',black:'black'};
+var CAT_EN={'Tất cả':'All','Nhà cửa':'Buildings','Xe cộ':'Vehicles','Động vật':'Animals',
+  'Thiên nhiên':'Nature','Hình học':'Shapes','Sáng tạo':'Creative'};
+var LEVEL_EN=['🌱 Starter','⭐ Medium','🔥 Challenge'];
+var EN_INFO={
+ 'nha-nho':['Little House','A one-storey house with a red roof and a front door — a perfect first build.'],
+ 'thap':['Bell Tower','A tall three-storey tower with a purple spire — build it straight and steady.'],
+ 'ten-lua':['Mini Rocket','A two-stage rocket with a pointy nose and four fins.'],
+ 'o-to':['Little Car','A four-wheel car with a cabin — build it, then push it along.'],
+ 'cay-thong':['Pine Tree','Three green layers stacked up, with a golden star on top.'],
+ 'buom':['Pretty Butterfly','A flat pink butterfly picture — lay it out like a puzzle.'],
+ 'mat-meo':['Orange Cat Face','An orange cat with pointy ears and a pink nose, row by row.'],
+ 'trai-tim':['Red Heart','A bright red heart built from bottom to top, for someone you love.'],
+ 'thuyen':['Sailboat','A boat with white sails and a red flag on the mast.'],
+ 'may-bay':['Airplane','Long wings on both sides and an upright tail — ready for take-off.'],
+ 'robot':['Happy Robot','A robot with bright eyes and a big smile, in many colours.'],
+ 'lau-dai':['Crystal Castle','High castle walls with purple battlements and an arched gate.'],
+ 'tau-hoa':['Little Train','An engine pulling a cargo wagon — our longest, most patient build.'],
+ 'kim-tu-thap':['Stepped Pyramid','Four shrinking steps stacked up, topped with a golden stone.'],
+ 'cong-cau-vong':['Rainbow Arch','Four colour bands curving into an arch, with white clouds at its feet.'],
+ 'truong-hoc':['School','A two-storey school with a red roof and a flag flying on top.'],
+ 'den-hai-dang':['Lighthouse','A red-and-white striped tower, four storeys tall, shining out to sea.'],
+ 'cau-song':['River Bridge','A long bridge over blue water with red railings on both sides.'],
+ 'nha-cay':['Tree House','A little house tucked in the leaves, on a wooden deck.'],
+ 'ban-hoc':['Study Desk','A wooden desk with a book and a lamp, and a teal chair.'],
+ 'xe-tai':['Cargo Truck','A teal cargo box and an orange cab — delivering everywhere.'],
+ 'xe-cuu-hoa':['Fire Truck','A red fire truck with a yellow ladder and a blue light.'],
+ 'truc-thang':['Helicopter','A spinning rotor on top and a long tail with a red fin.'],
+ 'tau-ngam':['Yellow Submarine','Diving deep under the sea, periscope peeking above the waves.'],
+ 'khinh-khi-cau':['Hot-Air Balloon','A rainbow balloon floating up, with a basket hanging below.'],
+ 'xe-bus':['Yellow Bus','A long bus taking the whole class on a trip, sky-blue windows.'],
+ 'ca-vang':['Goldfish','A goldfish with a pink tail, swimming row by row.'],
+ 'chim-canh-cut':['Penguin','A penguin with a white belly, orange beak and orange feet.'],
+ 'cho-con':['Puppy','A brown puppy with pointy ears, a pink nose and its tongue out.'],
+ 'rua-bien':['Sea Turtle','A green turtle with a round shell, swimming slowly.'],
+ 'voi-con':['Baby Elephant','A gray elephant with a pink ear and a long trunk.'],
+ 'cu-meo':['Owl','A brown owl with big round eyes, awake all night.'],
+ 'hoa-huong-duong':['Sunflower','A bright yellow flower that always faces the sun.'],
+ 'mat-troi':['Smiling Sun','A sun with rosy cheeks and orange rays all around.'],
+ 'cay-tao':['Apple Tree','Two layers of green leaves with ripe red apples hanging down.'],
+ 'nui-tuyet':['Snowy Mountain','A white snowy peak with a golden sun beside it.'],
+ 'dam-may-mua':['Rain Cloud','A white cloud dropping blue raindrops and a yellow lightning bolt.'],
+ 'ngoi-sao':['Golden Star','A five-pointed star twinkling in the night sky.'],
+ 'khoi-lap-phuong':['Cube','A perfect cube with a different colour on every face.'],
+ 'thap-xoan':['Twist Tower','Six tiles twisting this way and that into a spiral tower.'],
+ 'hoa-hinh-hoc':['Geometric Flower','A flower that looks the same on all four sides — keep it balanced.'],
+ 'dan-guitar':['Guitar','An orange guitar with a round body — strum it!'],
+ 'kem-oc-que':['Ice-Cream Cone','Pink strawberry ice cream with blue sprinkles and a cherry on top.'],
+ 'banh-sinh-nhat':['Birthday Cake','A pink cake with white icing and three glowing candles.'],
+ 'dong-ho':['Clock','A white-faced clock whose hands point to study time.'],
+ 'den-long':['Red Lantern','A red-and-orange lantern hanging high, pink tassel swinging below.']
+};
+DESIGNS.forEach(function(d){
+  var en=EN_INFO[d.id]||[d.nameEn||d.name,d.descEn||d.desc];
+  d.nameEn=en[0]; d.descEn=en[1];
+});
+function dName(d,lang){return (lang||state.lang)==='en'?d.nameEn:d.name;}
+function dDesc(d,lang){return (lang||state.lang)==='en'?d.descEn:d.desc;}
+function catName(c,lang){return (lang||state.lang)==='en'?(CAT_EN[c]||c):c;}
+function levelName(l,lang){return (lang||state.lang)==='en'?LEVEL_EN[l]:LEVEL_TXT[l];}
+function colorName(c,lang){return (lang||state.lang)==='en'?CNAME_EN[c]:CNAME[c];}
+
+var STEP_EN={
+ 'Lắp sàn':'Build the floor','Dựng tường sau':'Build the back wall',
+ 'Dựng hai tường bên':'Build the two side walls','Dựng tường trước':'Build the front wall',
+ 'Dựng tường trước, chừa ô cửa':'Build the front wall, leave a door gap','Đậy mái':'Put the roof on',
+ 'Gắn hai đầu hồi tam giác':'Add the two triangle gables','Lợp mái dốc hai bên':'Tile the sloping roof',
+ 'Lắp sàn tháp':'Build the tower base','Đội chóp tháp':'Top the tower with a spire',
+ 'Dựng thân tên lửa tầng dưới':'Build the lower rocket body','Dựng thân tầng trên':'Build the upper stage',
+ 'Gắn bốn cánh lái ở chân':'Add four fins at the base','Đội mũi tên lửa':'Put on the rocket nose',
+ 'Gắn cửa sổ tròn':'Add the round window','Lắp sàn xe':'Build the car floor',
+ 'Dựng cabin giữa xe':'Build the cabin','Đậy nóc cabin':'Put the cabin roof on',
+ 'Gắn bốn bánh xe':'Add the four wheels','Dựng thân cây':'Build the tree trunk',
+ 'Gắn sao trên đỉnh':'Put the star on top','Xếp hàng dưới cùng':'Lay the bottom row',
+ 'Xếp hàng tiếp theo':'Lay the next row','Xếp hàng trên cùng':'Lay the top row',
+ 'Gắn hai râu bướm':'Add the butterfly antennae','Lắp đáy thuyền':'Build the boat hull',
+ 'Dựng hai mạn thuyền':'Build the two sides of the boat','Bịt mũi và đuôi thuyền':'Close the bow and stern',
+ 'Dựng cột buồm':'Raise the mast','Căng cánh buồm lớn':'Hoist the big sail',
+ 'Căng buồm nhỏ và treo cờ':'Hoist the small sail and flag','Lắp thân máy bay':'Build the airplane body',
+ 'Gắn mũi nhọn':'Add the pointy nose','Lắp cánh chính hai bên':'Add the main wings',
+ 'Lắp cánh đuôi':'Add the tail wings','Dựng buồng lái':'Build the cockpit',
+ 'Gắn răng cưa trên tường thành':'Add battlements on the castle wall',
+ 'Dựng tháp canh giữa sân':'Build the watchtower','Đội chóp tháp canh':'Top the watchtower',
+ 'Treo cờ trên cổng':'Hang the flag over the gate','Lắp sàn đầu tàu':'Build the engine floor',
+ 'Lắp sàn toa hàng':'Build the wagon floor','Dựng thành đầu tàu':'Build the engine sides',
+ 'Dựng thành toa hàng':'Build the wagon sides','Gắn bánh đầu tàu':'Add the engine wheels',
+ 'Gắn bánh toa hàng':'Add the wagon wheels','Dựng cabin lái tàu':'Build the driver cab',
+ 'Đậy nóc cabin và gắn ống khói':'Add the cab roof and chimney','Chất hàng lên toa':'Load the cargo',
+ 'Đặt viên đá đỉnh':'Place the top stone','Đặt mây trắng hai chân cổng':'Put white clouds at the arch feet',
+ 'Treo cờ trên mái trường':'Fly the flag on the school roof','Lắp chân đèn hải đăng':'Build the lighthouse base',
+ 'Gắn phòng đèn vàng':'Add the yellow lamp room','Đội mái đèn':'Put the lamp roof on',
+ 'Chiếu hai tia sáng':'Shine the two light beams','Trải mặt nước sông':'Lay the river water',
+ 'Dựng ba trụ cầu':'Build the three bridge pillars','Lát mặt cầu':'Lay the bridge deck',
+ 'Gắn lan can hai bên':'Add railings on both sides','Lát sàn nhà cây':'Lay the tree-house deck',
+ 'Dựng tường nhà cây':'Build the tree-house walls','Đậy mái nhà cây':'Put the tree-house roof on',
+ 'Phủ lá quanh nhà cây':'Cover it with leaves','Lắp mặt bàn':'Build the desktop',
+ 'Dựng bốn chân bàn':'Build the four table legs','Đặt sách và đèn lên bàn':'Put the book and lamp on the desk',
+ 'Lắp ghế ngồi học':'Build the study chair','Lắp sàn xe tải':'Build the truck floor',
+ 'Dựng thùng hàng':'Build the cargo box','Dựng cabin lái xe':'Build the driver cab',
+ 'Lắp sàn xe cứu hỏa':'Build the fire-truck floor','Dựng thân xe đỏ':'Build the red truck body',
+ 'Gắn thang và đèn cứu hỏa':'Add the ladder and fire light','Lắp thân trực thăng':'Build the helicopter body',
+ 'Gắn đuôi trực thăng':'Add the helicopter tail','Gắn cánh quạt trên nóc':'Add the rotor on top',
+ 'Gắn hai càng đáp':'Add the landing skids','Dựng thân tàu ngầm':'Build the submarine body',
+ 'Gắn mũi và đuôi tàu':'Add the nose and tail','Đậy nóc và đáy tàu':'Close the top and bottom',
+ 'Dựng tháp chỉ huy':'Build the conning tower','Gắn kính tiềm vọng và cửa sổ':'Add the periscope and portholes',
+ 'Lắp giỏ khinh khí cầu':'Build the balloon basket','Buộc dây treo giỏ':'Tie the basket ropes',
+ 'Thổi bóng bay tầng dưới':'Inflate the lower balloon','Thổi bóng bay tầng trên':'Inflate the upper balloon',
+ 'Đội chóp bóng bay':'Top the balloon','Lắp sàn xe buýt':'Build the bus floor',
+ 'Dựng thành xe và cửa sổ':'Build the sides and windows','Bịt đầu và đuôi xe':'Close the front and back',
+ 'Đậy nóc xe':'Put the bus roof on','Gắn vây trên lưng cá':'Add the fin on the fish back',
+ 'Gắn lưỡi hồng':'Add the pink tongue','Gắn mắt rùa':'Add the turtle eye',
+ 'Gắn tai hồng cho voi':'Add the elephant pink ear','Dựng thân và lá hoa':'Build the stem and leaf',
+ 'Gắn tia nắng bốn phía':'Add sun rays on four sides','Treo táo đỏ lên cây':'Hang red apples on the tree',
+ 'Dựng chân núi':'Build the mountain base','Xếp sườn núi':'Stack the mountainside',
+ 'Phủ tuyết trắng trên đỉnh':'Cover the peak with snow','Gắn mặt trời bên núi':'Add the sun beside the mountain',
+ 'Thả hạt mưa xuống':'Drop the raindrops','Gắn tia chớp vàng':'Add the yellow lightning bolt',
+ 'Gắn tâm sao cam':'Add the orange star centre','Phủ kem trắng trên bánh':'Spread white icing on the cake',
+ 'Cắm ba cây nến':'Stick in three candles','Thắp lửa nến':'Light the candles',
+ 'Gắn kim giờ và kim phút':'Add the hour and minute hands','Gắn đáy đèn lồng':'Add the lantern base',
+ 'Dựng thân đèn tầng dưới':'Build the lower lantern body','Dựng thân đèn tầng trên':'Build the upper lantern body',
+ 'Gắn nắp và dây treo đèn':'Add the lantern cap and string','Treo tua hồng dưới đèn':'Hang the pink tassel',
+ 'Đặt quả cherry trên đỉnh':'Put the cherry on top'
+};
+Object.assign(STEP_EN,{"Lắp nền mẫu": "Build the base", "Dựng phần thân": "Build the body", "Dựng đầu": "Build the head", "Dựng cổ dài": "Build the long neck", "Gắn chân": "Add the legs", "Gắn tai": "Add the ears", "Gắn đuôi": "Add the tail", "Gắn mắt": "Add the eyes", "Gắn đỉnh": "Add the top", "Gắn cờ": "Add the flag", "Dựng thành xe": "Build the vehicle sides", "Gắn mái che": "Add the awning", "Gắn biển hiệu": "Add the sign", "Gắn cửa sổ": "Add the windows", "Gắn ống khói": "Add the chimney", "Trang trí thêm": "Add the decorations", "Gắn chi tiết": "Add the details", "Dựng tường": "Build the walls", "Đặt đồ đạc": "Place the furniture", "Xếp hàng hóa": "Stack the goods", "Lợp mái che": "Put the canopy on", "Trồng hoa": "Plant the flowers", "Trồng cây": "Plant the trees", "Gắn cánh": "Add the wings", "Gắn sừng": "Add the horns", "Gắn gai lưng": "Add the back spikes", "Gắn bờm": "Add the mane", "Đốm trên mình": "Add the body spots", "Dựng hai tháp": "Build the two towers", "Nối cầu giữa hai tháp": "Bridge the two towers", "Gắn đỉnh tháp": "Top the towers", "Xếp bậc thang": "Stack the steps", "Gắn tay vịn": "Add the handrail", "Dựng trụ": "Build the pillars", "Gác dầm ngang": "Lay the beam across", "Lát đường": "Lay the road", "Dựng vòm hầm": "Build the tunnel arch", "Lắp mặt nước": "Lay the water", "Dựng vách đá": "Build the cliff", "Cho nước chảy xuống": "Let the water fall", "Gắn hoa": "Add the flowers", "Dựng thân": "Build the stem", "Gắn tán lá": "Add the leafy top", "Phun dung nham": "Erupt the lava", "Gắn dù che nắng": "Add the beach umbrella", "Gắn nơ": "Add the bow", "Buộc dây ruy băng": "Tie the ribbon", "Gắn bóng đèn": "Add the light bulb", "Gắn phím đàn": "Add the piano keys", "Gắn dùi trống": "Add the drumsticks", "Xếp gối tựa": "Arrange the cushions", "Gắn cánh gió": "Add the spoiler", "Gắn đèn hiệu": "Add the light bar", "Gắn dấu thập đỏ": "Add the red cross", "Chất hàng lên xe": "Load the cargo", "Gắn bồn chứa": "Add the tank", "Gắn cần cẩu": "Add the crane arm", "Gắn thùng rác": "Add the bin", "Gắn cần điện": "Add the pantograph", "Gắn lưới cá": "Add the fishing net", "Gắn ống khói tàu": "Add the funnel", "Dựng cabin": "Build the cabin", "Gắn động cơ": "Add the motor", "Gắn kính chắn gió": "Add the windshield", "Gắn cánh lái": "Add the fins", "Gắn đèn nhấp nháy": "Add the blinking lights", "Dựng vòm kính": "Build the glass dome", "Gắn gầu xúc": "Add the bucket", "Dựng tay xúc": "Build the digger arm", "Gắn xích xe": "Add the tracks"});
+function trStep(label,lang){
+  if((lang||state.lang)!=='en')return label;
+  var m=label.match(/^(.*) \(phần (\d+)\/(\d+)\)$/);
+  if(m)return trStep(m[1],'en')+' (part '+m[2]+'/'+m[3]+')';
+  if(STEP_EN[label])return STEP_EN[label];
+  var t=label
+    .replace(/^Dựng tầng (\d+)$/,'Build storey $1')
+    .replace(/^Xếp tầng lá (\d+)$/,'Stack leaf layer $1')
+    .replace(/^Xoay miếng tầng (\d+)$/,'Twist tile layer $1')
+    .replace(/^Xếp bậc (\d+) \((\d+)×(\d+)\)$/,'Stack step $1 ($2×$3)');
+  return t;
+}
+
+var I18N={
+ vi:{brand:'Lắp Nam Châm',explore:'Khám phá',fav:'Yêu thích',doneTab:'Đã lắp xong',
+   search:'Tìm mẫu…',heroTitle:'Hôm nay bé<br><span class="hl">lắp gì nào?</span>',
+   heroDesc:'Chọn một mẫu rồi lắp theo từng bước — miếng mới sẽ sáng lên, bé chỉ việc tìm đúng miếng và gắn vào.',
+   surprise:'Chọn ngẫu nhiên',qStart:'Khởi đầu',qEasy:'Ít miếng nhất',qFav:'Mẫu yêu thích',qDone:'Đã lắp xong',
+   catTitle:'🧱 Mẫu lắp',models:'mẫu',tiles:'miếng',steps:'bước',doneBadge:'✓ Đã lắp xong',
+   allLevels:'Tất cả cấp độ',lv0:'🌱 Khởi đầu (≤ 17 miếng)',lv1:'⭐ Vừa (18–34 miếng)',lv2:'🔥 Thử thách (35+ miếng)',
+   back:'← Tất cả mẫu',ghost:'👁 Xem mờ bước sau',spin:'⟳ Tự xoay',viewAll:'Xem toàn bộ',stepByStep:'Lắp từng bước',
+   hint:'Kéo để xoay · Chụm / lăn chuột để phóng to',parts:'🧩 Miếng cần chuẩn bị',
+   prev:'← Bước trước',next:'Bước tiếp →',finishBtn:'Hoàn thành ✓',finishedBtn:'Đã hoàn thành ✓',
+   finishTitle:'Hoàn thành rồi!',step:'Bước',wholeModel:'Toàn bộ mô hình',wholeTitle:'Đây là mẫu hoàn chỉnh',
+   wholeSub:'Bấm “Lắp từng bước” để quay lại hướng dẫn. Kéo để xoay xem mọi mặt.',
+   pwTitle:'Gói PRO',pwSub:'Mua một lần · Không thuê bao',
+   pwB1:'Mở hết 176 mẫu, kể cả mẫu mới thêm sau này',pwB2:'Tắt toàn bộ quảng cáo',
+   pwB3:'Sở hữu vĩnh viễn theo tài khoản Google Play',
+   pwFree:'30 mẫu đầu tiên miễn phí mãi mãi.',
+   pwModel:'Mẫu “{name}” thuộc gói PRO.',
+   pwReward:'🎬 Xem video mở mẫu này 12 giờ',
+   pwBuy:'Mở hết + tắt quảng cáo',pwRestore:'Khôi phục gói đã mua',
+   pwGate:'Dành cho phụ huynh: {a} × {b} = ?',pwGatePh:'Kết quả',
+   pwNoBridge:'Việc mua gói và xem video chỉ có trong ứng dụng trên Google Play.',
+   pwOpening:'Đang mở Google Play…',pwOpeningAd:'Đang tải video…',
+   pwFail:'Chưa mua được, thử lại sau nhé.',
+   pwNoPurchase:'Tài khoản này chưa mua gói PRO.',
+   pwRewardFail:'Chưa xem hết video nên mẫu vẫn khóa.',
+   pwOwned:'Đã có gói PRO 👑',pwThanks:'Cảm ơn phụ huynh! Cả 176 mẫu đã mở và không còn quảng cáo.',
+   foot:'Bé lắp cùng người lớn nhé. Kiểm tra miếng trước khi chơi — miếng nứt, vỡ thì bỏ đi ngay.<br>Lắp đến bước nào thấy chưa khớp, cứ quay lại bước trước và xoay mô hình xem kỹ lại.'},
+ en:{brand:'Magnetic Tiles',explore:'Explore',fav:'Favourites',doneTab:'Finished',
+   search:'Search builds…',heroTitle:'What shall we<br><span class="hl">build today?</span>',
+   heroDesc:'Pick a model and build it step by step — new tiles glow, just find the right tile and snap it on.',
+   surprise:'Surprise me',qStart:'Starter',qEasy:'Fewest tiles',qFav:'Favourites',qDone:'Finished',
+   catTitle:'🧱 Builds',models:'builds',tiles:'tiles',steps:'steps',doneBadge:'✓ Finished',
+   allLevels:'All levels',lv0:'🌱 Starter (≤ 17 tiles)',lv1:'⭐ Medium (18–34 tiles)',lv2:'🔥 Challenge (35+ tiles)',
+   back:'← All builds',ghost:'👁 Preview next steps',spin:'⟳ Auto-spin',viewAll:'View whole model',stepByStep:'Step by step',
+   hint:'Drag to spin · Pinch / scroll to zoom',parts:'🧩 Tiles to prepare',
+   prev:'← Previous',next:'Next step →',finishBtn:'Finish ✓',finishedBtn:'Finished ✓',
+   finishTitle:'You did it!',step:'Step',wholeModel:'Whole model',wholeTitle:'Here is the finished model',
+   wholeSub:'Tap “Step by step” to go back to the guide. Drag to spin and see every side.',
+   pwTitle:'PRO Pack',pwSub:'One-time purchase · No subscription',
+   pwB1:'Unlock all 176 builds, including new ones added later',pwB2:'Remove all ads',
+   pwB3:'Yours forever on your Google Play account',
+   pwFree:'The first 30 builds are free forever.',
+   pwModel:'“{name}” is a PRO build.',
+   pwReward:'🎬 Watch a video to unlock this build for 12 hours',
+   pwBuy:'Unlock everything + remove ads',pwRestore:'Restore purchase',
+   pwGate:'For grown-ups: what is {a} × {b}?',pwGatePh:'Answer',
+   pwNoBridge:'Purchases and reward videos are only available in the Google Play app.',
+   pwOpening:'Opening Google Play…',pwOpeningAd:'Loading video…',
+   pwFail:'Purchase not completed. Please try again.',
+   pwNoPurchase:'No PRO purchase found on this account.',
+   pwRewardFail:'The video was not finished, so the build stays locked.',
+   pwOwned:'PRO is active 👑',pwThanks:'Thank you! All 176 builds are unlocked and ads are gone.',
+   foot:'Build together with a grown-up. Check tiles before playing — throw away any cracked or broken tile.<br>If a step does not fit, go back one step and spin the model to look again.'}
+};
+function t(k){return I18N[state.lang][k];}
+
+/* ================= âm thanh sống động (WebAudio tự tổng hợp) ================= */
+var AC=null,masterGain=null,musicTimer=null,musicStep=0;
+function ensureAudio(){
+  if(!AC){
+    var Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx)return false;
+    AC=new Ctx(); masterGain=AC.createGain(); masterGain.gain.value=0.9;
+    masterGain.connect(AC.destination);
+  }
+  if(AC.state==='suspended')AC.resume();
+  return true;
+}
+function tone(freq,delay,dur,type,vol,freq2){
+  if(!state.sound||!ensureAudio())return;
+  var t0=AC.currentTime+(delay||0);
+  var o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||'sine'; o.frequency.setValueAtTime(freq,t0);
+  if(freq2)o.frequency.exponentialRampToValueAtTime(Math.max(30,freq2),t0+dur);
+  g.gain.setValueAtTime(0.0001,t0);
+  g.gain.exponentialRampToValueAtTime(vol||0.16,t0+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  o.connect(g); g.connect(masterGain); o.start(t0); o.stop(t0+dur+0.05);
+}
+function noiseHit(delay,dur,vol,filterFreq,filterType,freq2){
+  if(!state.sound||!ensureAudio())return;
+  var t0=AC.currentTime+(delay||0);
+  var len=Math.max(1,Math.floor(AC.sampleRate*dur));
+  var buf=AC.createBuffer(1,len,AC.sampleRate),ch=buf.getChannelData(0);
+  for(var i=0;i<len;i++)ch[i]=(Math.random()*2-1)*(1-i/len);
+  var src=AC.createBufferSource(); src.buffer=buf;
+  var f=AC.createBiquadFilter(); f.type=filterType||'bandpass'; f.Q.value=1.1;
+  f.frequency.setValueAtTime(filterFreq||1200,t0);
+  if(freq2)f.frequency.exponentialRampToValueAtTime(freq2,t0+dur);
+  var g=AC.createGain(); g.gain.value=vol||0.2;
+  src.connect(f); f.connect(g); g.connect(masterGain); src.start(t0);
+}
+function sfxClick(){tone(720,0,0.07,'triangle',0.10,520);}
+function sfxPop(){tone(480,0,0.14,'sine',0.20,920);noiseHit(0,0.05,0.06,2600,'highpass');}
+function sfxSnap(){
+  noiseHit(0,0.07,0.30,3200,'highpass');
+  tone(210,0,0.10,'square',0.10,95);
+  tone(1250,0.01,0.06,'triangle',0.08,900);
+}
+function sfxDing(){tone(1318,0,0.35,'sine',0.14);tone(1975,0.02,0.3,'sine',0.06);}
+function sfxWhoosh(){noiseHit(0,0.45,0.16,420,'bandpass',2600);}
+var SCALE=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51];
+function sfxStepChime(i){
+  sfxSnap();
+  tone(SCALE[i%SCALE.length],0.05,0.32,'triangle',0.16);
+  tone(SCALE[(i+2)%SCALE.length],0.14,0.36,'triangle',0.13);
+}
+function sfxFanfare(){
+  [523.25,659.25,783.99,1046.5].forEach(function(f,i){tone(f,i*0.13,0.5,'triangle',0.20);});
+  [523.25,659.25,783.99,1046.5].forEach(function(f){tone(f,0.56,0.9,'triangle',0.13);});
+  for(var i=0;i<7;i++)tone(SCALE[3+i%5],0.6+i*0.07,0.3,'sine',0.07);
+  noiseHit(0.5,0.5,0.05,5000,'highpass');
+}
+function sfxHonk(){tone(392,0,0.28,'square',0.07);tone(494,0,0.28,'square',0.07);
+  tone(392,0.36,0.34,'square',0.07);tone(494,0.36,0.34,'square',0.07);}
+function sfxSiren(){for(var i=0;i<4;i++){tone(660,i*0.22,0.2,'triangle',0.11,990);}}
+function sfxTrainWhistle(){tone(622,0,0.55,'triangle',0.13);tone(740,0,0.55,'triangle',0.11);
+  tone(622,0.65,0.4,'triangle',0.11);tone(740,0.65,0.4,'triangle',0.09);}
+function sfxMeow(){tone(620,0,0.42,'sawtooth',0.045,940);
+  setTimeout(function(){tone(880,0,0.3,'sawtooth',0.04,520);},180);}
+function sfxBark(){tone(320,0,0.13,'square',0.10,150);tone(320,0.2,0.13,'square',0.10,150);}
+function sfxChirp(){for(var i=0;i<3;i++)tone(2400+i*250,i*0.13,0.11,'sine',0.08,3300);}
+function sfxBubble(){for(var i=0;i<4;i++)tone(420+i*130,i*0.11,0.13,'sine',0.10,980);}
+function sfxHoot(){tone(392,0,0.24,'sine',0.13,360);tone(392,0.34,0.36,'sine',0.13,340);}
+function sfxTrumpet(){tone(466,0,0.4,'sawtooth',0.05,698);tone(698,0.32,0.35,'sawtooth',0.045,523);}
+function sfxBell(){tone(1568,0,0.7,'sine',0.12);tone(2093,0.03,0.55,'sine',0.06);
+  tone(1568,0.45,0.7,'sine',0.10);}
+function sfxStrum(){[329.63,392,493.88,659.25].forEach(function(f,i){tone(f,i*0.07,0.55,'triangle',0.13);});}
+function sfxBirthday(){[523,523,587,523,698,659].forEach(function(f,i){tone(f,i*0.21,0.34,'triangle',0.15);});}
+function sfxSplash(){noiseHit(0,0.5,0.14,900,'lowpass',300);sfxBubble();}
+function sfxRain(){noiseHit(0,0.8,0.07,1800,'bandpass',900);}
+function themedSound(d){
+  if(!d)return;
+  var map={'mat-meo':sfxMeow,'cho-con':sfxBark,'cu-meo':sfxHoot,'voi-con':sfxTrumpet,
+    'ca-vang':sfxBubble,'rua-bien':sfxBubble,'chim-canh-cut':sfxChirp,'buom':sfxChirp,
+    'o-to':sfxHonk,'xe-tai':sfxHonk,'xe-bus':sfxHonk,'xe-cuu-hoa':sfxSiren,
+    'tau-hoa':sfxTrainWhistle,'ten-lua':sfxWhoosh,'may-bay':sfxWhoosh,'truc-thang':sfxWhoosh,
+    'khinh-khi-cau':sfxWhoosh,'thuyen':sfxSplash,'tau-ngam':sfxBubble,'cau-song':sfxSplash,
+    'truong-hoc':sfxBell,'den-hai-dang':sfxBell,'dong-ho':sfxBell,'den-long':sfxBell,
+    'dan-guitar':sfxStrum,'banh-sinh-nhat':sfxBirthday,'dam-may-mua':sfxRain,
+    'mat-troi':sfxChirp,'cay-thong':sfxBell,'ngoi-sao':sfxDing,'trai-tim':sfxDing,
+    'kem-oc-que':sfxPop,'robot':sfxDing};
+  var byCat={'Động vật':sfxChirp,'Xe cộ':sfxHonk,'Nhà cửa':sfxBell,'Thiên nhiên':sfxChirp,'Hình học':sfxDing,'Sáng tạo':sfxPop};
+  (map[d.id]||byCat[d.cat]||sfxPop)();
+}
+/* nhạc nền nhẹ: giai điệu ngũ cung + hợp âm đệm */
+function musicNote(){
+  if(!state.music||!ensureAudio())return;
+  var keep=state.sound; state.sound=true;
+  var melody=[0,2,4,2,5,4,2,1,0,2,4,7,5,4,2,1];
+  var idx=melody[musicStep%melody.length];
+  tone(SCALE[idx]/2,0,0.85,'triangle',0.055);
+  if(musicStep%4===0){
+    var roots=[130.81,174.61,196,164.81];
+    var r=roots[(musicStep/4)%4];
+    tone(r,0,1.9,'sine',0.045); tone(r*1.5,0,1.9,'sine',0.03); tone(r*2,0,1.9,'sine',0.022);
+  }
+  if(musicStep%2===0)tone(SCALE[(idx+2)%SCALE.length],0.21,0.5,'sine',0.028);
+  state.sound=keep; musicStep++;
+}
+function setMusic(on){
+  state.music=on;
+  if(on){ensureAudio();musicNote();musicTimer=setInterval(musicNote,430);}
+  else if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
+}
+/* giọng đọc song ngữ */
+function speak(text,lang){
+  if(!('speechSynthesis' in window))return;
+  try{
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang=(lang||state.lang)==='en'?'en-US':'vi-VN';
+    u.rate=0.95; u.pitch=1.12;
+    var voices=window.speechSynthesis.getVoices()||[];
+    var want=u.lang.slice(0,2);
+    for(var i=0;i<voices.length;i++){
+      if(voices[i].lang&&voices[i].lang.toLowerCase().indexOf(want)===0){u.voice=voices[i];break;}
+    }
+    window.speechSynthesis.speak(u);
+  }catch(_){}
+}
+function speakCurrentStep(){
+  var d=state.cur; if(!d)return;
+  if(state.all){speak(dName(d)+'. '+dDesc(d));return;}
+  var st=d.steps[state.step];
+  speak((state.lang==='en'?'Step ':'Bước ')+(state.step+1)+'. '+trStep(st.label)+'. '+stepSummary(st));
+}
+function confettiBurst(){
+  if(reduceMotion)return;
+  var box=$('confetti'); if(!box)return;
+  var cols=['#ff5964','#ffd23f','#4cc9f0','#3ecf8e','#f15bb5','#9b5de5','#ff9f45'];
+  for(var i=0;i<90;i++){
+    var el=document.createElement('i');
+    var size=6+Math.random()*8;
+    el.style.left=(Math.random()*100)+'vw';
+    el.style.width=size+'px'; el.style.height=(size*0.55)+'px';
+    el.style.background=cols[i%cols.length];
+    el.style.setProperty('--dx',((Math.random()-0.5)*260)+'px');
+    el.style.setProperty('--rot',((Math.random()*720-360))+'deg');
+    el.style.animationDuration=(1.7+Math.random()*1.5)+'s';
+    el.style.animationDelay=(Math.random()*0.35)+'s';
+    box.appendChild(el);
+    (function(node){setTimeout(function(){node.remove();},3800);})(el);
+  }
+}
+var $=function(id){return document.getElementById(id);};
+var heartSVG='<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>';
+
+/* ================= vẽ mô hình 3D (canvas tự chứa) ================= */
+function hexRGB(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+function rgba(h,a){var c=hexRGB(h);return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';}
+function shade(h,f){var c=hexRGB(h).map(function(v){return Math.max(0,Math.min(255,Math.round(v*f)));});
+  return 'rgb('+c[0]+','+c[1]+','+c[2]+')';}
+var D2R=Math.PI/180;
+function rotPt(p,axis,deg){
+  if(!deg)return p;
+  var a=deg*D2R, c=Math.cos(a), s=Math.sin(a), x=p[0],y=p[1],z=p[2];
+  if(axis==='x')return [x,y*c-z*s,y*s+z*c];
+  if(axis==='y')return [x*c+z*s,y,-x*s+z*c];
+  return [x*c-y*s,x*s+y*c,z];
+}
+function panelCorners(p){
+  var pts = p.s==='tri' ? [[-.5,-.5,0],[.5,-.5,0],[0,.5,0]]
+                        : [[-.5,-.5,0],[.5,-.5,0],[.5,.5,0],[-.5,.5,0]];
+  return pts.map(function(q){
+    var v=[q[0]*(p.sc?p.sc[0]:1), q[1]*(p.sc?p.sc[1]:1), 0];
+    if(p.rot){ v=rotPt(v,'z',p.rot[2]); v=rotPt(v,'y',p.rot[1]); v=rotPt(v,'x',p.rot[0]); }
+    if(p.o==='x')v=rotPt(v,'y',90);
+    if(p.o==='y')v=rotPt(v,'x',-90);
+    if(p.wr){ v=rotPt(v,'z',p.wr[2]); v=rotPt(v,'y',p.wr[1]); v=rotPt(v,'x',p.wr[0]); }
+    return [v[0]+p.p[0],v[1]+p.p[1],v[2]+p.p[2]];
+  });
+}
+function designFrame(d){
+  if(d._frame)return d._frame;
+  var mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+  d.steps.forEach(function(st){st.panels.forEach(function(p){
+    panelCorners(p).forEach(function(q){
+      for(var i=0;i<3;i++){mn[i]=Math.min(mn[i],q[i]);mx[i]=Math.max(mx[i],q[i]);}
+    });
+  });});
+  var center=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2];
+  var size=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]];
+  var radius=Math.max(size[0],size[1],size[2])*0.5+0.55;
+  d._frame={center:center,radius:radius};
+  return d._frame;
+}
+function drawDesign(ctx,w,h,d,upto,opts,theta,phi,zoom){
+  opts=opts||{};
+  var fr=designFrame(d);
+  var eye=[Math.sin(phi)*Math.sin(theta),Math.cos(phi),Math.sin(phi)*Math.cos(theta)];
+  var fwd=[-eye[0],-eye[1],-eye[2]];
+  var right=[fwd[2]*0-0,0,0]; /* cross(fwd,[0,1,0]) chuẩn hoá bên dưới */
+  right=[fwd[1]*0-fwd[2]*1, fwd[2]*0-fwd[0]*0, fwd[0]*1-fwd[1]*0];
+  var rl=Math.hypot(right[0],right[1],right[2])||1;
+  right=right.map(function(v){return v/rl;});
+  var up=[right[1]*fwd[2]-right[2]*fwd[1], right[2]*fwd[0]-right[0]*fwd[2], right[0]*fwd[1]-right[1]*fwd[0]];
+  var tanV=Math.tan(19*D2R), tanH=tanV*w/h;
+  var dist=fr.radius/Math.min(tanV,tanH)*0.98*(zoom||1);
+  var f=(h/2)/tanV;
+  function proj(q){
+    var p=[q[0]-fr.center[0],q[1]-fr.center[1],q[2]-fr.center[2]];
+    var x=p[0]*right[0]+p[1]*right[1]+p[2]*right[2];
+    var y=p[0]*up[0]+p[1]*up[1]+p[2]*up[2];
+    var z=p[0]*fwd[0]+p[1]*fwd[1]+p[2]*fwd[2];
+    var s=f/(dist+z);
+    return [w/2+x*s,h/2-y*s,z];
+  }
+  /* bóng đổ mềm dưới mô hình */
+  var shScale=f/dist;
+  ctx.save();
+  ctx.fillStyle='rgba(30,80,120,0.13)';
+  ctx.beginPath();
+  ctx.ellipse(w/2,h/2+fr.radius*shScale*0.86,fr.radius*shScale*0.78,fr.radius*shScale*0.16,0,0,Math.PI*2);
+  ctx.fill(); ctx.restore();
+
+  var polys=[];
+  d.steps.forEach(function(st,si){
+    st.panels.forEach(function(p){
+      var mode;
+      if(opts.full)mode='full';
+      else if(si<upto)mode='past';
+      else if(si===upto)mode='cur';
+      else mode=opts.ghost?'ghost':'hide';
+      if(mode==='hide')return;
+      var pts=panelCorners(p).map(proj);
+      var zavg=pts.reduce(function(a,q){return a+q[2];},0)/pts.length;
+      polys.push({pts:pts,z:zavg,p:p,mode:mode});
+    });
+  });
+  polys.sort(function(a,b){return b.z-a.z;});
+  polys.forEach(function(poly){
+    var p=poly.p, mode=poly.mode;
+    var alpha=mode==='cur'?0.95:mode==='ghost'?0.10:mode==='past'?0.48:0.70;
+    if(mode==='cur'&&opts.pop!==undefined&&opts.pop<1){
+      var pcx=poly.pts.reduce(function(a,q){return a+q[0];},0)/poly.pts.length;
+      var pcy=poly.pts.reduce(function(a,q){return a+q[1];},0)/poly.pts.length;
+      var k=0.45+0.55*opts.pop;
+      poly.pts=poly.pts.map(function(q){return [pcx+(q[0]-pcx)*k,pcy+(q[1]-pcy)*k,q[2]];});
+      alpha=0.35+0.6*opts.pop;
+    }
+    function path(pts){
+      ctx.beginPath();
+      pts.forEach(function(q,i){ i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]); });
+      ctx.closePath();
+    }
+    if(mode==='cur'){
+      ctx.save(); ctx.shadowColor='rgba(255,190,0,0.9)';
+      ctx.shadowBlur=14+9*Math.sin(Date.now()/260);
+      path(poly.pts); ctx.fillStyle=rgba(C[p.c],alpha); ctx.fill(); ctx.restore();
+    }else{
+      path(poly.pts); ctx.fillStyle=rgba(C[p.c],alpha); ctx.fill();
+    }
+    path(poly.pts);
+    ctx.strokeStyle=mode==='cur'?'#ffffff':shade(C[p.c],0.62);
+    ctx.globalAlpha=mode==='ghost'?0.3:0.95;
+    ctx.lineWidth=mode==='cur'?3:2; ctx.lineJoin='round'; ctx.stroke();
+    ctx.globalAlpha=1;
+    /* khung trong của miếng nam châm */
+    var cx=poly.pts.reduce(function(a,q){return a+q[0];},0)/poly.pts.length;
+    var cy=poly.pts.reduce(function(a,q){return a+q[1];},0)/poly.pts.length;
+    var inset=poly.pts.map(function(q){return [cx+(q[0]-cx)*0.74,cy+(q[1]-cy)*0.74];});
+    path(inset);
+    ctx.strokeStyle=shade(C[p.c],0.7);
+    ctx.globalAlpha=mode==='ghost'?0.15:0.5;
+    ctx.lineWidth=1.4; ctx.stroke(); ctx.globalAlpha=1;
+  });
+}
+
+/* xoay tay: kéo / lăn chuột / chụm */
+function Orbit(canvas,view){
+  this.theta=view[0]; this.phi=view[1]; this.zoom=1;
+  var self=this, drag=null, pinch=0;
+  canvas.addEventListener('pointerdown',function(e){
+    drag={x:e.clientX,y:e.clientY,id:e.pointerId};
+    try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  canvas.addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    self.theta-=(e.clientX-drag.x)*0.009;
+    self.phi=Math.max(0.25,Math.min(2.6,self.phi-(e.clientY-drag.y)*0.009));
+    drag.x=e.clientX; drag.y=e.clientY;
+  });
+  ['pointerup','pointercancel'].forEach(function(ev){
+    canvas.addEventListener(ev,function(){drag=null;});
+  });
+  canvas.addEventListener('wheel',function(e){
+    e.preventDefault();
+    self.zoom=Math.max(0.55,Math.min(1.9,self.zoom*(e.deltaY>0?1.1:0.9)));
+  },{passive:false});
+  canvas.addEventListener('touchmove',function(e){
+    if(e.touches.length===2){
+      var dd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,
+                        e.touches[0].clientY-e.touches[1].clientY);
+      if(pinch)self.zoom=Math.max(0.55,Math.min(1.9,self.zoom*pinch/dd));
+      pinch=dd; e.preventDefault();
+    }
+  },{passive:false});
+  canvas.addEventListener('touchend',function(){pinch=0;});
+}
+
+/* ================= ảnh thu nhỏ ================= */
+function makeThumbs(){
+  var cv=document.createElement('canvas'); cv.width=440; cv.height=330;
+  var ctx=cv.getContext('2d');
+  DESIGNS.forEach(function(d){
+    ctx.clearRect(0,0,440,330);
+    drawDesign(ctx,440,330,d,0,{full:true},d.view[0],d.view[1],1);
+    d.thumb=cv.toDataURL('image/png');
+  });
+}
+
+/* ================= danh sách mẫu ================= */
+function filtered(){
+  return DESIGNS.filter(function(d){
+    if(state.tab==='fav'&&!state.fav[d.id])return false;
+    if(state.tab==='done'&&!state.done[d.id])return false;
+    if(state.cat!=='Tất cả'&&d.cat!==state.cat)return false;
+    if(state.level>=0&&d.level!==state.level)return false;
+    if(state.q){
+      var hay=(d.name+' '+d.nameEn+' '+d.cat+' '+catName(d.cat,'en')).toLowerCase();
+      if(hay.indexOf(state.q)<0)return false;
+    }
+    return true;
+  });
+}
+function renderGrid(){
+  var list=filtered(), grid=$('grid');
+  var other=state.lang==='en'?'vi':'en';
+  $('countTxt').textContent=list.length+' / '+DESIGNS.length+' '+t('models');
+  if(!list.length){
+    var msg;
+    if(state.lang==='en'){
+      msg = state.tab==='fav' ? 'No favourites yet.<br>Tap ♡ on a build you love to save it here.'
+        : state.tab==='done' ? 'Nothing finished yet.<br>Pick a Starter build and go to the last step!'
+        : 'No builds match.<br>Try removing a filter.';
+    }else{
+      msg = state.tab==='fav' ? 'Chưa có mẫu yêu thích nào.<br>Bấm ♡ trên mẫu bé thích để lưu vào đây.'
+        : state.tab==='done' ? 'Chưa lắp xong mẫu nào.<br>Chọn một mẫu Khởi đầu và lắp tới bước cuối nhé!'
+        : 'Không tìm thấy mẫu nào khớp.<br>Thử bỏ bớt điều kiện lọc xem sao.';
+    }
+    grid.innerHTML='<div class="empty">'+msg+'</div>';
+    return;
+  }
+  grid.innerHTML=list.map(function(d){
+    return '<article class="card">'
+      +'<div class="thumb" style="background:'+d.bg+'" data-open="'+d.id+'" role="button" tabindex="0" aria-label="'+dName(d)+'">'
+      +'<img loading="lazy" src="'+d.thumb+'" alt="'+dName(d)+'">'
+      +'<span class="tag">'+catName(d.cat)+'</span>'
+      +(state.done[d.id]?'<span class="done-badge">'+t('doneBadge')+'</span>':'')
+      +lockBadge(d)
+      +'<button class="heart'+(state.fav[d.id]?' on':'')+'" data-fav="'+d.id+'" aria-label="♡ '+dName(d)+'">'+heartSVG+'</button>'
+      +'</div>'
+      +'<div class="card-body"><h3>'+dName(d)+' <span class="lvl lvl-'+d.level+'">'+levelName(d.level)+'</span></h3>'
+      +'<div class="card-sub">'+dName(d,other)+'</div>'
+      +'<p>'+dDesc(d)+'</p>'
+      +'<div class="meta"><span>🧱 '+d.tiles+' '+t('tiles')+'</span><span>☰ '+d.steps.length+' '+t('steps')+'</span></div>'
+      +'</div></article>';
+  }).join('');
+}
+function syncCounts(){
+  var f=Object.keys(state.fav).length, dn=Object.keys(state.done).length;
+  $('favCnt').textContent=f; $('doneCnt').textContent=dn;
+  if(state.lang==='en'){
+    $('qFavSub').textContent=f?('Saved '+f+' builds'):'None saved yet';
+    $('qDoneSub').textContent=dn?('Finished '+dn+' builds'):'Nothing finished yet';
+  }else{
+    $('qFavSub').textContent=f?('Đã lưu '+f+' mẫu'):'Chưa có mẫu nào';
+    $('qDoneSub').textContent=dn?('Đã hoàn thành '+dn+' mẫu'):'Chưa hoàn thành mẫu nào';
+  }
+}
+function setTab(tab){
+  state.tab=tab;
+  document.querySelectorAll('nav.tabs button').forEach(function(b){
+    b.classList.toggle('on',b.dataset.tab===tab);
+  });
+  renderGrid();
+}
+
+/* ================= trang chi tiết ================= */
+var stageCtx=null, stageOrbit=null, rafId=null;
+var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function partsHTML(d){
+  var count={};
+  d.steps.forEach(function(st){st.panels.forEach(function(p){
+    var k=p.s+'|'+p.c; count[k]=(count[k]||0)+1;
+  });});
+  return Object.keys(count).sort().map(function(k){
+    var parts=k.split('|'), shape=parts[0], col=parts[1];
+    var sw = shape==='tri'
+      ? '<span class="sw tri"><svg width="22" height="20" viewBox="0 0 22 20"><path d="M11 2 20 18H2Z" fill="'+C[col]+'" stroke="rgba(0,0,0,.25)" stroke-width="1.6" stroke-linejoin="round"/></svg></span>'
+      : '<span class="sw" style="background:'+C[col]+'"></span>';
+    var shapeTxt=state.lang==='en'?(shape==='tri'?'Triangle ':'Square '):(shape==='tri'?'Tam giác ':'Vuông ');
+    return '<span class="part">'+sw+shapeTxt+colorName(col)+' × '+count[k]+'</span>';
+  }).join('');
+}
+function stepSummary(st){
+  var count={};
+  st.panels.forEach(function(p){
+    var shape=state.lang==='en'?(p.s==='tri'?'triangle':'square'):(p.s==='tri'?'tam giác':'vuông');
+    var k=shape+' '+colorName(p.c);
+    count[k]=(count[k]||0)+1;
+  });
+  if(state.lang==='en'){
+    var bitsEn=Object.keys(count).map(function(k){return count[k]+' '+k+(count[k]>1?' tiles':' tile');});
+    return 'Add '+bitsEn.join(', ')+'. The new tiles are glowing — spin the model to see the back.';
+  }
+  var bits=Object.keys(count).map(function(k){return count[k]+' miếng '+k;});
+  return 'Thêm '+bits.join(', ')+'. Miếng mới đang sáng lên trên mô hình — xoay để xem mặt sau nếu chưa rõ.';
+}
+function openDesign(d){
+  if(!isUnlocked(d)){ openPaywall(d); return; }
+  state.cur=d; state.step=0; state.all=false; state.ghost=false; state.spin=false;
+  $('home').style.display='none'; $('detail').style.display='block';
+  window.scrollTo(0,0);
+  var other=state.lang==='en'?'vi':'en';
+  $('dTitle').textContent=dName(d);
+  $('dDesc').textContent=dName(d,other)+' · '+dDesc(d)+' · '+d.tiles+' '+t('tiles')
+    +' · '+d.steps.length+' '+t('steps')+' · '+levelName(d.level).replace(/^\S+\s/,'');
+  $('parts').innerHTML=partsHTML(d);
+  syncHeart();
+  $('ghostBtn').classList.remove('on'); $('spinBtn').classList.remove('on');
+  $('allBtn').textContent=t('viewAll');
+  themedSound(d);
+  if(state.voice)setTimeout(function(){speak(dName(d)+'. '+dDesc(d));},350);
+  var canvas=$('stageCanvas');
+  stageCtx=canvas.getContext('2d');
+  stageOrbit=new Orbit(canvas,d.view);
+  resizeStage();
+  renderStep();
+  startLoop();
+  updateAds();
+}
+function resizeStage(){
+  var canvas=$('stageCanvas');
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var w=canvas.clientWidth, h=canvas.clientHeight;
+  if(w&&h){ canvas.width=w*dpr; canvas.height=h*dpr; }
+}
+function renderStep(){
+  var d=state.cur, total=d.steps.length;
+  var st=d.steps[state.step];
+  var other=state.lang==='en'?'vi':'en';
+  state.stepAt=performance.now();
+  $('stepK').textContent=state.all?t('wholeModel'):t('step')+' '+(state.step+1)+' / '+total;
+  $('stepT').textContent=state.all?t('wholeTitle'):trStep(st.label);
+  $('stepSub').textContent=state.all?'':trStep(st.label,other);
+  $('stepS').textContent=state.all?t('wholeSub'):stepSummary(st);
+  $('prevBtn').textContent=t('prev');
+  var placed=d.steps.slice(0,state.step+1).reduce(function(a,s){return a+s.panels.length;},0);
+  $('progBar').style.width=(state.all?100:Math.round(placed/d.tiles*100))+'%';
+  $('progTxt').textContent=state.all
+    ? (state.lang==='en'?('All '+d.tiles+' tiles'):('Đủ '+d.tiles+' miếng'))
+    : (state.lang==='en'?('Placed '+placed+' / '+d.tiles+' tiles'):('Đã lắp '+placed+' / '+d.tiles+' miếng'));
+  $('prevBtn').disabled=state.all||state.step===0;
+  if(!(state.step===total-1&&state.done[d.id])){
+    $('nextBtn').textContent = state.step===total-1 ? t('finishBtn') : t('next');
+    $('nextBtn').disabled=state.all;
+  }
+  $('dots').innerHTML=d.steps.map(function(_,i){
+    return '<button data-step="'+i+'" class="'+(i===state.step&&!state.all?'cur':(i<state.step?'done':''))+'" aria-label="'+t('step')+' '+(i+1)+'">'+(i+1)+'</button>';
+  }).join('');
+  var finished=!state.all&&state.step===total-1;
+  $('finishBox').style.display=finished?'block':'none';
+  $('finishTitle').textContent=t('finishTitle');
+  if(finished){
+    $('finishTxt').textContent=state.lang==='en'
+      ? 'You built “'+d.nameEn+'” with '+d.tiles+' tiles. Tap Finish to save it to your trophy shelf!'
+      : 'Bé đã lắp xong “'+d.name+'” với '+d.tiles+' miếng. Bấm Hoàn thành để ghi vào sổ thành tích!';
+  }
+}
+function startLoop(){
+  cancelAnimationFrame(rafId);
+  (function loop(){
+    rafId=requestAnimationFrame(loop);
+    if($('detail').style.display==='none')return;
+    if(state.spin&&!reduceMotion) stageOrbit.theta+=0.008;
+    var canvas=$('stageCanvas'), dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=canvas.clientWidth, h=canvas.clientHeight;
+    if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr))resizeStage();
+    stageCtx.setTransform(dpr,0,0,dpr,0,0);
+    stageCtx.clearRect(0,0,w,h);
+    var total=state.cur.steps.length;
+    var popT=Math.min(1,(performance.now()-state.stepAt)/420);
+    var pop=reduceMotion?1:(1-Math.pow(1-popT,3));
+    drawDesign(stageCtx,w,h,state.cur,state.all?total-1:state.step,
+      {ghost:state.ghost,full:state.all,pop:pop},stageOrbit.theta,stageOrbit.phi,stageOrbit.zoom);
+  })();
+}
+function syncHeart(){
+  var d=state.cur;
+  $('dHeart').innerHTML=heartSVG;
+  $('dHeart').classList.toggle('on',!!state.fav[d.id]);
+}
+function toggleFav(id){
+  if(state.fav[id]){delete state.fav[id];sfxClick();} else {state.fav[id]=1;sfxDing();}
+  syncCounts(); renderGrid();
+  if(state.cur&&state.cur.id===id)syncHeart();
+}
+
+/* ================= hero ================= */
+function heroInit(){
+  var canvas=$('heroCanvas'), ctx=canvas.getContext('2d');
+  var castle=DESIGNS.filter(function(d){return d.id==='lau-dai';})[0];
+  var theta=0.75;
+  (function loop(){
+    requestAnimationFrame(loop);
+    if($('home').style.display==='none')return;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h)return;
+    if(canvas.width!==Math.round(w*dpr)){canvas.width=w*dpr;canvas.height=h*dpr;}
+    if(!reduceMotion)theta+=0.004;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    drawDesign(ctx,w,h,castle,0,{full:true},theta,0.92,1);
+  })();
+}
+
+/* ================= ngôn ngữ toàn trang ================= */
+function renderChips(){
+  $('chips').innerHTML=CATS.map(function(c){
+    return '<button class="chip'+(c===state.cat?' on':'')+'" data-cat="'+c+'">'+CAT_ICON[c]+' '+catName(c)+'</button>';
+  }).join('');
+}
+function applyLang(){
+  document.documentElement.lang=state.lang;
+  document.title=state.lang==='en'
+    ? 'Magnetic Tiles Builder · Lắp Miếng Nam Châm'
+    : 'Lắp Miếng Nam Châm · Magnetic Tiles Builder — Mẫu lắp từng bước cho bé';
+  $('brandTxt').textContent=t('brand');
+  var tabLbl={all:t('explore'),fav:t('fav'),done:t('doneTab')};
+  document.querySelectorAll('nav.tabs button').forEach(function(b){
+    var lbl=b.querySelector('.lbl'); if(lbl)lbl.textContent=tabLbl[b.dataset.tab];
+  });
+  $('searchInp').placeholder=t('search');
+  $('heroTitle').innerHTML=t('heroTitle');
+  $('heroDesc').textContent=t('heroDesc');
+  $('surpriseTxt').textContent=t('surprise');
+  var startCount=DESIGNS.filter(function(d){return d.level===0;}).length;
+  $('heroNote').innerHTML=state.pro
+    ? (state.lang==='en'
+        ? '👑 <b>PRO</b>: all '+DESIGNS.length+' builds unlocked, no ads.'
+        : '👑 <b>PRO</b>: đã mở hết '+DESIGNS.length+' mẫu, không quảng cáo.')
+    : (state.lang==='en'
+        ? '30 builds free · <b>PRO '+state.proPrice+'</b> unlocks all '+DESIGNS.length+' builds + removes ads.'
+        : '30 mẫu miễn phí · Gói <b>PRO '+state.proPrice+'</b> mở hết '+DESIGNS.length+' mẫu + tắt quảng cáo.');
+  $('proBtn').textContent=state.pro?'👑 PRO ✓':'👑 PRO';
+  if($('pwOverlay').classList.contains('open'))syncPaywallText();
+  $('qStartT').textContent=t('qStart'); $('qEasyT').textContent=t('qEasy');
+  $('qFavT').textContent=t('qFav'); $('qDoneT').textContent=t('qDone');
+  $('qStartSub').textContent=state.lang==='en'
+    ? startCount+' builds, at most 17 tiles'
+    : startCount+' mẫu, tối đa 17 miếng';
+  var easiest=DESIGNS.slice().sort(function(a,b){return a.tiles-b.tiles;})[0];
+  $('qEasySub').textContent=dName(easiest)+' · '+easiest.tiles+' '+t('tiles');
+  $('catTitle').textContent=t('catTitle');
+  var sel=$('levelSel');
+  sel.options[0].text=t('allLevels'); sel.options[1].text=t('lv0');
+  sel.options[2].text=t('lv1'); sel.options[3].text=t('lv2');
+  $('footTxt').innerHTML=t('foot');
+  $('backBtn').textContent=t('back');
+  $('ghostBtn').textContent=t('ghost');
+  $('spinBtn').textContent=t('spin');
+  $('hintTxt').textContent=t('hint');
+  $('partsTitle').textContent=t('parts');
+  if(!state.cur)$('allBtn').textContent=t('viewAll');
+  $('langVi').classList.toggle('on',state.lang==='vi');
+  $('langEn').classList.toggle('on',state.lang==='en');
+  $('langVi').setAttribute('aria-pressed',state.lang==='vi');
+  $('langEn').setAttribute('aria-pressed',state.lang==='en');
+  renderChips();
+  syncCounts();
+  renderGrid();
+  if(state.cur&&$('detail').style.display!=='none'){
+    var d=state.cur, other=state.lang==='en'?'vi':'en';
+    $('dTitle').textContent=dName(d);
+    $('dDesc').textContent=dName(d,other)+' · '+dDesc(d)+' · '+d.tiles+' '+t('tiles')
+      +' · '+d.steps.length+' '+t('steps')+' · '+levelName(d.level).replace(/^\S+\s/,'');
+    $('parts').innerHTML=partsHTML(d);
+    $('allBtn').textContent=state.all?t('stepByStep'):t('viewAll');
+    renderStep();
+  }
+}
+
+/* ================= gói PRO: khóa mẫu + quảng cáo =================
+   Một gói mua đứt: mở hết 176 mẫu + tắt quảng cáo. Không mở khóa giả:
+   trong trình duyệt thường, nút mua/xem video chỉ báo mở ứng dụng Google Play.
+   Ứng dụng đóng gói (WebView) tiêm cầu nối window.MagneticTilesBridge với:
+     buy(productId)            mở Google Play Billing cho gói PRO
+     restorePurchases()        kiểm tra lại gói đã mua
+     showRewarded(designId)    chiếu video thưởng; xem hết mới tính
+     setBannerVisible(bool)    banner chỉ ở trang chủ, tắt hẳn khi đã có PRO
+     queryEntitlement()        lúc mở app: báo lại gói PRO qua onProEntitlement
+     queryRewardedUnlocks()    lúc mở app: báo các mẫu còn hạn qua setRewardedUnlock
+   Trang gọi ngược qua các hàm window sau (ứng dụng đóng gói gọi vào):
+     onProEntitlement(isPro) · onPurchaseResult(success) · onRestoreResult(isPro)
+     onRewardedResult(designId, success, expiryMs) · setRewardedUnlock(designId, expiryMs)
+     setProPrice(priceText)    giá bản địa hóa từ Google Play, ví dụ "$9.99"
+   Mẫu mở bằng video thưởng có hạn 12 giờ; ứng dụng đóng gói lưu hạn này
+   (SharedPreferences) và báo lại khi mở app. Quyền PRO lấy từ Google Play
+   Billing mỗi lần mở app, trang không tự lưu quyền. */
+var TEST_UNLOCK=false; /* bản bán để false; chỉ bật khi kiểm tra nội bộ */
+var PRO_PRODUCT_ID='magnetic_tiles_pro_999'; /* mã sản phẩm trên Google Play */
+var REWARD_HOURS=12;
+function bridge(){ return window.MagneticTilesBridge||null; }
+function rewardedActive(d){
+  var exp=state.rewarded[d.id];
+  return !!(exp&&exp>Date.now());
+}
+function isUnlocked(d){
+  return TEST_UNLOCK||state.pro||!!d.free||rewardedActive(d);
+}
+function lockBadge(d){
+  if(!isUnlocked(d))return '<span class="lock-badge">🔒 PRO</span>';
+  if(!state.pro&&!d.free&&rewardedActive(d)){
+    var h=Math.max(1,Math.ceil((state.rewarded[d.id]-Date.now())/3600000));
+    return '<span class="lock-badge reward">⏰ '+h+'h</span>';
+  }
+  return '';
+}
+function updateAds(){
+  var b=bridge(); if(!b)return;
+  try{
+    if(b.setBannerVisible)
+      b.setBannerVisible(!state.pro&&$('home').style.display!=='none');
+  }catch(e){}
+}
+function setPro(v){
+  state.pro=!!v;
+  updateAds();
+  applyLang();
+  if(state.pro)syncPaywallText();
+}
+function pwStatus(msg){ $('pwStatus').textContent=msg||''; }
+function gatePassed(){
+  return parseInt($('pwGateInput').value,10)===state.gateAns;
+}
+function syncGateBtns(){
+  var ok=gatePassed()&&!state.pro;
+  $('pwBuy').disabled=!ok;
+  $('pwReward').disabled=!ok;
+  $('pwRestore').disabled=!ok;
+}
+function syncPaywallText(){
+  var d=state.paywallFor;
+  $('pwTitle').textContent=state.pro?t('pwOwned'):t('pwTitle');
+  $('pwSub').textContent=state.pro?t('pwThanks'):t('pwSub');
+  $('pwPrice').textContent=state.proPrice;
+  $('pwPrice').style.display=state.pro?'none':'block';
+  $('pwBenefits').innerHTML=[t('pwB1'),t('pwB2'),t('pwB3')].map(function(x){
+    return '<li><span class="ck">✓</span><span>'+x+'</span></li>';
+  }).join('');
+  $('pwBenefits').style.display=state.pro?'none':'grid';
+  $('pwFree').textContent=t('pwFree');
+  $('pwFree').style.display=state.pro?'none':'block';
+  var showModel=!state.pro&&d&&!isUnlocked(d);
+  $('pwModel').style.display=showModel?'block':'none';
+  if(showModel)$('pwModel').textContent=t('pwModel').replace('{name}',dName(d));
+  $('pwGate').style.display=state.pro?'none':'block';
+  $('pwGateLabel').textContent=t('pwGate')
+    .replace('{a}',state.gateA).replace('{b}',state.gateB);
+  $('pwGateInput').placeholder=t('pwGatePh');
+  $('pwBuy').textContent='👑 '+t('pwBuy')+' · '+state.proPrice;
+  $('pwBuy').style.display=state.pro?'none':'inline-flex';
+  $('pwReward').textContent=t('pwReward');
+  $('pwReward').style.display=showModel?'inline-flex':'none';
+  $('pwRestore').textContent=t('pwRestore');
+  $('pwRestore').style.display=state.pro?'none':'inline-block';
+  syncGateBtns();
+}
+function openPaywall(d){
+  state.paywallFor=d||null;
+  state.gateA=6+Math.floor(Math.random()*4);
+  state.gateB=3+Math.floor(Math.random()*7);
+  state.gateAns=state.gateA*state.gateB;
+  $('pwGateInput').value='';
+  pwStatus('');
+  syncPaywallText();
+  $('pwOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  sfxPop();
+}
+function closePaywall(){
+  $('pwOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+$('proBtn').addEventListener('click',function(){ openPaywall(null); });
+$('pwClose').addEventListener('click',function(){ sfxClick(); closePaywall(); });
+$('pwOverlay').addEventListener('click',function(e){
+  if(e.target===this)closePaywall();
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&$('pwOverlay').classList.contains('open'))closePaywall();
+});
+$('pwGateInput').addEventListener('input',syncGateBtns);
+$('pwBuy').addEventListener('click',function(){
+  if(!gatePassed())return;
+  var b=bridge();
+  if(b&&b.buy){ pwStatus(t('pwOpening')); try{b.buy(PRO_PRODUCT_ID);}catch(e){pwStatus(t('pwFail'));} }
+  else pwStatus(t('pwNoBridge'));
+});
+$('pwRestore').addEventListener('click',function(){
+  if(!gatePassed())return;
+  var b=bridge();
+  if(b&&b.restorePurchases){ pwStatus(t('pwOpening')); try{b.restorePurchases();}catch(e){pwStatus(t('pwFail'));} }
+  else pwStatus(t('pwNoBridge'));
+});
+$('pwReward').addEventListener('click',function(){
+  if(!gatePassed()||!state.paywallFor)return;
+  var b=bridge();
+  if(b&&b.showRewarded){ pwStatus(t('pwOpeningAd')); try{b.showRewarded(state.paywallFor.id);}catch(e){pwStatus(t('pwRewardFail'));} }
+  else pwStatus(t('pwNoBridge'));
+});
+/* ứng dụng đóng gói gọi ngược vào trang */
+window.onProEntitlement=function(isPro){ setPro(!!isPro); };
+window.onPurchaseResult=function(success){
+  if(success){ setPro(true); pwStatus(''); }
+  else pwStatus(t('pwFail'));
+};
+window.onRestoreResult=function(isPro){
+  if(isPro){ setPro(true); pwStatus(''); }
+  else pwStatus(t('pwNoPurchase'));
+};
+window.setRewardedUnlock=function(id,expiryMs){
+  if(id&&expiryMs>0){ state.rewarded[id]=expiryMs; renderGrid(); }
+};
+window.onRewardedResult=function(id,success,expiryMs){
+  if(success){
+    state.rewarded[id]=expiryMs||(Date.now()+REWARD_HOURS*3600000);
+    closePaywall();
+    renderGrid();
+    var d=DESIGNS.filter(function(x){return x.id===id;})[0];
+    if(d)openDesign(d);
+  }else pwStatus(t('pwRewardFail'));
+};
+window.setProPrice=function(priceText){
+  if(priceText){ state.proPrice=priceText; applyLang(); }
+};
+function initBridge(){
+  var b=bridge(); if(!b)return;
+  try{ if(b.queryEntitlement)b.queryEntitlement(); }catch(e){}
+  try{ if(b.queryRewardedUnlocks)b.queryRewardedUnlocks(); }catch(e){}
+  updateAds();
+}
+
+/* ================= sự kiện ================= */
+renderChips();
+$('chips').addEventListener('click',function(e){
+  var b=e.target.closest('[data-cat]'); if(!b)return;
+  sfxClick();
+  state.cat=b.dataset.cat;
+  document.querySelectorAll('#chips .chip').forEach(function(x){
+    x.classList.toggle('on',x.dataset.cat===state.cat);
+  });
+  renderGrid();
+});
+document.querySelectorAll('nav.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){ sfxClick(); setTab(b.dataset.tab); });
+});
+document.addEventListener('pointerdown',function(){ensureAudio();},{once:true});
+function syncAudioBtns(){
+  $('soundBtn').textContent=state.sound?'🔊':'🔇';
+  $('soundBtn').classList.toggle('off',!state.sound);
+  $('soundBtn').setAttribute('aria-pressed',state.sound);
+  $('musicBtn').classList.toggle('off',!state.music);
+  $('musicBtn').classList.toggle('on',state.music);
+  $('musicBtn').setAttribute('aria-pressed',state.music);
+  $('voiceBtn').classList.toggle('off',!state.voice);
+  $('voiceBtn').classList.toggle('on',state.voice);
+  $('voiceBtn').setAttribute('aria-pressed',state.voice);
+}
+$('langVi').addEventListener('click',function(){
+  if(state.lang==='vi')return;
+  state.lang='vi'; applyLang(); sfxPop();
+  if(state.voice)speak('Tiếng Việt');
+});
+$('langEn').addEventListener('click',function(){
+  if(state.lang==='en')return;
+  state.lang='en'; applyLang(); sfxPop();
+  if(state.voice)speak('English','en');
+});
+$('soundBtn').addEventListener('click',function(){
+  state.sound=!state.sound; syncAudioBtns();
+  if(state.sound)sfxDing();
+  else if('speechSynthesis' in window)window.speechSynthesis.cancel();
+});
+$('musicBtn').addEventListener('click',function(){
+  setMusic(!state.music); syncAudioBtns();
+  if(state.music)sfxStrum();
+});
+$('voiceBtn').addEventListener('click',function(){
+  state.voice=!state.voice; syncAudioBtns();
+  if(state.voice){
+    sfxDing();
+    if(state.cur&&$('detail').style.display!=='none')speakCurrentStep();
+    else speak(state.lang==='en'?'Voice on. Pick a build!':'Đã bật giọng đọc. Bé chọn một mẫu nhé!');
+  }else if('speechSynthesis' in window)window.speechSynthesis.cancel();
+});
+$('speakBtn').addEventListener('click',function(){
+  sfxClick(); speakCurrentStep();
+});
+$('levelSel').addEventListener('change',function(e){
+  state.level=parseInt(e.target.value,10); renderGrid();
+});
+$('searchInp').addEventListener('input',function(e){
+  state.q=e.target.value.trim().toLowerCase(); renderGrid();
+});
+$('grid').addEventListener('click',function(e){
+  var fav=e.target.closest('[data-fav]');
+  if(fav){ e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
+  var open=e.target.closest('[data-open]');
+  if(open){
+    var d=DESIGNS.filter(function(x){return x.id===open.dataset.open;})[0];
+    openDesign(d);
+  }
+});
+$('grid').addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var open=e.target.closest('[data-open]');
+  if(open){ e.preventDefault();
+    openDesign(DESIGNS.filter(function(x){return x.id===open.dataset.open;})[0]); }
+});
+$('surpriseBtn').addEventListener('click',function(){
+  sfxWhoosh();
+  [0,1,2,3].forEach(function(i){tone(SCALE[i+2],i*0.08,0.3,'triangle',0.12);});
+  var pool=DESIGNS.filter(isUnlocked);
+  openDesign(pool[Math.floor(Math.random()*pool.length)]);
+});
+$('qStart').addEventListener('click',function(){
+  sfxClick();
+  state.level=0; $('levelSel').value='0'; setTab('all');
+  document.querySelector('.cat-head').scrollIntoView({behavior:'smooth'});
+});
+$('qEasy').addEventListener('click',function(){
+  var d=DESIGNS.slice().sort(function(a,b){return a.tiles-b.tiles;})[0];
+  openDesign(d);
+});
+$('qFav').addEventListener('click',function(){ sfxClick(); setTab('fav');
+  document.querySelector('.cat-head').scrollIntoView({behavior:'smooth'}); });
+$('qDone').addEventListener('click',function(){ sfxClick(); setTab('done');
+  document.querySelector('.cat-head').scrollIntoView({behavior:'smooth'}); });
+$('brandBtn').addEventListener('click',function(){
+  sfxClick();
+  $('detail').style.display='none'; $('home').style.display='block';
+  setTab('all'); window.scrollTo(0,0); updateAds();
+});
+$('backBtn').addEventListener('click',function(){
+  sfxClick();
+  $('detail').style.display='none'; $('home').style.display='block';
+  renderGrid(); window.scrollTo(0,0); updateAds();
+});
+$('dHeart').addEventListener('click',function(){ toggleFav(state.cur.id); });
+$('prevBtn').addEventListener('click',function(){
+  if(state.step>0){state.step--;sfxClick();renderStep();
+    if(state.voice)speakCurrentStep();}
+});
+$('nextBtn').addEventListener('click',function(){
+  var d=state.cur;
+  if(state.step<d.steps.length-1){
+    state.step++; sfxStepChime(state.step); renderStep();
+    if(state.voice)speakCurrentStep();
+  }else{
+    state.done[d.id]=1; syncCounts();
+    sfxFanfare(); confettiBurst();
+    setTimeout(function(){themedSound(d);},750);
+    $('finishTxt').textContent=state.lang==='en'
+      ? 'Saved to your trophy shelf 🏆 Pick your next build in Explore!'
+      : 'Đã ghi vào sổ thành tích 🏆 Bé chọn mẫu tiếp theo ở trang Khám phá nhé!';
+    $('nextBtn').textContent=t('finishedBtn'); $('nextBtn').disabled=true;
+    if(state.voice)speak(state.lang==='en'
+      ? 'Hooray! You finished '+d.nameEn+'!'
+      : 'Hoan hô! Bé đã lắp xong '+d.name+'!');
+  }
+});
+$('dots').addEventListener('click',function(e){
+  var b=e.target.closest('[data-step]'); if(!b)return;
+  sfxSnap();
+  state.all=false; $('allBtn').textContent=t('viewAll');
+  state.step=parseInt(b.dataset.step,10); renderStep();
+  if(state.voice)speakCurrentStep();
+});
+$('ghostBtn').addEventListener('click',function(){
+  sfxClick();
+  state.ghost=!state.ghost; this.classList.toggle('on',state.ghost); renderStep();
+});
+$('spinBtn').addEventListener('click',function(){
+  sfxClick();
+  state.spin=!state.spin; this.classList.toggle('on',state.spin);
+});
+$('allBtn').addEventListener('click',function(){
+  sfxPop();
+  state.all=!state.all;
+  this.textContent=state.all?t('stepByStep'):t('viewAll');
+  renderStep();
+  if(state.voice&&state.all)speakCurrentStep();
+});
+window.addEventListener('resize',function(){
+  if($('detail').style.display!=='none'){ resizeStage(); }
+});
+
+/* ================= khởi động ================= */
+makeThumbs();
+applyLang();
+initBridge();
+syncAudioBtns();
+heroInit();
+if('speechSynthesis' in window)window.speechSynthesis.getVoices();
+</script>
+</body>
+</html>
