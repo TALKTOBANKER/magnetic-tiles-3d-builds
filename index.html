@@ -194,10 +194,11 @@
     color:#5c4300;border-radius:99px;padding:3px 11px;font-size:12.5px;font-weight:900;
     box-shadow:0 2px 8px rgba(0,0,0,.16)}
   .lock-badge.reward{background:#2ec4b6;color:#fff}
-  .pw-overlay{position:fixed;inset:0;z-index:80;background:rgba(13,38,63,.55);display:none;
-    align-items:center;justify-content:center;padding:16px}
-  .pw-overlay.open{display:flex}
-  .pw-card{background:#fff;border-radius:24px;max-width:440px;width:100%;max-height:92dvh;overflow:auto;
+  .pw-overlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;background:rgba(13,38,63,.55);display:none;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;box-sizing:border-box}
+  .pw-overlay.open{display:block}
+  .pw-card{background:#fff;border-radius:24px;max-width:440px;width:100%;height:auto;min-height:0;
+    margin:24px auto;box-sizing:border-box;
     padding:26px 24px 22px;position:relative;box-shadow:0 24px 60px rgba(10,35,60,.35);text-align:center}
   .pw-close{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:0;
     background:#eef4fa;font-size:17px;font-weight:900;color:var(--muted)}
@@ -388,7 +389,7 @@
     <div class="pw-crown" aria-hidden="true">👑</div>
     <h2 id="pwTitle"></h2>
     <div class="pw-sub" id="pwSub"></div>
-    <div class="pw-price" id="pwPrice">$9.99</div>
+    <div class="pw-price" id="pwPrice">39.000đ · 99.000đ</div>
     <ul class="pw-benefits" id="pwBenefits"></ul>
     <p class="pw-free" id="pwFree"></p>
     <p class="pw-model" id="pwModel" style="display:none"></p>
@@ -397,6 +398,7 @@
       <input id="pwGateInput" type="number" inputmode="numeric" autocomplete="off">
     </div>
     <button class="btn btn-y pw-btn" id="pwBuy"></button>
+    <button class="btn btn-b pw-btn" id="pwBuy99"></button>
     <button class="btn btn-b pw-btn" id="pwReward" style="display:none"></button>
     <button class="pw-restore" id="pwRestore"></button>
     <p class="pw-status" id="pwStatus" aria-live="polite"></p>
@@ -1482,7 +1484,7 @@ var CAT_ICON={'Tất cả':'▦','Nhà cửa':'🏠','Xe cộ':'🚗','Động v
 var state={tab:'all',cat:'Tất cả',level:-1,q:'',fav:{},done:{},
            cur:null,step:0,ghost:false,spin:false,all:false,
            lang:'vi',sound:true,music:false,voice:false,stepAt:0,
-           pro:false,rewarded:{},proPrice:'$9.99',paywallFor:null,gateAns:0};
+           pro:false,noAds:false,ownedPack:false,ownedNoAds:false,rewarded:{},packPrice:'39.000đ',noAdsPrice:'99.000đ',paywallFor:null,gateAns:0};
 
 /* ================= song ngữ Việt – Anh ================= */
 var CNAME_EN={red:'red',orange:'orange',yellow:'yellow',green:'green',teal:'teal',sky:'sky blue',
@@ -1636,19 +1638,19 @@ var I18N={
    finishTitle:'Hoàn thành rồi!',step:'Bước',wholeModel:'Toàn bộ mô hình',wholeTitle:'Đây là mẫu hoàn chỉnh',
    wholeSub:'Bấm “Lắp từng bước” để quay lại hướng dẫn. Kéo để xoay xem mọi mặt.',
    pwTitle:'Gói PRO',pwSub:'Mua một lần · Không thuê bao',
-   pwB1:'Mở hết 176 mẫu, kể cả mẫu mới thêm sau này',pwB2:'Tắt toàn bộ quảng cáo',
+   pwB1:'Gói 39.000đ: mở hết 176 mẫu, kể cả mẫu mới thêm sau này',pwB2:'Gói 99.000đ: mở hết 176 mẫu + tắt toàn bộ quảng cáo',
    pwB3:'Sở hữu vĩnh viễn theo tài khoản Google Play',
    pwFree:'30 mẫu đầu tiên miễn phí mãi mãi.',
    pwModel:'Mẫu “{name}” thuộc gói PRO.',
    pwReward:'🎬 Xem video mở mẫu này 12 giờ',
-   pwBuy:'Mở hết + tắt quảng cáo',pwRestore:'Khôi phục gói đã mua',
+   pwBuy:'Mở hết 176 mẫu',pwBuy99:'Mở hết + tắt quảng cáo',pwOwnedPack:'✓ Đã mua gói mở hết',pwOwnedNoAds:'✓ Đã mua gói tắt quảng cáo',pwRestore:'Khôi phục gói đã mua',
    pwGate:'Dành cho phụ huynh: {a} × {b} = ?',pwGatePh:'Kết quả',
    pwNoBridge:'Việc mua gói và xem video chỉ có trong ứng dụng trên Google Play.',
    pwOpening:'Đang mở Google Play…',pwOpeningAd:'Đang tải video…',
    pwFail:'Chưa mua được, thử lại sau nhé.',
    pwNoPurchase:'Tài khoản này chưa mua gói PRO.',
    pwRewardFail:'Chưa xem hết video nên mẫu vẫn khóa.',
-   pwOwned:'Đã có gói PRO 👑',pwThanks:'Cảm ơn phụ huynh! Cả 176 mẫu đã mở và không còn quảng cáo.',
+   pwOwned:'Đã có gói PRO 👑',pwThanks:'Cảm ơn phụ huynh! Cả 176 mẫu đã mở.',pwThanksNoAds:'Cảm ơn phụ huynh! Cả 176 mẫu đã mở và không còn quảng cáo.',
    foot:'Bé lắp cùng người lớn nhé. Kiểm tra miếng trước khi chơi — miếng nứt, vỡ thì bỏ đi ngay.<br>Lắp đến bước nào thấy chưa khớp, cứ quay lại bước trước và xoay mô hình xem kỹ lại.'},
  en:{brand:'Magnetic Tiles',explore:'Explore',fav:'Favourites',doneTab:'Finished',
    search:'Search builds…',heroTitle:'What shall we<br><span class="hl">build today?</span>',
@@ -1662,19 +1664,19 @@ var I18N={
    finishTitle:'You did it!',step:'Step',wholeModel:'Whole model',wholeTitle:'Here is the finished model',
    wholeSub:'Tap “Step by step” to go back to the guide. Drag to spin and see every side.',
    pwTitle:'PRO Pack',pwSub:'One-time purchase · No subscription',
-   pwB1:'Unlock all 176 builds, including new ones added later',pwB2:'Remove all ads',
+   pwB1:'39,000đ pack: unlock all 176 builds, including new ones added later',pwB2:'99,000đ pack: unlock all 176 builds + remove all ads',
    pwB3:'Yours forever on your Google Play account',
    pwFree:'The first 30 builds are free forever.',
    pwModel:'“{name}” is a PRO build.',
    pwReward:'🎬 Watch a video to unlock this build for 12 hours',
-   pwBuy:'Unlock everything + remove ads',pwRestore:'Restore purchase',
+   pwBuy:'Unlock all 176 builds',pwBuy99:'Unlock everything + remove ads',pwOwnedPack:'✓ All-builds pack owned',pwOwnedNoAds:'✓ No-ads pack owned',pwRestore:'Restore purchase',
    pwGate:'For grown-ups: what is {a} × {b}?',pwGatePh:'Answer',
    pwNoBridge:'Purchases and reward videos are only available in the Google Play app.',
    pwOpening:'Opening Google Play…',pwOpeningAd:'Loading video…',
    pwFail:'Purchase not completed. Please try again.',
    pwNoPurchase:'No PRO purchase found on this account.',
    pwRewardFail:'The video was not finished, so the build stays locked.',
-   pwOwned:'PRO is active 👑',pwThanks:'Thank you! All 176 builds are unlocked and ads are gone.',
+   pwOwned:'PRO is active 👑',pwThanks:'Thank you! All 176 builds are unlocked.',pwThanksNoAds:'Thank you! All 176 builds are unlocked and ads are gone.',
    foot:'Build together with a grown-up. Check tiles before playing — throw away any cracked or broken tile.<br>If a step does not fit, go back one step and spin the model to look again.'}
 };
 function t(k){return I18N[state.lang][k];}
@@ -2224,13 +2226,17 @@ function applyLang(){
   $('heroDesc').textContent=t('heroDesc');
   $('surpriseTxt').textContent=t('surprise');
   var startCount=DESIGNS.filter(function(d){return d.level===0;}).length;
-  $('heroNote').innerHTML=state.pro
+  $('heroNote').innerHTML=state.noAds
     ? (state.lang==='en'
         ? '👑 <b>PRO</b>: all '+DESIGNS.length+' builds unlocked, no ads.'
         : '👑 <b>PRO</b>: đã mở hết '+DESIGNS.length+' mẫu, không quảng cáo.')
+    : state.pro
+    ? (state.lang==='en'
+        ? '👑 <b>PRO</b>: all '+DESIGNS.length+' builds unlocked.'
+        : '👑 <b>PRO</b>: đã mở hết '+DESIGNS.length+' mẫu.')
     : (state.lang==='en'
-        ? '30 builds free · <b>PRO '+state.proPrice+'</b> unlocks all '+DESIGNS.length+' builds + removes ads.'
-        : '30 mẫu miễn phí · Gói <b>PRO '+state.proPrice+'</b> mở hết '+DESIGNS.length+' mẫu + tắt quảng cáo.');
+        ? '30 builds free · <b>'+state.packPrice+'</b> unlocks all '+DESIGNS.length+' builds · <b>'+state.noAdsPrice+'</b> also removes ads.'
+        : '30 mẫu miễn phí · Gói <b>'+state.packPrice+'</b> mở hết '+DESIGNS.length+' mẫu · Gói <b>'+state.noAdsPrice+'</b> tắt thêm quảng cáo.');
   $('proBtn').textContent=state.pro?'👑 PRO ✓':'👑 PRO';
   if($('pwOverlay').classList.contains('open'))syncPaywallText();
   $('qStartT').textContent=t('qStart'); $('qEasyT').textContent=t('qEasy');
@@ -2270,24 +2276,35 @@ function applyLang(){
 }
 
 /* ================= gói PRO: khóa mẫu + quảng cáo =================
-   Một gói mua đứt: mở hết 176 mẫu + tắt quảng cáo. Không mở khóa giả:
-   trong trình duyệt thường, nút mua/xem video chỉ báo mở ứng dụng Google Play.
+   Hai gói mua đứt như Bóp Giòn (chị chốt 26/12, bỏ gói 9,99 USD):
+     mt_pack_all_39k  39.000đ  mở hết 176 mẫu (quảng cáo vẫn chạy:
+                                banner/interstitial + xem video mở mẫu free)
+     mt_no_ads_99k    99.000đ  mở hết 176 mẫu + tắt TOÀN BỘ quảng cáo,
+                                kể cả video thưởng
+   Mã cũ magnetic_tiles_pro_999 nếu đã mua vẫn tính mở hết + tắt quảng cáo.
+   Không mở khóa giả: trong trình duyệt thường, nút mua/xem video chỉ báo
+   mở ứng dụng Google Play.
    Ứng dụng đóng gói (WebView) tiêm cầu nối window.MagneticTilesBridge với:
-     buy(productId)            mở Google Play Billing cho gói PRO
-     restorePurchases()        kiểm tra lại gói đã mua
+     buy(productId)            mở Google Play Billing cho đúng mã gói
+     restorePurchases()        kiểm tra lại các gói đã mua
      showRewarded(designId)    chiếu video thưởng; xem hết mới tính
-     setBannerVisible(bool)    banner chỉ ở trang chủ, tắt hẳn khi đã có PRO
-     queryEntitlement()        lúc mở app: báo lại gói PRO qua onProEntitlement
+     setBannerVisible(bool)    banner chỉ ở trang chủ, tắt khi có gói 99k
+     queryEntitlement()        lúc mở app: báo lại gói qua onProEntitlement
      queryRewardedUnlocks()    lúc mở app: báo các mẫu còn hạn qua setRewardedUnlock
    Trang gọi ngược qua các hàm window sau (ứng dụng đóng gói gọi vào):
-     onProEntitlement(isPro) · onPurchaseResult(success) · onRestoreResult(isPro)
+     onProEntitlement(isPro, productIds)  productIds: mảng/chuỗi mã đã mua;
+                                thiếu mã (cầu nối cũ) = gói cũ mở hết+tắt QC
+     onPurchaseResult(success, productId)
+     onRestoreResult(isPro, productIds)
      onRewardedResult(designId, success, expiryMs) · setRewardedUnlock(designId, expiryMs)
-     setProPrice(priceText)    giá bản địa hóa từ Google Play, ví dụ "$9.99"
+     setProPrice(priceText, productId)  giá bản địa hóa từ Google Play theo mã
    Mẫu mở bằng video thưởng có hạn 12 giờ; ứng dụng đóng gói lưu hạn này
-   (SharedPreferences) và báo lại khi mở app. Quyền PRO lấy từ Google Play
+   (SharedPreferences) và báo lại khi mở app. Quyền lấy từ Google Play
    Billing mỗi lần mở app, trang không tự lưu quyền. */
 var TEST_UNLOCK=false; /* bản bán để false; chỉ bật khi kiểm tra nội bộ */
-var PRO_PRODUCT_ID='magnetic_tiles_pro_999'; /* mã sản phẩm trên Google Play */
+var PACK_PRODUCT_ID='mt_pack_all_39k';   /* 39.000đ mở hết 176 mẫu */
+var NOADS_PRODUCT_ID='mt_no_ads_99k';    /* 99.000đ mở hết + tắt quảng cáo */
+var LEGACY_PRODUCT_ID='magnetic_tiles_pro_999'; /* mã cũ: mở hết + tắt QC */
 var REWARD_HOURS=12;
 function bridge(){ return window.MagneticTilesBridge||null; }
 function rewardedActive(d){
@@ -2309,50 +2326,67 @@ function updateAds(){
   var b=bridge(); if(!b)return;
   try{
     if(b.setBannerVisible)
-      b.setBannerVisible(!state.pro&&$('home').style.display!=='none');
+      b.setBannerVisible(!state.noAds&&$('home').style.display!=='none');
   }catch(e){}
 }
-function setPro(v){
-  state.pro=!!v;
+/* ids: mảng/chuỗi mã đã mua; null = cầu nối cũ báo isPro không kèm mã */
+function applyEntitlements(ids,legacyFull){
+  var list=Array.isArray(ids)?ids:(ids?[ids]:[]);
+  state.ownedPack=list.indexOf(PACK_PRODUCT_ID)>=0;
+  state.ownedNoAds=list.indexOf(NOADS_PRODUCT_ID)>=0||list.indexOf(LEGACY_PRODUCT_ID)>=0||!!legacyFull;
+  state.pro=state.ownedPack||state.ownedNoAds;
+  state.noAds=state.ownedNoAds;
   updateAds();
   applyLang();
-  if(state.pro)syncPaywallText();
+  if($('pwOverlay').classList.contains('open'))syncPaywallText();
+  renderGrid();
+}
+function setPro(v){ /* tương thích cầu nối cũ: true = gói cũ mở hết + tắt QC */
+  applyEntitlements([],!!v);
 }
 function pwStatus(msg){ $('pwStatus').textContent=msg||''; }
 function gatePassed(){
   return parseInt($('pwGateInput').value,10)===state.gateAns;
 }
 function syncGateBtns(){
-  var ok=gatePassed()&&!state.pro;
-  $('pwBuy').disabled=!ok;
-  $('pwReward').disabled=!ok;
+  var ok=gatePassed();
+  $('pwBuy').disabled=!(ok&&!state.pro);
+  $('pwBuy99').disabled=!(ok&&!state.noAds);
+  $('pwReward').disabled=!(ok&&!state.noAds);
   $('pwRestore').disabled=!ok;
 }
 function syncPaywallText(){
   var d=state.paywallFor;
-  $('pwTitle').textContent=state.pro?t('pwOwned'):t('pwTitle');
-  $('pwSub').textContent=state.pro?t('pwThanks'):t('pwSub');
-  $('pwPrice').textContent=state.proPrice;
-  $('pwPrice').style.display=state.pro?'none':'block';
+  var allOwned=state.noAds; /* gói 99k/mã cũ bao trọn gói 39k */
+  $('pwTitle').textContent=allOwned?t('pwOwned'):t('pwTitle');
+  $('pwSub').textContent=allOwned?t('pwThanksNoAds')
+    :(state.pro?t('pwThanks'):t('pwSub'));
+  $('pwPrice').textContent=state.packPrice+' · '+state.noAdsPrice;
+  $('pwPrice').style.display=allOwned?'none':'block';
   $('pwBenefits').innerHTML=[t('pwB1'),t('pwB2'),t('pwB3')].map(function(x){
     return '<li><span class="ck">✓</span><span>'+x+'</span></li>';
   }).join('');
-  $('pwBenefits').style.display=state.pro?'none':'grid';
+  $('pwBenefits').style.display=allOwned?'none':'grid';
   $('pwFree').textContent=t('pwFree');
-  $('pwFree').style.display=state.pro?'none':'block';
+  $('pwFree').style.display=allOwned?'none':'block';
   var showModel=!state.pro&&d&&!isUnlocked(d);
   $('pwModel').style.display=showModel?'block':'none';
   if(showModel)$('pwModel').textContent=t('pwModel').replace('{name}',dName(d));
-  $('pwGate').style.display=state.pro?'none':'block';
+  $('pwGate').style.display=allOwned?'none':'block';
   $('pwGateLabel').textContent=t('pwGate')
     .replace('{a}',state.gateA).replace('{b}',state.gateB);
   $('pwGateInput').placeholder=t('pwGatePh');
-  $('pwBuy').textContent='👑 '+t('pwBuy')+' · '+state.proPrice;
-  $('pwBuy').style.display=state.pro?'none':'inline-flex';
+  $('pwBuy').textContent=state.pro?t('pwOwnedPack')
+    :'👑 '+t('pwBuy')+' · '+state.packPrice;
+  $('pwBuy').style.display=allOwned?'none':'inline-flex';
+  $('pwBuy99').textContent=state.noAds?t('pwOwnedNoAds')
+    :'👑 '+t('pwBuy99')+' · '+state.noAdsPrice;
+  $('pwBuy99').style.display=allOwned?'none':'inline-flex';
+  /* xem quảng cáo mở mẫu free: chỉ khi chưa có gói 99k tắt hết QC */
   $('pwReward').textContent=t('pwReward');
-  $('pwReward').style.display=showModel?'inline-flex':'none';
+  $('pwReward').style.display=(showModel&&!state.noAds)?'inline-flex':'none';
   $('pwRestore').textContent=t('pwRestore');
-  $('pwRestore').style.display=state.pro?'none':'inline-block';
+  $('pwRestore').style.display=allOwned?'none':'inline-block';
   syncGateBtns();
 }
 function openPaywall(d){
@@ -2380,12 +2414,14 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&$('pwOverlay').classList.contains('open'))closePaywall();
 });
 $('pwGateInput').addEventListener('input',syncGateBtns);
-$('pwBuy').addEventListener('click',function(){
+function buyPack(productId){
   if(!gatePassed())return;
   var b=bridge();
-  if(b&&b.buy){ pwStatus(t('pwOpening')); try{b.buy(PRO_PRODUCT_ID);}catch(e){pwStatus(t('pwFail'));} }
+  if(b&&b.buy){ pwStatus(t('pwOpening')); try{b.buy(productId);}catch(e){pwStatus(t('pwFail'));} }
   else pwStatus(t('pwNoBridge'));
-});
+}
+$('pwBuy').addEventListener('click',function(){ buyPack(PACK_PRODUCT_ID); });
+$('pwBuy99').addEventListener('click',function(){ buyPack(NOADS_PRODUCT_ID); });
 $('pwRestore').addEventListener('click',function(){
   if(!gatePassed())return;
   var b=bridge();
@@ -2393,19 +2429,32 @@ $('pwRestore').addEventListener('click',function(){
   else pwStatus(t('pwNoBridge'));
 });
 $('pwReward').addEventListener('click',function(){
-  if(!gatePassed()||!state.paywallFor)return;
+  if(!gatePassed()||!state.paywallFor||state.noAds)return;
   var b=bridge();
   if(b&&b.showRewarded){ pwStatus(t('pwOpeningAd')); try{b.showRewarded(state.paywallFor.id);}catch(e){pwStatus(t('pwRewardFail'));} }
   else pwStatus(t('pwNoBridge'));
 });
 /* ứng dụng đóng gói gọi ngược vào trang */
-window.onProEntitlement=function(isPro){ setPro(!!isPro); };
-window.onPurchaseResult=function(success){
-  if(success){ setPro(true); pwStatus(''); }
+window.onProEntitlement=function(isPro,productIds){
+  if(productIds===undefined||productIds===null)applyEntitlements([],!!isPro);
+  else applyEntitlements(productIds,false);
+};
+window.onPurchaseResult=function(success,productId){
+  if(success){
+    if(productId===PACK_PRODUCT_ID)applyEntitlements([PACK_PRODUCT_ID],false);
+    else if(productId===NOADS_PRODUCT_ID||productId===LEGACY_PRODUCT_ID)
+      applyEntitlements([productId],false);
+    else applyEntitlements([],true); /* cầu nối cũ không kèm mã */
+    pwStatus('');
+  }
   else pwStatus(t('pwFail'));
 };
-window.onRestoreResult=function(isPro){
-  if(isPro){ setPro(true); pwStatus(''); }
+window.onRestoreResult=function(isPro,productIds){
+  if(productIds!==undefined&&productIds!==null){
+    applyEntitlements(productIds,false);
+    pwStatus(state.pro?'':t('pwNoPurchase'));
+  }
+  else if(isPro){ applyEntitlements([],true); pwStatus(''); }
   else pwStatus(t('pwNoPurchase'));
 };
 window.setRewardedUnlock=function(id,expiryMs){
@@ -2420,8 +2469,12 @@ window.onRewardedResult=function(id,success,expiryMs){
     if(d)openDesign(d);
   }else pwStatus(t('pwRewardFail'));
 };
-window.setProPrice=function(priceText){
-  if(priceText){ state.proPrice=priceText; applyLang(); }
+window.setProPrice=function(priceText,productId){
+  if(!priceText)return;
+  if(productId===PACK_PRODUCT_ID)state.packPrice=priceText;
+  else if(productId===NOADS_PRODUCT_ID)state.noAdsPrice=priceText;
+  else return; /* giá gói cũ 9,99 USD không dùng nữa */
+  applyLang();
 };
 function initBridge(){
   var b=bridge(); if(!b)return;
